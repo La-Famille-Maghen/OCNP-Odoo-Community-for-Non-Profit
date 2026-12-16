@@ -1,0 +1,18 @@
+# Les 4 variantes CSS ci-dessous (site-claude/deepseek/Gemini/original.css)
+# sont des reliquats VOLONTAIREMENT conservés d'une comparaison multi-IA de
+# design passée — gardés pour faciliter un futur changement de thème visuel
+# sans repartir de zéro. Ne pas supprimer. Exclues de l'indexation (Disallow
+# ici + X-Robots-Tag: noindex dans _headers/.htaccess) car non utilisées par
+# le site actuel (site.css).
+
+User-agent: *
+Allow: /
+Disallow: /assets/css/site-claude.css
+Disallow: /assets/css/site-deepseek.css
+Disallow: /assets/css/site-Gemini.css
+Disallow: /assets/css/site-original.css
+
+Sitemap: https://ocnp.maghen.org/sitemap.xml
+Sitemap: https://ocnp.maghen.org/sitemap-images.xml
+
+

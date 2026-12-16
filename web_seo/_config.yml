@@ -1,0 +1,43 @@
+# e-PhotoID Express — mini-site statique (Jekyll)
+# Génère un HTML identique à l'ancien site, mais avec un layout + des includes
+# partagés (header, drawer, footer, head) pour supprimer la duplication.
+
+title: OCNP — Odoo Community For Non Profit
+url: https://ocnp.maghen.org
+author: LA FAMILLE MAGHEN
+lang: fr
+
+# Valeurs SEO par défaut, surchargées page par page via le front-matter.
+og_default_image: /assets/img/og-image.jpg
+og_default_image_width: 1410
+og_default_image_height: 752
+og_default_alt: "OCNP — Odoo Community For Non Profit — solution de gestion associative"
+
+# Analytics (_includes/analytics.html) — PostHog Cloud EU, cookieless par
+# défaut (persistance mémoire), passe en persistance cookie uniquement après
+# acceptation du bandeau consent.js. Sans posthog_key, le script ne se charge
+# même pas (no-op total). La clé de projet PostHog est publique par design
+# (clé d'ingestion, pas un secret) — sans risque de la committer ici.
+# posthog_key: "phc_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+# posthog_host: "https://eu.i.posthog.com"
+
+# Jekyll ignore par défaut les fichiers commençant par "_" ou "." :
+# on force leur copie dans le build (en-têtes serveur, redirections).
+include:
+  - _headers
+  - .htaccess
+
+# Fichiers de dépôt à ne pas publier.
+exclude:
+  - README.md
+  - CHANGELOG.md
+  - assets/css/README.md
+  - Gemfile
+  - Gemfile.lock
+  - lovable.toml
+  - .lovable
+  - vendor
+  - .jekyll-cache
+
+# Pas de couche Markdown/posts : ce sont des pages HTML pures.
+markdown: kramdown

@@ -1,0 +1,4 @@
+source "https://rubygems.org"
+
+# Build du mini-site statique. Version épinglée pour des builds reproductibles.
+gem "jekyll", "~> 4.3"

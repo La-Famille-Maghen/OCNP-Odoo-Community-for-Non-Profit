@@ -1,0 +1,43 @@
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2563EB">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  {%- if page.keywords %}
+  <meta name="keywords" content="{{ page.keywords }}">
+  {%- endif %}
+  <meta name="author" content="LA FAMILLE MAGHEN">
+  <meta name="robots" content="{{ page.robots | default: 'index, follow, max-image-preview:large' }}">
+  {%- assign canonical = page.url | absolute_url %}
+  {%- unless page.no_canonical %}
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" hreflang="x-default" href="{{ canonical }}">
+  {%- endunless %}
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/webp" href="/assets/img/app-icon.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/app-icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {%- assign og_image = page.og_image | default: site.og_default_image | absolute_url %}
+  {%- assign og_title = page.og_title | default: page.title %}
+  {%- assign og_desc = page.og_description | default: page.description %}
+  {%- assign og_image_width = page.og_image_width | default: site.og_default_image_width %}
+  {%- assign og_image_height = page.og_image_height | default: site.og_default_image_height %}
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="{{ page.og_type | default: 'website' }}">
+  <meta property="og:site_name" content="e-PhotoID Express">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ og_desc }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="{{ og_image_width }}">
+  <meta property="og:image:height" content="{{ og_image_height }}">
+  <meta property="og:image:alt" content="{{ page.og_image_alt | default: site.og_default_alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ og_title }}">
+  <meta name="twitter:description" content="{{ og_desc }}">
+  <meta name="twitter:image" content="{{ page.twitter_image | default: og_image | absolute_url }}">

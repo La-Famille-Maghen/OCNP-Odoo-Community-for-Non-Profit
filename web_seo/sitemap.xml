@@ -1,0 +1,10 @@
+---
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign sitemap_pages = site.html_pages | where_exp: "p", "p.sitemap != false" | sort: "url" -%}
+{% for p in sitemap_pages -%}
+  <url><loc>{{ p.url | absolute_url }}</loc>{% if p.sitemap_lastmod %}<lastmod>{{ p.sitemap_lastmod }}</lastmod>{% endif %}{% if p.sitemap_changefreq %}<changefreq>{{ p.sitemap_changefreq }}</changefreq>{% endif %}{% if p.sitemap_priority %}<priority>{{ p.sitemap_priority }}</priority>{% endif %}</url>
+{% endfor -%}
+</urlset>

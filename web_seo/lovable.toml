@@ -1,0 +1,3 @@
+[run]
+"build:dev" = "echo 'Static HTML site - no build step needed'"
+"build" = "echo 'Static HTML site - no build step needed'"

@@ -11,7 +11,7 @@ Aucune version stable n'est encore publiée. La première version est en test in
 
 **Ne publiez pas les détails d'une vulnérabilité dans une issue publique.**
 
-Envoyez un email à [contact@maghen.eu](mailto:contact@maghen.eu) avec :
+Envoyez un email à [contact@maghen.org](mailto:contact@maghen.org) avec :
 
 - l'objet : `[SÉCURITÉ] OCNP — <description courte>`
 - une description du problème et des conditions de reproduction
@@ -25,7 +25,7 @@ Nous accuserons réception dans les meilleurs délais et vous tiendrons informé
 - Ne jamais publier de mot de passe, jeton, clé privée, clé API ou identifiant sensible.
 - Ne jamais publier de données personnelles réelles dans les issues, commits, pull requests ou fichiers de démonstration.
 - Utiliser uniquement des données synthétiques dans les tests et les environnements de démonstration.
-- Signaler toute exposition accidentelle de secret ou de donnée personnelle immédiatement à [contact@maghen.eu](mailto:contact@maghen.eu).
+- Signaler toute exposition accidentelle de secret ou de donnée personnelle immédiatement à [contact@maghen.org](mailto:contact@maghen.org).
 
 ## Responsabilité des installations
 
@@ -33,4 +33,4 @@ OCNP est conçu pour être auto-hébergé. La sécurité d'une installation dép
 
 ## Contact
 
-[contact@maghen.eu](mailto:contact@maghen.eu) — [https://maghen.eu](https://maghen.eu)
+[contact@maghen.org](mailto:contact@maghen.org) — [https://maghen.org](https://maghen.org)

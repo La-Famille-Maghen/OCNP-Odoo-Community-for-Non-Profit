@@ -1,7 +1,7 @@
 # OCNP — Odoo Community For Non Profit
 
 <p align="center">
-  <img src="https://maghen.fr/assets/img/lfm-ocnp-odoo-community-for-non-profit.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
+  <img src="https://maghen.eu/assets/img/lfm-ocnp-odoo-community-for-non-profit.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
 </p>
 
 > **Un projet open source au service des associations : rapprocher les outils de gestion dans un environnement intégré, fondé sur Odoo Community.**
@@ -18,7 +18,7 @@
 - **Mode d'utilisation visé :** installation sur l'infrastructure choisie par chaque association (auto-hébergement)
 - **État actuel :** première version en test interne
 - **Porteur :** La Famille Maghen — Laboratoire d'Innovation Familiale (LIF)
-- **Contact :** [contact@maghen.eu](mailto:contact@maghen.eu)
+- **Contact :** [contact@maghen.org](mailto:contact@maghen.org)
 - **GitHub :** [https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/)
 ---
 
@@ -475,7 +475,7 @@ Avant la première publication, le projet devra rendre accessibles :
 - les versions prises en charge ;
 - les procédures de mise à jour et les limites connues.
 
-Les vulnérabilités ne doivent pas être publiées avec des détails exploitables dans une issue publique avant qu'une procédure de traitement appropriée ait été définie. Le contact de sécurité prévu pour la phase de préparation est : [contact@maghen.eu](mailto:contact@maghen.eu).
+Les vulnérabilités ne doivent pas être publiées avec des détails exploitables dans une issue publique avant qu'une procédure de traitement appropriée ait été définie. Le contact de sécurité prévu pour la phase de préparation est : [contact@maghen.org](mailto:contact@maghen.org).
 
 ---
 
@@ -594,8 +594,8 @@ Solidarité — Travail — Développement
 - **SIREN :** 883931222
 - **Siège :** 3 B Rue Brueys, 34000 Montpellier
 - **Gestion :** 01 Parc de l'Étoile, 67100 Strasbourg
-- **Contact :** [contact@maghen.eu](mailto:contact@maghen.eu)
-- **Mentions légales :** <https://maghen.eu/mentions-legales/>
+- **Contact :** [contact@maghen.org](mailto:contact@maghen.org)
+- **Mentions légales :** <https://maghen.org/mentions-legales/>
 
 ---
 
@@ -793,7 +793,7 @@ Lorsque le dépôt public et les consignes de contribution seront disponibles :
 6. soumettre le travail sous la forme demandée, avec tests ou documentation lorsque nécessaire ;
 7. participer à la revue et aux corrections éventuelles.
 
-Dans l'intervalle, les personnes intéressées peuvent écrire à [contact@maghen.eu](mailto:contact@maghen.eu) en indiquant leur domaine de compétence, leur expérience, les types de tâches souhaitées et leurs disponibilités.
+Dans l'intervalle, les personnes intéressées peuvent écrire à [contact@maghen.org](mailto:contact@maghen.org) en indiquant leur domaine de compétence, leur expérience, les types de tâches souhaitées et leurs disponibilités.
 
 ## 14.6. Protection des contributeurs et des données internes
 
@@ -990,7 +990,7 @@ OCNP is an association-focused configuration and distribution project based on O
 | **Primary programming language/technology** | Python | Ajouter Odoo, PostgreSQL et GitHub Actions dans la description ou l'issue si le formulaire ne permet qu'un choix principal |
 | **Number of volunteers needed** | 3 | Cohérent avec une petite équipe chargée des lots A, B et D ; le lot C est complémentaire |
 | **Is a stakeholder available to work directly with volunteers?** | Yes, uniquement si un référent est confirmé | Ne pas sélectionner Yes sans engagement réel de réponse et de revue |
-| **Organization website** | <https://maghen.eu> | Vérifier que le site et les mentions légales sont à jour |
+| **Organization website** | <https://maghen.org> | Vérifier que le site et les mentions légales sont à jour |
 | **GitHub issue or project link** | À compléter | Insérer l'URL de l'issue publique créée dans le dépôt OCNP |
 
 ## 15.8. Issue GitHub détaillée à créer
@@ -1085,7 +1085,7 @@ Do not post vulnerabilities, secrets or personal data in public issues. Follow t
 
 ### Contact
 
-contact@maghen.eu — https://maghen.eu
+contact@maghen.org — https://maghen.org
 
 ## 15.9. Prérequis avant d'envoyer la demande
 
@@ -1213,8 +1213,8 @@ OCNP est l'un de ces projets. Il vise à mettre au service des associations une 
 **SIREN :** 883931222  
 **Siège :** 3 B Rue Brueys, 34000 Montpellier  
 **Gestion :** 01 Parc de l'Étoile, 67100 Strasbourg  
-**Contact :** [contact@maghen.eu](mailto:contact@maghen.eu)  
-**Mentions légales :** <https://maghen.eu/mentions-legales/>
+**Contact :** [contact@maghen.org](mailto:contact@maghen.org)  
+**Mentions légales :** <https://maghen.org/mentions-legales/>
 
 ---
 

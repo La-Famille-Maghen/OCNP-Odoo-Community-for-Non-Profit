@@ -23,7 +23,7 @@ Nous nous engageons à faire de la participation à ce projet une expérience re
 
 ## Signalement
 
-Tout comportement contraire à ce code peut être signalé à [contact@maghen.eu](mailto:contact@maghen.eu). Les signalements sont traités avec discrétion.
+Tout comportement contraire à ce code peut être signalé à [contact@maghen.org](mailto:contact@maghen.org). Les signalements sont traités avec discrétion.
 
 ## Portée
 

@@ -6,7 +6,7 @@
 > **État du projet : première version en test interne.** OCNP n'est pas encore publié comme distribution stable et prête à installer. Le dépôt public est en cours de préparation. Les fonctionnalités, les modules complémentaires, les licences, la sécurité et la documentation doivent être vérifiés avant une première diffusion. Aucune date de publication n'est annoncée.
 
 <p align="center">
-  <img src="https://maghen.fr/assets/img/lfm-ocnp-odoo-community-for-non-profit.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
+  <img src="https://maghen.eu/assets/img/lfm-ocnp-odoo-community-for-non-profit.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 | **Mode d'utilisation visé** | Auto-hébergement sur l'infrastructure choisie par l'association |
 | **Statut** | Première version en test interne ; pas encore de version stable publique |
 | **Code source** | La distribution publique est en préparation dans ce dépôt |
-| **Contact** | [contact@maghen.eu](mailto:contact@maghen.eu) |
+| **Contact** | [contact@maghen.org](mailto:contact@maghen.org) |
 
 ## Sommaire
 
@@ -233,7 +233,7 @@ Pour proposer votre aide, indiquez :
 3. vos disponibilités approximatives ;
 4. les sujets ou tâches sur lesquels vous souhaiteriez travailler.
 
-Contact : [contact@maghen.eu](mailto:contact@maghen.eu). Les demandes de contribution et les issues publiques seront organisées progressivement à mesure que les règles de contribution et les premiers lots de travail seront publiés.
+Contact : [contact@maghen.org](mailto:contact@maghen.org). Les demandes de contribution et les issues publiques seront organisées progressivement à mesure que les règles de contribution et les premiers lots de travail seront publiés.
 
 ### Contribuer sans programmer
 
@@ -267,7 +267,7 @@ La sécurité est une responsabilité partagée entre le projet logiciel et l'or
 
 - **Dans ce dépôt :** ne publiez jamais de mot de passe, jeton, clé privée, donnée personnelle ou information confidentielle.
 - **Dans les issues :** utilisez des données fictives pour reproduire un problème. Ne joignez pas de données de production.
-- **Pour un problème de sécurité :** ne publiez pas les détails exploitables dans une issue publique ; contactez [contact@maghen.eu](mailto:contact@maghen.eu) en précisant qu'il s'agit d'un signalement de sécurité.
+- **Pour un problème de sécurité :** ne publiez pas les détails exploitables dans une issue publique ; contactez [contact@maghen.org](mailto:contact@maghen.org) en précisant qu'il s'agit d'un signalement de sécurité.
 - **Dans votre installation :** appliquez les mises à jour, limitez les privilèges, protégez les accès et testez vos sauvegardes.
 
 Les instructions détaillées de signalement et de traitement des vulnérabilités seront publiées dans une politique `SECURITY.md` avant la première diffusion stable.
@@ -326,9 +326,9 @@ La Famille Maghen, selon la gouvernance de l'association. La communauté peut pr
 
 - **Dépôt GitHub :** [La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit)
 - **Organisation :** [La Famille Maghen sur GitHub](https://github.com/La-Famille-Maghen)
-- **Site web :** [https://maghen.eu](https://maghen.eu)
-- **Contact :** [contact@maghen.eu](mailto:contact@maghen.eu)
-- **Mentions légales :** [https://maghen.eu/mentions-legales/](https://maghen.eu/mentions-legales/)
+- **Site web :** [https://maghen.org](https://maghen.org)
+- **Contact :** [contact@maghen.org](mailto:contact@maghen.org)
+- **Mentions légales :** [https://maghen.org/mentions-legales/](https://maghen.org/mentions-legales/)
 - **Présentation complète :** [docs/OCNP_presentation_publique_complete.md](./docs/OCNP_presentation_publique_complete.md)
 - **Contribuer :** [CONTRIBUTING.md](./CONTRIBUTING.md)
 - **Code de conduite :** [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)

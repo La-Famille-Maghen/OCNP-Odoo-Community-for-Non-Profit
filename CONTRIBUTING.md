@@ -10,7 +10,7 @@ Lisez le [README](./README.md) et la [présentation complète du projet](./docs/
 ## Ce que vous pouvez faire dès maintenant
 
 - Lire la documentation disponible et signaler les imprécisions par une issue.
-- Manifester votre intérêt par email : [contact@maghen.eu](mailto:contact@maghen.eu) en indiquant votre domaine de compétence, le type de contribution souhaité et vos disponibilités.
+- Manifester votre intérêt par email : [contact@maghen.org](mailto:contact@maghen.org) en indiquant votre domaine de compétence, le type de contribution souhaité et vos disponibilités.
 
 ## Profils recherchés
 
@@ -37,4 +37,4 @@ La participation est bénévole et libre. Elle ne constitue aucune promesse d'em
 
 ## Contact
 
-[contact@maghen.eu](mailto:contact@maghen.eu) — [https://maghen.eu](https://maghen.eu)
+[contact@maghen.org](mailto:contact@maghen.org) — [https://maghen.org](https://maghen.org)

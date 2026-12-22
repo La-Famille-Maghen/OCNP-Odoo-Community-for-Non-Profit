@@ -1,0 +1,17 @@
+---
+layout: default
+title: "Modules Odoo 19 d'OCNP : versions, licences et origine"
+description: "Liste transparente des modules OCA, tiers et La Famille Maghen présents dans l'instance interne OCNP, avec version, licence et dépôt amont."
+---
+<h1>Les modules, en toute transparence</h1>
+<p>{{ site.data.modules | size }} modules complètent le cœur d'Odoo Community 19 dans l'instance interne. Leur présence ne prouve pas qu'ils s'installent sur une base vierge : <a href="{{ site.repo }}/blob/main/docs/compat.md">cette vérification reste à faire</a>, et vous pouvez y aider.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tableau des modules">
+<table>
+  <thead><tr><th scope="col">Module</th><th scope="col">Origine</th><th scope="col">Version</th><th scope="col">Licence</th><th scope="col">Dépôt amont</th></tr></thead>
+  <tbody>
+  {%- for m in site.data.modules %}
+    <tr><td><code>{{ m.name }}</code></td><td>{{ m.origin }}</td><td>{{ m.version }}</td><td>{{ m.license }}</td><td>{% if m.repository != "" %}{{ m.repository }}{% else %}—{% endif %}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>

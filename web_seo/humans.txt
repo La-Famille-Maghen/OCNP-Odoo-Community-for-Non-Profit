@@ -1,9 +1,7 @@
 /* TEAM */
-Association: LA FAMILLE MAGHEN
-Site: https://maghen.org/
+Association: La Famille Maghen
 Contact: contact@maghen.org
 
 /* SITE */
-Standards: HTML5, CSS3, JS vanilla
-Components: 100% statique, sans framework
-Hosting: Union Européenne
+Stack: Jekyll, HTML, CSS, JavaScript sans dépendance
+Hosting: GitHub Pages

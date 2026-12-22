@@ -1,64 +1,56 @@
-name: Deploy web_seo to GitHub Pages
+name: Site web_seo (GitHub Pages)
 
 on:
   push:
     branches: [main]
     paths:
       - 'web_seo/**'
+      - 'scripts/verifier_site.py'
+      - '.github/workflows/deploy.yml'
+  pull_request:
+    paths:
+      - 'web_seo/**'
+      - 'scripts/verifier_site.py'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web_seo
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2'
+          ruby-version: '3.3'
           bundler-cache: true
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Build Jekyll site
-        run: cd web_seo && bundle exec jekyll build --destination _site
-
-      - name: Upload artifact
+          working-directory: web_seo
+      - run: bundle exec jekyll build --destination _site
+      - run: python3 ../scripts/verifier_site.py _site
+      - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: web_seo/_site
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
-
-      - name: Purge Cloudflare cache
-        if: success()
-        env:
-          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
-        run: |
-          curl -s -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
-            -H "Authorization: Bearer ${CF_API_TOKEN}" \
-            -H "Content-Type: application/json" \
-            --data '{"purge_everything":true}' | \
-          python3 -c "import sys,json; r=json.load(sys.stdin); sys.exit(0 if r['success'] else 1)"

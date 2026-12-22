@@ -1,0 +1,569 @@
+[
+  {
+    "name": "maghen_donation_recurring",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "origin": "La Famille Maghen",
+    "repository": "",
+    "commit": "",
+    "depends": [
+      "subscription_oca",
+      "account_payment",
+      "portal"
+    ],
+    "locked": false
+  },
+  {
+    "name": "maghen_esignatures_light",
+    "version": "19.0.2.0.0",
+    "license": "LGPL-3",
+    "origin": "La Famille Maghen",
+    "repository": "",
+    "commit": "",
+    "depends": [
+      "mail",
+      "hr",
+      "hr_recruitment",
+      "crm"
+    ],
+    "locked": true
+  },
+  {
+    "name": "maghen_hr_career_menu",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "origin": "La Famille Maghen",
+    "repository": "",
+    "commit": "",
+    "depends": [
+      "hr"
+    ],
+    "locked": false
+  },
+  {
+    "name": "maghen_hr_recruitment_routing",
+    "version": "19.0.1.4.0",
+    "license": "LGPL-3",
+    "origin": "La Famille Maghen",
+    "repository": "",
+    "commit": "",
+    "depends": [
+      "mail",
+      "hr",
+      "hr_recruitment",
+      "helpdesk_mgmt"
+    ],
+    "locked": true
+  },
+  {
+    "name": "maghen_sentry_feedback",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "origin": "La Famille Maghen",
+    "repository": "",
+    "commit": "",
+    "depends": [
+      "web",
+      "website",
+      "sentry"
+    ],
+    "locked": false
+  },
+  {
+    "name": "maghen_website_livret_accueil",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "origin": "La Famille Maghen",
+    "repository": "",
+    "commit": "",
+    "depends": [
+      "website"
+    ],
+    "locked": false
+  },
+  {
+    "name": "account_budget_oca",
+    "version": "19.0.1.1.0",
+    "license": "LGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/account-budgeting",
+    "commit": "d811072d8e57",
+    "depends": [
+      "account"
+    ],
+    "locked": true
+  },
+  {
+    "name": "account_financial_report",
+    "version": "19.0.0.0.19",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/account-financial-reporting",
+    "commit": "7e6f489df510",
+    "depends": [
+      "account",
+      "date_range",
+      "report_xlsx"
+    ],
+    "locked": true
+  },
+  {
+    "name": "account_reconcile_oca",
+    "version": "19.0.1.0.3",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/account-reconcile",
+    "commit": "a9bbab67e42f",
+    "depends": [
+      "account_statement_base"
+    ],
+    "locked": true
+  },
+  {
+    "name": "account_statement_base",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/account-reconcile",
+    "commit": "a9bbab67e42f",
+    "depends": [
+      "account"
+    ],
+    "locked": true
+  },
+  {
+    "name": "account_statement_import_base",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/bank-statement-import",
+    "commit": "d1acad803cd5",
+    "depends": [
+      "account_statement_base"
+    ],
+    "locked": true
+  },
+  {
+    "name": "account_statement_import_camt",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/bank-statement-import",
+    "commit": "d1acad803cd5",
+    "depends": [
+      "account_statement_import_file"
+    ],
+    "locked": true
+  },
+  {
+    "name": "account_statement_import_file",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/bank-statement-import",
+    "commit": "d1acad803cd5",
+    "depends": [
+      "account_statement_import_base"
+    ],
+    "locked": true
+  },
+  {
+    "name": "account_statement_import_file_reconcile_oca",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/bank-statement-import",
+    "commit": "d1acad803cd5",
+    "depends": [
+      "account_statement_import_file",
+      "account_reconcile_oca"
+    ],
+    "locked": true
+  },
+  {
+    "name": "account_statement_import_sheet_file",
+    "version": "19.0.2.0.2",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/bank-statement-import",
+    "commit": "d1acad803cd5",
+    "depends": [
+      "account_statement_import_file"
+    ],
+    "locked": true
+  },
+  {
+    "name": "auditlog",
+    "version": "19.0.2.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/server-tools",
+    "commit": "e0e4606ea2a7",
+    "depends": [
+      "base"
+    ],
+    "locked": true
+  },
+  {
+    "name": "base_user_role",
+    "version": "19.0.1.0.2",
+    "license": "LGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/server-backend",
+    "commit": "9513a363c128",
+    "depends": [
+      "base"
+    ],
+    "locked": true
+  },
+  {
+    "name": "date_range",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/server-ux",
+    "commit": "016369f7a112",
+    "depends": [
+      "web"
+    ],
+    "locked": true
+  },
+  {
+    "name": "document_knowledge",
+    "version": "19.0.1.0.1",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/knowledge",
+    "commit": "8a90c3c6f188",
+    "depends": [
+      "base"
+    ],
+    "locked": true
+  },
+  {
+    "name": "document_page",
+    "version": "19.0.1.0.1",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/knowledge",
+    "commit": "8a90c3c6f188",
+    "depends": [
+      "mail",
+      "document_knowledge",
+      "html_editor"
+    ],
+    "locked": true
+  },
+  {
+    "name": "document_page_access_group",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/knowledge",
+    "commit": "8a90c3c6f188",
+    "depends": [
+      "document_page",
+      "document_knowledge"
+    ],
+    "locked": true
+  },
+  {
+    "name": "document_url",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/knowledge",
+    "commit": "8a90c3c6f188",
+    "depends": [
+      "mail"
+    ],
+    "locked": true
+  },
+  {
+    "name": "helpdesk_mgmt",
+    "version": "19.0.1.1.1",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/helpdesk",
+    "commit": "076894a7df4a",
+    "depends": [
+      "mail",
+      "portal"
+    ],
+    "locked": true
+  },
+  {
+    "name": "l10n_fr_siret",
+    "version": "19.0.1.1.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/l10n-france",
+    "commit": "063ea2bba834",
+    "depends": [
+      "l10n_fr",
+      "mail"
+    ],
+    "locked": true
+  },
+  {
+    "name": "mis_builder",
+    "version": "19.0.1.2.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/mis-builder",
+    "commit": "58a237a5dc85",
+    "depends": [
+      "account",
+      "board",
+      "report_xlsx",
+      "date_range"
+    ],
+    "locked": true
+  },
+  {
+    "name": "project_hr",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/project",
+    "commit": "7f451fedbd77",
+    "depends": [
+      "project",
+      "hr"
+    ],
+    "locked": true
+  },
+  {
+    "name": "project_task_description_template",
+    "version": "19.0.1.0.2",
+    "license": "LGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/project",
+    "commit": "7f451fedbd77",
+    "depends": [
+      "project"
+    ],
+    "locked": true
+  },
+  {
+    "name": "report_xlsx",
+    "version": "19.0.1.0.2",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/reporting-engine",
+    "commit": "bfca132154c4",
+    "depends": [
+      "base",
+      "web"
+    ],
+    "locked": true
+  },
+  {
+    "name": "scheduler_error_mailer",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/server-tools",
+    "commit": "e0e4606ea2a7",
+    "depends": [
+      "mail"
+    ],
+    "locked": true
+  },
+  {
+    "name": "sentry",
+    "version": "19.0.1.0.1",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/server-tools",
+    "commit": "028b450b06eb",
+    "depends": [
+      "base"
+    ],
+    "locked": true
+  },
+  {
+    "name": "server_environment",
+    "version": "19.0.1.0.2",
+    "license": "LGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/server-env",
+    "commit": "de79ebd84cdc",
+    "depends": [
+      "base",
+      "base_sparse_field"
+    ],
+    "locked": true
+  },
+  {
+    "name": "server_environment_ir_config_parameter",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/server-env",
+    "commit": "de79ebd84cdc",
+    "depends": [
+      "server_environment"
+    ],
+    "locked": true
+  },
+  {
+    "name": "sign_oca",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/sign",
+    "commit": "3b768318bc5e",
+    "depends": [
+      "portal"
+    ],
+    "locked": true
+  },
+  {
+    "name": "subscription_oca",
+    "version": "19.0.1.1.3",
+    "license": "AGPL-3",
+    "origin": "OCA",
+    "repository": "OCA/contract",
+    "commit": "1b381b9141ef",
+    "depends": [
+      "sale_management",
+      "account"
+    ],
+    "locked": true
+  },
+  {
+    "name": "eh_hr_compat",
+    "version": "1.0.0",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/ERP-Heritage",
+    "commit": "",
+    "depends": [
+      "base"
+    ],
+    "locked": true
+  },
+  {
+    "name": "eh_hr_core",
+    "version": "1.0.0",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/ERP-Heritage",
+    "commit": "",
+    "depends": [
+      "base",
+      "mail",
+      "hr",
+      "eh_hr_compat"
+    ],
+    "locked": true
+  },
+  {
+    "name": "eh_hr_recruitment",
+    "version": "1.0.0",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/ERP-Heritage",
+    "commit": "",
+    "depends": [
+      "eh_hr_core",
+      "eh_hr_compat",
+      "hr_recruitment"
+    ],
+    "locked": true
+  },
+  {
+    "name": "muk_web_appsbar",
+    "version": "19.0.1.1.12",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/MuK-IT",
+    "commit": "",
+    "depends": [
+      "base_setup",
+      "web"
+    ],
+    "locked": true
+  },
+  {
+    "name": "muk_web_chatter",
+    "version": "19.0.1.4.10",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/MuK-IT",
+    "commit": "",
+    "depends": [
+      "mail"
+    ],
+    "locked": true
+  },
+  {
+    "name": "muk_web_colors",
+    "version": "19.0.1.0.9",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/MuK-IT",
+    "commit": "",
+    "depends": [
+      "web",
+      "base_setup"
+    ],
+    "locked": true
+  },
+  {
+    "name": "muk_web_dialog",
+    "version": "19.0.1.0.12",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/MuK-IT",
+    "commit": "",
+    "depends": [
+      "web"
+    ],
+    "locked": true
+  },
+  {
+    "name": "muk_web_group",
+    "version": "19.0.1.0.8",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/MuK-IT",
+    "commit": "",
+    "depends": [
+      "web"
+    ],
+    "locked": true
+  },
+  {
+    "name": "muk_web_refresh",
+    "version": "19.0.1.1.12",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/MuK-IT",
+    "commit": "",
+    "depends": [
+      "web",
+      "bus",
+      "base_automation"
+    ],
+    "locked": true
+  },
+  {
+    "name": "muk_web_theme",
+    "version": "19.0.1.4.9",
+    "license": "LGPL-3",
+    "origin": "Tiers gratuit",
+    "repository": "apps.odoo.com/MuK-IT",
+    "commit": "",
+    "depends": [
+      "muk_web_group",
+      "muk_web_chatter",
+      "muk_web_dialog",
+      "muk_web_appsbar",
+      "muk_web_colors",
+      "muk_web_refresh"
+    ],
+    "locked": true
+  }
+]

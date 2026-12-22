@@ -1,0 +1,5 @@
+Contact: mailto:contact@maghen.org
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: fr, en
+Policy: https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/SECURITY.md
+Canonical: https://ocnp.maghen.org/.well-known/security.txt

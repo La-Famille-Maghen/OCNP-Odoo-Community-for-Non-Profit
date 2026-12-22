@@ -1,0 +1,63 @@
+# Source unique du périmètre affiché (page « Vos besoins »).
+# statut : configure (configuré en interne chez LFM) | partiel | etude
+# Aucun statut ne signifie « validé sur une installation vierge ».
+- id: dons
+  nom: Dons ponctuels
+  description: Encaisser et suivre les dons, en ligne ou hors ligne.
+  approche: Boutique et paiement natifs, libellés associatifs.
+  statut: configure
+  modules: [website_sale, payment]
+- id: dons-reguliers
+  nom: Dons réguliers
+  description: Suivre un engagement mensuel, ses échéances et son arrêt.
+  approche: Module OCA d'abonnement et extension LFM.
+  statut: configure
+  modules: [subscription_oca, maghen_donation_recurring]
+- id: adhesions
+  nom: Adhésions et cotisations
+  description: Encaisser les cotisations et suivre la qualité de membre.
+  approche: Module natif de partenariat et boutique.
+  statut: configure
+  modules: [partnership, website_sale]
+- id: compta
+  nom: Comptabilité associative
+  description: Plan comptable associatif, rapprochement, bilan et compte de résultat.
+  approche: Comptabilité native complétée par des modules OCA.
+  statut: configure
+  modules: [account, account_financial_report, mis_builder, account_reconcile_oca]
+- id: evenements
+  nom: Événements et boutique
+  description: Inscriptions, billetterie et ventes associatives.
+  approche: Fonctions natives.
+  statut: configure
+  modules: [website_event_sale, website_sale]
+- id: support
+  nom: Demandes et support
+  description: Centraliser les demandes reçues, dont les demandes RGPD.
+  approche: Module OCA de tickets.
+  statut: partiel
+  modules: [helpdesk_mgmt]
+- id: benevoles
+  nom: Recrutement et bénévolat
+  description: Candidatures, intégration, missions et tâches.
+  approche: Recrutement et projets natifs, extensions ciblées.
+  statut: partiel
+  modules: [hr_recruitment, project, maghen_hr_recruitment_routing]
+- id: subventions
+  nom: Subventions et appels à projets
+  description: Suivre un dossier de la demande aux justificatifs.
+  approche: Projets, documents et comptabilité analytique.
+  statut: etude
+  modules: [project, document_page]
+- id: communication
+  nom: Site web et communication
+  description: Site vitrine, actualités et lettres d'information.
+  approche: Fonctions natives.
+  statut: partiel
+  modules: [website, website_blog, mass_mailing]
+- id: signature
+  nom: Signature électronique
+  description: Faire signer des documents et conserver les preuves utiles.
+  approche: Module à retenir ; portée probatoire à valider.
+  statut: etude
+  modules: [maghen_esignatures_light, sign_oca]

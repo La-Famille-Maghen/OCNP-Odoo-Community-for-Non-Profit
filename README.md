@@ -6,7 +6,7 @@
 > **État du projet : première version en test interne.** OCNP n'est pas encore publié comme distribution stable et prête à installer. Le dépôt public est en cours de préparation. Les fonctionnalités, les modules complémentaires, les licences, la sécurité et la documentation doivent être vérifiés avant une première diffusion. Aucune date de publication n'est annoncée.
 
 <p align="center">
-  <img src="https://maghen.eu/assets/img/lfm-ocnp-odoo-community-for-non-profit.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
+  <img src="web_seo/assets/img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
 </p>
 
 <p align="center">
@@ -29,6 +29,8 @@
 | **Mode d'utilisation visé** | Auto-hébergement sur l'infrastructure choisie par l'association |
 | **Statut** | Première version en test interne ; pas encore de version stable publique |
 | **Code source** | La distribution publique est en préparation dans ce dépôt |
+| **Site du projet** | [ocnp.maghen.org](https://ocnp.maghen.org) |
+| **Modules** | [Matrice versions et licences](./docs/compat.md) |
 | **Contact** | [contact@maghen.org](mailto:contact@maghen.org) |
 
 ## Sommaire
@@ -270,7 +272,7 @@ La sécurité est une responsabilité partagée entre le projet logiciel et l'or
 - **Pour un problème de sécurité :** ne publiez pas les détails exploitables dans une issue publique ; contactez [contact@maghen.org](mailto:contact@maghen.org) en précisant qu'il s'agit d'un signalement de sécurité.
 - **Dans votre installation :** appliquez les mises à jour, limitez les privilèges, protégez les accès et testez vos sauvegardes.
 
-Les instructions détaillées de signalement et de traitement des vulnérabilités seront publiées dans une politique `SECURITY.md` avant la première diffusion stable.
+La marche à suivre pour signaler une vulnérabilité est décrite dans [SECURITY.md](./SECURITY.md), qui sera complétée avant la première diffusion stable.
 
 ## Licence et marques
 

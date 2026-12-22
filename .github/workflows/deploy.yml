@@ -5,12 +5,10 @@ on:
     branches: [main]
     paths:
       - 'web_seo/**'
-      - 'scripts/verifier_site.py'
       - '.github/workflows/deploy.yml'
   pull_request:
     paths:
       - 'web_seo/**'
-      - 'scripts/verifier_site.py'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -24,27 +22,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: web_seo
     steps:
       - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
+      - uses: oven-sh/setup-bun@v2
         with:
-          ruby-version: '3.3'
-          bundler-cache: true
-          working-directory: web_seo
-      - run: bundle exec jekyll build --destination _site
-      - run: python3 ../scripts/verifier_site.py _site
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run test --maxWorkers=2
+      # Exporte dist/pages et contrôle titres, liens, sitemap, 404 et CNAME.
+      - run: bun run build:pages
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web_seo/_site
+          path: web_seo/dist/pages
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write

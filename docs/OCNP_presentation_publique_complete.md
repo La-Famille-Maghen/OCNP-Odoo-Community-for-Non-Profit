@@ -1,7 +1,7 @@
 # OCNP — Odoo Community For Non Profit
 
 <p align="center">
-  <img src="../web_seo/assets/img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
+  <img src="img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
 </p>
 
 > **Un projet open source au service des associations : rapprocher les outils de gestion dans un environnement intégré, fondé sur Odoo Community.**

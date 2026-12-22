@@ -20,13 +20,6 @@ dist-ssr
 .wrangler/
 .dev.vars
 
-# Jekyll
-_site/
-.jekyll-cache/
-.jekyll-metadata
-vendor/
-Gemfile.lock
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -6,7 +6,7 @@
 > **État du projet : première version en test interne.** OCNP n'est pas encore publié comme distribution stable et prête à installer. Le dépôt public est en cours de préparation. Les fonctionnalités, les modules complémentaires, les licences, la sécurité et la documentation doivent être vérifiés avant une première diffusion. Aucune date de publication n'est annoncée.
 
 <p align="center">
-  <img src="web_seo/assets/img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
+  <img src="docs/img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
 </p>
 
 <p align="center">

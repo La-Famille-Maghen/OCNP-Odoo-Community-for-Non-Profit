@@ -2,10 +2,7 @@
 """Inventaire des modules Odoo d'OCNP (étape 1 de la feuille de route).
 
 Lit les manifestes d'un dépôt Odoo local (``approved-addons/``, ``vendor/oca/``)
-et son catalogue ``addons.lock.csv``, puis génère :
-
-* ``docs/compat.md``          : matrice lisible sur GitHub ;
-* ``web_seo/_data/modules.json`` : la même donnée pour le site.
+et son catalogue ``addons.lock.csv``, puis génère ``docs/compat.md``, matrice lisible sur GitHub.
 
 Seules des métadonnées publiables sont exportées (nom, version, licence,
 dépendances, dépôt amont, commit). Aucun paramétrage, aucune donnée de base.
@@ -17,13 +14,11 @@ Usage :
 import argparse
 import ast
 import csv
-import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MD = ROOT / "docs" / "compat.md"
-DATA = ROOT / "web_seo" / "_data" / "modules.json"
 
 
 def read_lock(source: Path) -> dict:
@@ -144,7 +139,7 @@ def render_markdown(modules: list) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("source", type=Path, help="dépôt Odoo contenant addons.lock.csv")
-    parser.add_argument("--check", action="store_true", help="échoue si les fichiers sont périmés")
+    parser.add_argument("--check", action="store_true", help="échoue si la matrice est périmée")
     args = parser.parse_args()
 
     if not (args.source / "addons.lock.csv").is_file():
@@ -154,19 +149,15 @@ def main() -> int:
     if not modules:
         parser.error("aucun manifeste trouvé")
 
-    outputs = {
-        MD: render_markdown(modules),
-        DATA: json.dumps(modules, ensure_ascii=False, indent=2) + "\n",
-    }
-    stale = [p for p, text in outputs.items() if not p.is_file() or p.read_text(encoding="utf-8") != text]
+    text = render_markdown(modules)
     if args.check:
-        for path in stale:
-            print(f"périmé : {path.relative_to(ROOT)}", file=sys.stderr)
-        return 1 if stale else 0
+        if not MD.is_file() or MD.read_text(encoding="utf-8") != text:
+            print(f"périmé : {MD.relative_to(ROOT)}", file=sys.stderr)
+            return 1
+        return 0
 
-    for path, text in outputs.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8", newline="\n")
+    MD.parent.mkdir(parents=True, exist_ok=True)
+    MD.write_text(text, encoding="utf-8", newline="\n")
     print(f"{len(modules)} modules inventoriés")
     return 0
 

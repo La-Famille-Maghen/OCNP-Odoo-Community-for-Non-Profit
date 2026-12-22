@@ -1,7 +1,0 @@
-/* TEAM */
-Association: La Famille Maghen
-Contact: contact@maghen.org
-
-/* SITE */
-Stack: Jekyll, HTML, CSS, JavaScript sans dépendance
-Hosting: GitHub Pages

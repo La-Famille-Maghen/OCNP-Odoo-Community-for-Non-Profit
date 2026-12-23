@@ -16,7 +16,7 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       et Safari, Firefox et un vrai téléphone n’ont pas été essayés.
 - [x] Lot C de l’audit (catalogue, bandeau mobile) : publié et vérifié en ligne le 23/12/2026.
 - [ ] Valider l’exemple de texte « le bénéfice d’abord » (`docs/prive/ocnp-lot-c-textes.md`).
-- [ ] Relire puis commiter le lot E (entretien du site), puis le vérifier en ligne.
+- [x] Lot E de l’audit (entretien du site) : publié et vérifié en ligne le 23/12/2026.
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
@@ -36,16 +36,22 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 
 ### 1. Inventaire et vérification
 - [x] Inventaire des modules, versions, licences (`scripts/inventaire_modules.py`)
-- [ ] Ajouter les 4 modules `maghen_*` manquants à `addons.lock.csv` (dépôt `maghen.org`)
-- [ ] Tester chaque module sur une base vierge et remplir la colonne « Test »
+- [ ] Ajouter `mail_gateway_original_sender` à `addons.lock.csv` (dépôt `maghen.org`)
+- [ ] Tester chaque module sur une base vierge et remplir la colonne « Test » : installation des
+      modules OCA réussie sur les copies locales (27 sur 27, `sentry` non testé), à rejouer sur les
+      sources téléchargées ; scénarios d’usage à écrire
+- [ ] Arrêter la liste des applications Odoo Community d’OCNP (site web, événements, adhésions…) :
+      la base vierge ne contient que les modules OCA et ce dont ils dépendent
 - [ ] Inventorier le paramétrage fait en base (absent de git) : c'est le cœur d'OCNP
 - [ ] Dériver OCNP19 de la version de test de `maghen.org`, sans aucun secret ni donnée sensible
       (méthode approuvée : reconstruction sur base vierge, seul le paramétrage autorisé est repris, voir
       [docs/construction-ocnp19.md](docs/construction-ocnp19.md))
 
 ### 2. Distribution reproductible
-- [ ] `docker compose` public : Odoo 19 + PostgreSQL + modules au commit verrouillé
-- [ ] Installation sans interface : `odoo -i <liste> --stop-after-init`, jouée en CI
+- [ ] `docker compose` public : Odoo 19 + PostgreSQL + modules au commit verrouillé. Écrit dans
+      [distribution/](distribution/README.md) ; téléchargement des sources et image à exécuter
+- [ ] Installation sans interface jouée en CI : script et workflow écrits, premier passage au
+      prochain envoi
 - [ ] Module optionnel `ocnp_demo` : La Famille Maghen, avec ses seules données publiques
 - [ ] Détection de secrets (gitleaks) en CI
 

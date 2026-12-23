@@ -1,0 +1,49 @@
+# Base OCNP vierge
+
+Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une base Odoo 19 neuve.
+
+> **En préparation.** Ce n'est ni une version publiée d'OCNP ni une installation de production :
+> mots de passe par défaut, pas de sauvegarde, pas de chiffrement. Elle sert à tester et à essayer
+> sur votre propre machine.
+
+## Ce qui est installé
+
+- Odoo Community 19.0, image officielle figée par son empreinte ([`Dockerfile`](Dockerfile)) ;
+- les modules OCA de [`modules.lock.csv`](modules.lock.csv), chacun à un commit précis ;
+- les modules Odoo dont ils dépendent.
+
+Les modules `maghen_*` de La Famille Maghen et les modules tiers gratuits de la
+[matrice](../docs/compat.md) n'en font pas partie pour l'instant.
+
+## Essayer
+
+Il faut Docker avec Compose, Git et Python 3.
+
+```sh
+python distribution/recuperer_modules.py      # télécharge les modules dans distribution/addons/
+python distribution/tester_installation.py    # un module à la fois, puis tous ensemble
+```
+
+Le test laisse une base `ocnp_complet`, en français, avec tous les modules. Pour l'ouvrir :
+
+```sh
+docker compose -f distribution/compose.yaml up -d
+```
+
+Puis <http://localhost:8169/web?db=ocnp_complet>. Le premier compte d'une base neuve est
+`admin` / `admin` : changez ce mot de passe si d'autres personnes accèdent à votre machine.
+Le port n'est ouvert qu'à la machine elle-même ; `OCNP_PORT` permet d'en choisir un autre.
+
+Pour tout effacer, bases comprises :
+
+```sh
+docker compose -f distribution/compose.yaml down -v
+```
+
+## Ce que le test prouve
+
+Un module « installé » est un module qu'Odoo charge sur une base vierge sans erreur. **Cela ne
+prouve pas que ses écrans et ses traitements fonctionnent** : les scénarios d'usage restent à écrire.
+La [matrice des modules](../docs/compat.md) reprend le résultat de chaque installation.
+
+Le verrou est produit par `scripts/inventaire_modules.py` : ne pas le modifier à la main.

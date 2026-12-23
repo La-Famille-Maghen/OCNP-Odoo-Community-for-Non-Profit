@@ -1,0 +1,37 @@
+# OCNP sur base vierge, pour tester et essayer en local. Ce n'est pas une installation de production.
+name: ocnp
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${OCNP_DB_PASSWORD:-odoo}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 3s
+      retries: 40
+
+  odoo:
+    build: .
+    image: ${OCNP_IMAGE:-ocnp-odoo:19.0}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${OCNP_DB_PASSWORD:-odoo}
+    # Joignable depuis cette machine seulement.
+    ports:
+      - "127.0.0.1:${OCNP_PORT:-8169}:8069"
+    volumes:
+      - ${OCNP_ADDONS:-./addons}:/mnt/extra-addons:ro
+      - data:/var/lib/odoo
+
+volumes:
+  db:
+  data:

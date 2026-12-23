@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Installe chaque module verrouillé sur une base vierge, puis l'ensemble d'un coup.
+
+Un module est réussi si Odoo se termine sans erreur et le déclare installé. Cela ne prouve pas
+que ses fonctions marchent : seulement qu'il s'installe.
+
+    python distribution/recuperer_modules.py
+    python distribution/tester_installation.py
+    python distribution/tester_installation.py --modules sign_oca,auditlog
+
+Le rapport resultats-installation.json n'est écrit que pour un essai complet fait sur les modules
+téléchargés par recuperer_modules.py. La base « ocnp_complet » est conservée pour l'essayer.
+"""
+import argparse
+import ast
+import csv
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+DIR = Path(__file__).resolve().parent
+LOCK = DIR / "modules.lock.csv"
+REPORT = DIR / "resultats-installation.json"
+FULL = "ocnp_complet"
+# Nom d'import quand il diffère du nom de la bibliothèque.
+IMPORTS = {"python-stdnum": "stdnum"}
+LOG = re.compile(r" \d+ (WARNING|ERROR|CRITICAL) \S+ (.*)")
+
+
+def compose(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    process = subprocess.run(
+        ["docker", "compose", "-f", str(DIR / "compose.yaml"), *args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=3600,
+    )
+    if check and process.returncode:
+        sys.exit(f"docker compose {' '.join(args)} a échoué :\n{process.stderr[-3000:]}")
+    return process
+
+
+def in_odoo(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return compose("run", "--rm", "--no-deps", "-T", "odoo", *args, check=check)
+
+
+def in_db(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return compose("exec", "-T", "db", *args, check=check)
+
+
+def install(database: str, modules: list, extra: tuple = ()) -> dict:
+    in_db("dropdb", "-U", "odoo", "--if-exists", database)
+    start = time.monotonic()
+    process = in_odoo(
+        "odoo", "-d", database, "-i", ",".join(modules),
+        "--stop-after-init", "--no-http", *extra,
+        check=False,
+    )
+    seconds = round(time.monotonic() - start)
+    lines = LOG.findall(process.stdout + "\n" + process.stderr)
+    errors = [text for level, text in lines if level != "WARNING"]
+    warnings = sorted({text for level, text in lines if level == "WARNING"})
+    query = "select name from ir_module_module where state = 'installed'"
+    result = in_db("psql", "-U", "odoo", "-d", database, "-tAc", query, check=False)
+    installed = set(result.stdout.split())
+    missing = sorted(set(modules) - installed)
+    report = {
+        "installe": process.returncode == 0 and not errors and not missing,
+        "secondes": seconds,
+        "avertissements": len(warnings),
+    }
+    if warnings:
+        report["premiers_avertissements"] = [text[:200] for text in warnings[:3]]
+    if not report["installe"]:
+        report["non_installes"] = missing
+        report["erreurs"] = [text[:300] for text in errors[:3]] or [process.stderr[-600:]]
+    return report
+
+
+def manifest(addons: Path, module: str) -> dict:
+    return ast.literal_eval((addons / module / "__manifest__.py").read_text(encoding="utf-8"))
+
+
+def missing_libraries(addons: Path, modules: list) -> dict:
+    """Modules dont une bibliothèque Python manque à l'image utilisée."""
+    needed = {}
+    for module in modules:
+        for spec in manifest(addons, module).get("external_dependencies", {}).get("python", []):
+            name = re.split(r"[<>=!~ \[]", spec)[0]
+            needed.setdefault(IMPORTS.get(name, name), set()).add(module)
+    if not needed:
+        return {}
+    code = (
+        "import importlib,sys\n"
+        "for n in sys.argv[1:]:\n"
+        "    try: importlib.import_module(n)\n"
+        "    except ImportError: print('ABSENT', n)\n"
+    )
+    out = in_odoo("python3", "-c", code, *sorted(needed)).stdout
+    return {
+        module: line.split()[1]
+        for line in out.splitlines()
+        if line.startswith("ABSENT ")
+        for module in needed[line.split()[1]]
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--addons", type=Path, default=DIR / "addons", help="dossier des modules")
+    parser.add_argument("--image", help="image Odoo déjà présente, au lieu de construire la nôtre")
+    parser.add_argument("--modules", help="liste séparée par des virgules (sinon tout le verrou)")
+    parser.add_argument("--simultanes", type=int, default=3, help="installations en parallèle")
+    parser.add_argument("--rapport", type=Path, help="écrire aussi le rapport à cet endroit")
+    args = parser.parse_args()
+
+    addons = args.addons.resolve()
+    with LOCK.open(encoding="utf-8", newline="") as handle:
+        lock = {row["module"]: row["commit"] for row in csv.DictReader(handle)}
+    modules = args.modules.split(",") if args.modules else sorted(lock)
+    absent = [m for m in modules if not (addons / m / "__manifest__.py").is_file()]
+    if absent:
+        sys.exit(f"Modules absents de {addons} : {', '.join(absent)}. Lancer recuperer_modules.py.")
+    marker = addons / ".sources.json"
+    locked = marker.is_file() and json.loads(marker.read_text(encoding="utf-8")) == lock
+
+    os.environ["OCNP_ADDONS"] = addons.as_posix()
+    if args.image:
+        os.environ["OCNP_IMAGE"] = args.image
+    else:
+        compose("build", "odoo")
+    compose("up", "-d", "--wait", "db")
+
+    skipped = missing_libraries(addons, modules)
+    tested = [m for m in modules if m not in skipped]
+    version = in_odoo("python3", "-c", "import odoo.release as r; print(r.version)").stdout.strip()
+    print(f"Odoo {version} ; {len(tested)} modules à tester ; sources : "
+          + ("commits verrouillés" if locked else "copie locale, commits non vérifiés"))
+
+    def one(module: str):
+        database = f"essai_{module}"[:63]
+        report = install(database, [module])
+        in_db("dropdb", "-U", "odoo", "--if-exists", database)
+        print(f"{'ok   ' if report['installe'] else 'ÉCHEC'} {module} ({report['secondes']} s)", flush=True)
+        return module, report
+
+    with ThreadPoolExecutor(max_workers=args.simultanes) as pool:
+        results = dict(pool.map(one, tested))
+    for module, library in skipped.items():
+        results[module] = {"installe": None, "raison": f"bibliothèque {library} absente de l'image"}
+
+    print("Installation de l'ensemble…", flush=True)
+    together = install(FULL, tested, ("--load-language=fr_FR",))
+    print(f"{'ok   ' if together['installe'] else 'ÉCHEC'} ensemble ({together['secondes']} s)")
+
+    report = {
+        "date": datetime.date.today().isoformat(),
+        "odoo": version,
+        "sources": "commits verrouillés" if locked else "copie locale",
+        "modules": dict(sorted(results.items())),
+        "ensemble": together,
+    }
+    text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    if args.rapport:
+        args.rapport.write_text(text, encoding="utf-8", newline="\n")
+    if locked and not args.modules:
+        REPORT.write_text(text, encoding="utf-8", newline="\n")
+        print(f"Rapport : {REPORT}")
+
+    failures = [m for m, r in results.items() if r["installe"] is False]
+    print(f"Réussis {sum(r['installe'] is True for r in results.values())} ; échecs {len(failures)} "
+          f"{failures} ; non testés {len(skipped)} {sorted(skipped)}")
+    return 1 if failures or not together["installe"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

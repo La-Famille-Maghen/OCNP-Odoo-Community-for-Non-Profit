@@ -1,2 +1,7 @@
 # Documents internes à La Famille Maghen : brouillons, avis, courriers. Ne jamais les publier.
 /docs/prive/
+
+# Modules téléchargés par distribution/recuperer_modules.py
+/distribution/addons/
+/distribution/.cache/
+__pycache__/

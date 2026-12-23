@@ -3,18 +3,22 @@
 > Fichier **généré** par `scripts/inventaire_modules.py` : ne pas le modifier à la main.
 >
 > Il recense les modules présents dans l'instance interne de LFM. La présence d'un module
-> **ne prouve pas** qu'il fonctionne sur une base vierge : cette vérification reste à faire.
+> **ne prouve pas** qu'il fonctionne sur une base vierge.
+>
+> La dernière colonne ne porte que sur l'**installation** des modules OCA par
+> [`distribution/`](../distribution/README.md), pas sur le bon fonctionnement de leurs écrans.
 
-**44 modules** hors cœur Odoo.
+**45 modules** hors cœur Odoo.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Test sur base vierge |
 |---|---|---|---|---|---|---|
-| `maghen_donation_recurring` | La Famille Maghen | 19.0.1.0.0 | LGPL-3 | — | — | Non fait |
-| `maghen_esignatures_light` | La Famille Maghen | 19.0.2.0.0 | LGPL-3 | — | — | Non fait |
+| `maghen_donation_recurring` | La Famille Maghen | 19.0.1.0.1 | AGPL-3 | — | — | Non fait |
+| `maghen_esignatures_light` | La Famille Maghen | 19.0.2.2.0 | LGPL-3 | — | — | Non fait |
 | `maghen_hr_career_menu` | La Famille Maghen | 19.0.1.0.0 | LGPL-3 | — | — | Non fait |
-| `maghen_hr_recruitment_routing` | La Famille Maghen | 19.0.1.4.0 | LGPL-3 | — | — | Non fait |
-| `maghen_sentry_feedback` | La Famille Maghen | 19.0.1.0.0 | LGPL-3 | — | — | Non fait |
-| `maghen_website_livret_accueil` | La Famille Maghen | 19.0.1.0.0 | LGPL-3 | — | — | Non fait |
+| `maghen_hr_recruitment_routing` | La Famille Maghen | 19.0.1.5.0 | AGPL-3 | — | — | Non fait |
+| `maghen_sentry_feedback` | La Famille Maghen | 19.0.1.0.1 | AGPL-3 | — | — | Non fait |
+| `maghen_website_livret_accueil` | La Famille Maghen | 19.0.1.0.1 | LGPL-3 | — | — | Non fait |
+| `mail_gateway_original_sender` | La Famille Maghen | 19.0.1.0.0 | AGPL-3 | — | — | Non fait |
 | `account_budget_oca` | OCA | 19.0.1.1.0 | LGPL-3 | OCA/account-budgeting | `d811072d8e57` | Non fait |
 | `account_financial_report` | OCA | 19.0.0.0.19 | AGPL-3 | OCA/account-financial-reporting | `7e6f489df510` | Non fait |
 | `account_reconcile_oca` | OCA | 19.0.1.0.3 | AGPL-3 | OCA/account-reconcile | `a9bbab67e42f` | Non fait |
@@ -56,15 +60,7 @@
 
 ## Points de licence à faire valider
 
-Ces modules ne sont pas déclarés AGPL mais dépendent de modules AGPL. L'ensemble combiné
-est susceptible d'être soumis à l'AGPL-3 : à confirmer par une personne compétente en droit
-avant toute publication.
-
-| Module | Licence déclarée | Dépendances AGPL |
-|---|---|---|
-| `maghen_donation_recurring` | LGPL-3 | `subscription_oca` |
-| `maghen_hr_recruitment_routing` | LGPL-3 | `helpdesk_mgmt` |
-| `maghen_sentry_feedback` | LGPL-3 | `sentry` |
+Aucune incohérence détectée automatiquement.
 
 ## Modules absents du catalogue verrouillé
 
@@ -74,3 +70,4 @@ avant toute publication.
 - `maghen_hr_career_menu`
 - `maghen_sentry_feedback`
 - `maghen_website_livret_accueil`
+- `mail_gateway_original_sender`

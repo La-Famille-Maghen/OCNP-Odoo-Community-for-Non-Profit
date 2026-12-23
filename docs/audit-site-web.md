@@ -57,7 +57,7 @@ logiciel.
   deux fois sur l’accueil. Le bouton d’animation a une icône de pause et reste dans l’en-tête : avec
   les animations ajoutées depuis, il doit rester facile à trouver. Textes des pages éditoriales : un
   exemple attend la validation de LFM.
-- Lot E (23/12/2026, à publier). Retirés : 46 composants d’interface, 46 paquets directs ou leurs
+- Lot E (publié et vérifié en ligne le 23/12/2026). Retirés : 46 composants d’interface, 46 paquets directs ou leurs
   dépendances devenus inutiles (le verrou passe de 575 à 400 paquets, sans nouvelle version), la
   configuration de construction d’origine et `react-query`. Titres et descriptions séparés du texte des
   pages : le JavaScript de l’accueil passe de 181 à 154 Ko compressés, la feuille de style de 113 à

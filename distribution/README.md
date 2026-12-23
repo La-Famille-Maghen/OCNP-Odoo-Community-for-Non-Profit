@@ -10,7 +10,9 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
 
 - Odoo Community 19.0, image officielle figée par son empreinte ([`Dockerfile`](Dockerfile)) ;
 - les modules OCA de [`modules.lock.csv`](modules.lock.csv), chacun à un commit précis ;
-- les modules Odoo dont ils dépendent.
+- les applications d'Odoo Community de [`applications.txt`](applications.txt) (comptabilité, site web,
+  événements, adhésions, ressources humaines…), dans la base qui réunit tout ;
+- les modules Odoo dont les uns et les autres dépendent.
 
 Les modules `maghen_*` de La Famille Maghen et les modules tiers gratuits de la
 [matrice](../docs/compat.md) n'en font pas partie pour l'instant.

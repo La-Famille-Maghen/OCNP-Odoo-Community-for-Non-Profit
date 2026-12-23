@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Installe chaque module verrouillé sur une base vierge, puis l'ensemble d'un coup.
 
+L'ensemble comprend aussi les modules d'Odoo Community de applications.txt.
+
 Un module est réussi si Odoo se termine sans erreur et le déclare installé. Cela ne prouve pas
 que ses fonctions marchent : seulement qu'il s'installe.
 
@@ -26,6 +28,7 @@ from pathlib import Path
 
 DIR = Path(__file__).resolve().parent
 LOCK = DIR / "modules.lock.csv"
+APPS = DIR / "applications.txt"
 REPORT = DIR / "resultats-installation.json"
 FULL = "ocnp_complet"
 # Nom d'import quand il diffère du nom de la bibliothèque.
@@ -56,7 +59,7 @@ def in_db(*args: str, check: bool = True) -> subprocess.CompletedProcess:
 
 
 def install(database: str, modules: list, extra: tuple = ()) -> dict:
-    in_db("dropdb", "-U", "odoo", "--if-exists", database)
+    in_db("dropdb", "-U", "odoo", "--if-exists", "--force", database)
     start = time.monotonic()
     process = in_odoo(
         "odoo", "-d", database, "-i", ",".join(modules),
@@ -147,7 +150,7 @@ def main() -> int:
     def one(module: str):
         database = f"essai_{module}"[:63]
         report = install(database, [module])
-        in_db("dropdb", "-U", "odoo", "--if-exists", database)
+        in_db("dropdb", "-U", "odoo", "--if-exists", "--force", database)
         print(f"{'ok   ' if report['installe'] else 'ÉCHEC'} {module} ({report['secondes']} s)", flush=True)
         return module, report
 
@@ -156,8 +159,12 @@ def main() -> int:
     for module, library in skipped.items():
         results[module] = {"installe": None, "raison": f"bibliothèque {library} absente de l'image"}
 
+    # Un essai partiel n'ajoute pas les applications : il reste rapide.
+    lines = APPS.read_text(encoding="utf-8").splitlines()
+    apps = [] if args.modules else [x.strip() for x in lines if x.strip() and not x.startswith("#")]
     print("Installation de l'ensemble…", flush=True)
-    together = install(FULL, tested, ("--load-language=fr_FR",))
+    together = install(FULL, tested + apps, ("--load-language=fr_FR",))
+    together["modules_odoo_ajoutes"] = len(apps)
     print(f"{'ok   ' if together['installe'] else 'ÉCHEC'} ensemble ({together['secondes']} s)")
 
     report = {

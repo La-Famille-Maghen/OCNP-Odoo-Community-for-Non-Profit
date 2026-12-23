@@ -1,4 +1,4 @@
-import { GITHUB_URL, SITE_URL, type PagePath } from "@/lib/content";
+import { canonicalPath, GITHUB_URL, SHARE_IMAGE, SITE_URL, type PagePath } from "@/lib/content";
 
 export function createPageHead(
   title: string,
@@ -6,7 +6,7 @@ export function createPageHead(
   path: PagePath = "/",
   jsonLd?: Record<string, unknown>,
 ) {
-  const canonical = `${SITE_URL}${path}`;
+  const canonical = `${SITE_URL}${canonicalPath(path)}`;
   const structuredData =
     jsonLd ??
     (path === "/"
@@ -69,7 +69,12 @@ export function createPageHead(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_FR" },
       { property: "og:url", content: canonical },
+      { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Une équipe associative réunie autour de ses outils" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: SHARE_IMAGE },
     ],
     links: [{ rel: "canonical", href: canonical }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],

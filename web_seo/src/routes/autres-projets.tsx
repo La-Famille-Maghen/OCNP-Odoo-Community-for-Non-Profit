@@ -110,6 +110,31 @@ function OtherProjectsPage() {
           </article>
         ))}
       </section>
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12">
+        <SectionHeading eyebrow="Dans le même portefeuille" title="Deux autres initiatives." />
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {[
+            {
+              title: "Lien Social",
+              tag: "Lutte contre l’isolement",
+              text: "Un projet de mise en relation et de veille de proximité, centré sur les personnes vulnérables et les bénévoles.",
+            },
+            {
+              title: "Afrik Digital",
+              tag: "Solidarité internationale",
+              text: "Un programme visant à lever des verrous financiers, juridiques et techniques pour l’entrepreneuriat numérique en Afrique.",
+            },
+          ].map((item) => (
+            <article key={item.title} className="rounded-3xl border border-border bg-card p-7">
+              <p className="text-xs font-bold tracking-[0.12em] text-primary uppercase">
+                {item.tag}
+              </p>
+              <h3 className="mt-3 font-display text-2xl font-semibold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="border-y border-border bg-secondary/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12">
           <SectionHeading

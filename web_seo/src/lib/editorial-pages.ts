@@ -298,7 +298,7 @@ export const editorialPages = {
           },
           {
             title: "Démontrer",
-            text: "Créer un jeu de données entièrement fictif, clairement identifiable et remplaçable.",
+            text: "Proposer un module d’exemple facultatif : les données publiques de La Famille Maghen, avec des membres et des opérations fictifs.",
           },
           {
             title: "Contrôler",
@@ -335,10 +335,10 @@ export const editorialPages = {
     eyebrow: "Sécurité et données",
     title: "L’auto-hébergement donne le contrôle. Il exige aussi des responsabilités.",
     description:
-      "OCNP vise une distribution sans données réelles ni secrets. Chaque association reste responsable de la sécurité, des accès, des sauvegardes et des traitements de son installation.",
+      "OCNP vise une distribution sans données privées ni secrets. Chaque association reste responsable de la sécurité, des accès, des sauvegardes et des traitements de son installation.",
     seoTitle: "Sécurité OCNP — Données, hébergement et signalement",
     seoDescription:
-      "Hébergement, droits d’accès, sauvegardes, RGPD, données fictives et signalement de vulnérabilités : découvrez les responsabilités liées à OCNP.",
+      "Hébergement, droits d’accès, sauvegardes, RGPD, données d’exemple et signalement de vulnérabilités : découvrez les responsabilités liées à OCNP.",
     sections: [
       {
         id: "partage",
@@ -373,7 +373,7 @@ export const editorialPages = {
             ],
             [
               "Données",
-              "Des exemples fictifs",
+              "Un exemple facultatif, sans données privées",
               "Base légale, information, droits et durées de conservation",
             ],
             [
@@ -387,9 +387,9 @@ export const editorialPages = {
       {
         id: "depot",
         eyebrow: "Dépôt public",
-        title: "Aucune donnée réelle dans le code ou les exemples.",
+        title: "Aucune donnée privée dans le code ou les exemples.",
         bullets: [
-          "N’utiliser que des personnes, coordonnées, opérations et organisations fictives dans les démonstrations.",
+          "Dans les démonstrations, n’utiliser que des personnes et des opérations fictives ; seules les données publiques de La Famille Maghen servent d’association d’exemple.",
           "Ne jamais publier de mot de passe, jeton, clé privée, certificat ou information d’infrastructure sensible.",
           "Reproduire les anomalies avec un jeu minimal de données synthétiques.",
           "Contrôler les pièces jointes, exports, captures d’écran et journaux avant de les partager.",
@@ -494,7 +494,7 @@ export const editorialPages = {
       "La documentation publique d’installation n’est pas encore disponible. Cette page présente les repères déjà utiles et les guides nécessaires à une future distribution fiable.",
     seoTitle: "Documentation OCNP — Prérequis, guides et glossaire",
     seoDescription:
-      "Consultez l’état de la documentation OCNP, les prérequis d’auto-hébergement, le glossaire Odoo et les futurs guides d’installation et de contribution.",
+      "Site statique sans compte : polices auto-hébergées, messages préparés dans votre navigateur. Traitements liés à GitHub Pages et aux e-mails.",
     status: "Documentation en préparation",
     sections: [
       {
@@ -533,7 +533,7 @@ export const editorialPages = {
           {
             title: "Personnalisation",
             tag: "Intégrateurs",
-            text: "Paramétrage générique, remplacement des données fictives, extensions autorisées et limites de maintenance.",
+            text: "Paramétrage générique, retrait du module d’exemple, extensions autorisées et limites de maintenance.",
           },
           {
             title: "Contribution",
@@ -603,7 +603,7 @@ export const editorialPages = {
             ],
             [
               "Données synthétiques",
-              "Données entièrement fictives créées pour les tests et les démonstrations.",
+              "Données entièrement fictives créées pour les tests et les démonstrations. L’association d’exemple reprend en plus les seules données publiques de La Famille Maghen.",
             ],
             [
               "Non-régression",
@@ -715,6 +715,14 @@ export const editorialPages = {
           {
             label: "Ouvrir le dépôt public OCNP",
             url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/",
+          },
+          {
+            label: "Matrice des modules de l’instance interne",
+            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/docs/compat.md",
+          },
+          {
+            label: "Procédure de construction d’OCNP 19",
+            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/docs/construction-ocnp19.md",
           },
           {
             label: "Consulter le code du site vitrine",
@@ -1017,7 +1025,7 @@ export const editorialPages = {
         eyebrow: "Hébergement du site vitrine",
         title: "GitHub Pages.",
         paragraphs: [
-          "Le site ocnp.maghen.org est publié avec GitHub Pages. L’aperçu et la version accessible sur lovable.app sont hébergés séparément par Lovable.",
+          "Le site ocnp.maghen.org est publié avec GitHub Pages.",
           "Cet hébergement concerne uniquement le site de présentation. Il ne signifie pas que les futures instances OCNP des associations seront hébergées par GitHub : le modèle visé pour le logiciel est l’auto-hébergement.",
         ],
         links: [
@@ -1073,7 +1081,7 @@ export const editorialPages = {
       "Cette page explique ce qui se passe lorsque vous consultez le site, utilisez le formulaire de préparation d’e-mail ou contactez La Famille Maghen.",
     seoTitle: "Confidentialité — Site OCNP",
     seoDescription:
-      "La version statique OCNP prépare les messages localement et auto-héberge ses polices. Découvrez les traitements liés à GitHub Pages, aux versions Lovable et aux e-mails.",
+      "La version statique OCNP prépare les messages localement et auto-héberge ses polices. Découvrez les traitements liés à GitHub Pages et aux e-mails.",
     status: "Site statique sans compte utilisateur",
     sections: [
       {
@@ -1082,12 +1090,11 @@ export const editorialPages = {
         title: "Pas de compte : des traitements distincts selon l’hébergement.",
         bullets: [
           "Le site ne propose ni compte utilisateur ni espace de connexion.",
-          "Aucun outil de mesure d’audience ni bandeau publicitaire n’est ajouté dans le code de la version statique destinée à GitHub Pages.",
+          "Aucun outil de mesure d’audience ni bandeau publicitaire n’est ajouté dans le code de ce site.",
           "Les polices sont servies avec le site, sans appel au service Google Fonts.",
           "Les recherches dans la FAQ et les filtres de fonctionnalités s’exécutent dans votre navigateur.",
         ],
         paragraphs: [
-          "La version publiée sur lovable.app enregistre les pages consultées et les clics via les outils de visite de Lovable. Cette mesure est distincte de la version statique destinée à GitHub Pages. Les durées de conservation et modalités propres à Lovable ne sont pas détaillées ici et restent à documenter avant d’utiliser cette adresse comme site principal.",
           "GitHub indique que l’adresse IP des visiteurs des sites GitHub Pages est enregistrée et conservée à des fins de sécurité, que le visiteur soit connecté à GitHub ou non. Consultez sa documentation et sa politique de confidentialité.",
         ],
         links: [
@@ -1241,6 +1248,7 @@ export const editorialPages = {
           "Le code Community 19 contient le module natif partnership, qui porte Membership / Partnership. Son intégration aux Abonnements relève cependant d’Enterprise : un don régulier prêt à l’emploi ne peut pas être déduit de cette seule présence.",
           "La filière OCA vertical-association possède en branche 19.0 les modules membership, membership_variable_period et website_membership. Ils utilisent un modèle distinct du nouveau partnership natif ; coexistence, reprise de données et dépendances restent à valider.",
           "La branche 19.0 d’OCA/donation existe mais ne contenait aucun module métier lors de notre contrôle. Les modules visibles en 18.0 ne suffisent donc pas à annoncer une solution de dons en 19.0.",
+          "Dans son instance interne, La Famille Maghen teste les dons récurrents avec le module OCA subscription_oca (dépôt OCA/contract, branche 19.0) et un développement propre, maghen_donation_recurring, dont le code n’est pas encore publié et que l’association souhaite proposer à l’OCA. Cette combinaison n’est pas validée sur une base vierge.",
         ],
         links: [
           {
@@ -1711,7 +1719,7 @@ export const editorialPages = {
     eyebrow: "Finance et conformité",
     title: "Comptabilité associative complète, documents et signature.",
     description:
-      "OCNP 19 inclut, parmi les ajouts annoncés par La Famille Maghen, une comptabilité complète avec plan comptable associatif et la signature électronique des documents. Chaque association reste responsable de la validation de ses obligations.",
+      "OCNP 19 prévoit d’inclure, parmi les ajouts annoncés par La Famille Maghen, une comptabilité complète avec plan comptable associatif et la signature électronique des documents. Chaque association reste responsable de la validation de ses obligations.",
     seoTitle: "Finance, documents et signature avec OCNP — Limites",
     seoDescription:
       "Comptabilité associative, analytique, pièces, documents et signature électronique : découvrez les pistes OCNP et les validations indispensables.",

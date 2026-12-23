@@ -26,12 +26,8 @@ versionnées dans `public/__l5e/` : la publication ne dépend pas de lovable.app
 
 DNS : CNAME `ocnp` vers `la-famille-maghen.github.io`, en « DNS only ».
 
-## Réimporter depuis Lovable
+## Ne plus réimporter depuis Lovable
 
-Lovable continue d'écrire dans le dépôt temporaire, pas ici. Un réimport écraserait les
-adaptations suivantes, à conserver :
-
-- `scripts/prepare-pages.ts` : lit `.output/public` hors Lovable et utilise les images locales ;
-- `src/lib/content.ts` et `src/lib/editorial-pages.ts` : liens « code du site » vers ce dépôt,
-  texte sur l'hébergement ;
-- `public/__l5e/`, `public/.well-known/security.txt`, `.gitattributes`, ce README.
+Depuis le 23/12/2026, le site est modifié ici. Le dépôt temporaire Lovable est en retard : le
+réimporter écraserait les corrections de contenu, le catalogue complété, les adresses avec `/`
+final, l'image de partage et les images allégées.

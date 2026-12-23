@@ -250,7 +250,8 @@ function HomePage() {
               <p className="mt-5 max-w-xl leading-7 text-footer-muted">
                 OCNP 19, basé sur Odoo Community 19, est en test interne. La première sortie est
                 prévue au premier trimestre 2027. La distribution publique sera construite depuis le
-                code, avec des données fictives et une documentation vérifiable.
+                code, avec un exemple facultatif sans données privées et une documentation
+                vérifiable.
               </p>
               <Link
                 to="/feuille-de-route"
@@ -263,7 +264,7 @@ function HomePage() {
               {[
                 "Première sortie publique prévue au T1 2027",
                 "Aucun téléchargement public stable",
-                "Aucune donnée réelle de LFM dans la distribution",
+                "Aucune donnée privée de LFM dans la distribution",
               ].map((text) => (
                 <div
                   key={text}

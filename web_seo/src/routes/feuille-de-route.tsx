@@ -16,7 +16,7 @@ export const Route = createFileRoute("/feuille-de-route")({
   head: () =>
     createPageHead(
       "Feuille de route OCNP — État d’avancement",
-      "Suivez les sept étapes d’OCNP : vérifications, tests, distribution publique, documentation, associations pilotes et maintenance. OCNP 19, première sortie prévue au premier trimestre 2027.",
+      "Les sept étapes d’OCNP 19, des vérifications à la maintenance. Première sortie prévue au premier trimestre 2027.",
       "/feuille-de-route",
     ),
   component: RoadmapPage,

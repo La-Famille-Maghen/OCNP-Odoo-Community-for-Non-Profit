@@ -60,7 +60,7 @@ function FeaturesPage() {
       <PageHero
         eyebrow="Catalogue OCNP 19"
         title="Tout un écosystème. Une seule vision associative."
-        description="Le socle Odoo Community, les extensions OCA et les ajouts OCNP se complètent. Découvrez les fonctions par domaine et leur origine, sans confondre présence d’un module et validation d’un parcours."
+        description="Le socle Odoo Community, les extensions OCA, quelques modules tiers gratuits et les ajouts OCNP se complètent. Découvrez les fonctions par domaine et leur origine, sans confondre présence d’un module et validation d’un parcours."
         aside={<StatusPill>Première sortie prévue · T1 2027</StatusPill>}
       />
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12">
@@ -107,7 +107,9 @@ function FeaturesPage() {
         <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
           Ces ajouts sont annoncés par La Famille Maghen pour OCNP 19. Ils ne constituent pas une
           certification comptable ou juridique. Les applications Enterprise ne sont pas incluses ;
-          les alternatives et leur niveau de couverture restent à qualifier.
+          les alternatives et leur niveau de couverture restent à qualifier. Les développements
+          propres (préfixe maghen_) qui s’y prêtent sont destinés à être proposés à l’OCA, sans
+          garantie d’acceptation.
         </p>
       </section>
       <section className="border-y border-border bg-card" id="catalogue">
@@ -222,7 +224,9 @@ function FeaturesPage() {
                     <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
                     {item.origin === "Ajouts OCNP"
                       ? "Ajout annoncé · validation avant sortie publique"
-                      : "Présence en branche 19.0 · activation OCNP à vérifier"}
+                      : item.origin === "Modules tiers gratuits"
+                        ? "Éditeur tiers · activation OCNP à vérifier"
+                        : "Présence en branche 19.0 · activation OCNP à vérifier"}
                   </span>
                   {item.path ? (
                     <Link

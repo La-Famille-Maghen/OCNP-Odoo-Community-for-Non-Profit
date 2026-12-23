@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
-import { SITE_URL } from "@/lib/content";
+import { canonicalPath, SITE_URL } from "@/lib/content";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const router = await getRouterInstance();
-        const entries = sitemapStaticPaths(router).map((path) => ({ path }));
+        const entries = sitemapStaticPaths(router).map((path) => ({ path: canonicalPath(path) }));
         if (entries.length === 0) {
           return new Response("No discoverable pages in sitemap", {
             status: 404,

@@ -1,6 +1,12 @@
 import type { PagePath } from "./content";
 
-export const catalogOrigins = ["Toutes", "Ajouts OCNP", "Odoo Community", "Modules OCA"] as const;
+export const catalogOrigins = [
+  "Toutes",
+  "Ajouts OCNP",
+  "Odoo Community",
+  "Modules OCA",
+  "Modules tiers gratuits",
+] as const;
 export const catalogDomains = [
   "Tous",
   "Collecte",
@@ -36,7 +42,7 @@ export const featureCatalog: CatalogItem[] = [
     origin: "Ajouts OCNP",
     description:
       "Conventions, accords et documents à signer ; niveau de signature, identité, preuve et conservation à qualifier. Aucune certification eIDAS n’est présumée.",
-    modules: "Intégration OCNP",
+    modules: "Intégration OCNP ; maghen_esignatures_light en test interne",
     path: "/fonctionnalites/finance-documents",
   },
   {
@@ -45,7 +51,8 @@ export const featureCatalog: CatalogItem[] = [
     origin: "Ajouts OCNP",
     description:
       "Dossiers et coordination dans un environnement commun, avec des parcours et droits distincts selon le statut. La paie et les connexions à des portails externes ne sont pas promises.",
-    modules: "Adaptation OCNP",
+    modules:
+      "Adaptation OCNP ; maghen_hr_career_menu, maghen_hr_recruitment_routing en test interne",
     path: "/fonctionnalites/benevolat-stages",
   },
   {
@@ -54,7 +61,7 @@ export const featureCatalog: CatalogItem[] = [
     origin: "Ajouts OCNP",
     description:
       "Dons ponctuels, engagements réguliers, historique donateur et confirmations ; reçus fiscaux soumis à une validation distincte.",
-    modules: "Parcours OCNP",
+    modules: "Parcours OCNP ; maghen_donation_recurring en test interne",
     path: "/fonctionnalites/dons-adhesions",
   },
   {
@@ -71,8 +78,8 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Équipes",
     origin: "Ajouts OCNP",
     description:
-      "Relier les missions et conventions au cadre d’accueil de l’association ; le livret Maghen fournit une référence concrète, pas une intégration automatique annoncée.",
-    modules: "Parcours OCNP",
+      "Relier les missions et conventions au cadre d’accueil de l’association ; le livret Maghen est en cours d’intégration au site web dans l’instance interne.",
+    modules: "Parcours OCNP ; maghen_website_livret_accueil en test interne",
     path: "/fonctionnalites/benevolat-stages",
   },
   {
@@ -402,6 +409,98 @@ export const featureCatalog: CatalogItem[] = [
       "Cours, codes de départements, catégories de postes et calendriers ; compléments vérifiés dans le dépôt hr en branche 19.",
     modules: "hr_course, hr_department_code, hr_job_category, hr_employee_calendar_planning",
     path: "/fonctionnalites/benevolat-stages",
+  },
+  {
+    title: "Retours d’erreurs des utilisateurs",
+    domain: "Pilotage",
+    origin: "Ajouts OCNP",
+    description:
+      "Recueil des retours liés au suivi d’erreurs ; données transmises à encadrer. En test interne, non validé sur une base vierge.",
+    modules: "maghen_sentry_feedback",
+  },
+  {
+    title: "Dons et cotisations récurrents",
+    domain: "Collecte",
+    origin: "Modules OCA",
+    description:
+      "Abonnements périodiques étudiés pour les engagements réguliers ; ne constitue pas un reçu fiscal. En test interne, non validé sur une base vierge.",
+    modules: "subscription_oca",
+  },
+  {
+    title: "Assistance et demandes",
+    domain: "Relations",
+    origin: "Modules OCA",
+    description:
+      "Suivi des demandes reçues par équipe et par étape. En test interne, non validé sur une base vierge.",
+    modules: "helpdesk_mgmt",
+  },
+  {
+    title: "Relevés et rapprochement bancaires",
+    domain: "Finance",
+    origin: "Modules OCA",
+    description:
+      "Import de relevés et rapprochement des écritures. En test interne, non validé sur une base vierge.",
+    modules:
+      "account_reconcile_oca, account_statement_base, account_statement_import_base, account_statement_import_file, account_statement_import_camt, account_statement_import_sheet_file, account_statement_import_file_reconcile_oca",
+  },
+  {
+    title: "Budgets et tableaux de gestion",
+    domain: "Finance",
+    origin: "Modules OCA",
+    description:
+      "Suivi budgétaire et états de gestion paramétrables. En test interne, non validé sur une base vierge.",
+    modules: "account_budget_oca, mis_builder",
+  },
+  {
+    title: "Base documentaire",
+    domain: "Pilotage",
+    origin: "Modules OCA",
+    description:
+      "Pages de procédures, liens et accès par groupe. En test interne, non validé sur une base vierge.",
+    modules: "document_page, document_knowledge, document_url, document_page_access_group",
+  },
+  {
+    title: "Rôles et journal d’audit",
+    domain: "Pilotage",
+    origin: "Modules OCA",
+    description:
+      "Regroupement des droits par rôle et trace des modifications. En test interne, non validé sur une base vierge.",
+    modules: "base_user_role, auditlog",
+  },
+  {
+    title: "Identifiants SIREN et SIRET",
+    domain: "Relations",
+    origin: "Modules OCA",
+    description:
+      "Identifiants français sur les fiches des organisations. En test interne, non validé sur une base vierge.",
+    modules: "l10n_fr_siret",
+  },
+  {
+    title: "Exploitation et outils techniques",
+    domain: "Pilotage",
+    origin: "Modules OCA",
+    description:
+      "Configuration par environnement, alertes, suivi d’erreurs et exports. En test interne, non validé sur une base vierge.",
+    modules:
+      "server_environment, server_environment_ir_config_parameter, sentry, scheduler_error_mailer, report_xlsx, date_range, project_hr, project_task_description_template",
+  },
+  {
+    title: "Entretiens de recrutement et traçabilité RH",
+    domain: "Équipes",
+    origin: "Modules tiers gratuits",
+    description:
+      "Grilles d’entretien structurées et journal des changements d’étape des candidatures (éditeur ERP Heritage, LGPL-3). En test interne, non validé sur une base vierge.",
+    modules: "eh_hr_compat, eh_hr_core, eh_hr_recruitment",
+    path: "/fonctionnalites/benevolat-stages",
+  },
+  {
+    title: "Ergonomie de l’interface d’administration",
+    domain: "Pilotage",
+    origin: "Modules tiers gratuits",
+    description:
+      "Thème, barre d’applications, couleurs, fenêtres, fil de discussion et actualisation des vues (éditeur MuK IT, LGPL-3). En test interne, non validé sur une base vierge.",
+    modules:
+      "muk_web_theme, muk_web_appsbar, muk_web_chatter, muk_web_colors, muk_web_dialog, muk_web_group, muk_web_refresh",
   },
 ];
 

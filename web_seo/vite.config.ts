@@ -8,14 +8,19 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { pagePaths } from "./src/lib/content";
+import { canonicalPath, pagePaths } from "./src/lib/content";
 
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    pages: [...pagePaths, "/404.html", "/sitemap.xml"].map((path) => ({ path })),
-    prerender: { enabled: true, autoStaticPathsDiscovery: false, concurrency: 2 },
+    pages: [...pagePaths.map(canonicalPath), "/404.html", "/sitemap.xml"].map((path) => ({ path })),
+    prerender: {
+      enabled: true,
+      autoStaticPathsDiscovery: false,
+      crawlLinks: false,
+      concurrency: 2,
+    },
   },
 });

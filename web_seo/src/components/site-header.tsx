@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Menu, Pause, Sparkles, X } from "lucide-react";
-import logo from "@/assets/ocnp-logo.png.asset.json";
 
 const navigationGroups = [
   {
@@ -145,7 +144,9 @@ export function SiteHeader() {
             className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <img
-              src={logo.url}
+              src="/img/ocnp-logo.webp"
+              width={410}
+              height={140}
               alt="OCNP — Odoo Community For Non Profit"
               className="h-auto w-[180px] mix-blend-multiply sm:w-[205px]"
             />

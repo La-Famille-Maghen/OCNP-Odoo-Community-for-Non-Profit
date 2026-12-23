@@ -182,7 +182,7 @@ function ProjectPage() {
               <Check className="size-4 text-brand-magenta" /> Pas de code Enterprise
             </span>
             <span className="inline-flex items-center gap-2">
-              <Check className="size-4 text-brand-magenta" /> Données de démonstration fictives
+              <Check className="size-4 text-brand-magenta" /> Aucune donnée privée dans l’exemple
             </span>
           </div>
         </div>

@@ -8,8 +8,8 @@ export const getRouter = () => {
 
   const router = createRouter({
     routeTree,
-    // Accept the directory URLs used by static hosts without a prerender redirect.
-    trailingSlash: "preserve",
+    // Links point straight to the directory URLs served by GitHub Pages (no 301).
+    trailingSlash: "always",
     context: { queryClient },
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.

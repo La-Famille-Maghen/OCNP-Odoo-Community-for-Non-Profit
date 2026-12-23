@@ -1,6 +1,6 @@
 import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { pagePaths, SITE_URL } from "../src/lib/content";
+import { canonicalPath, pagePaths, SHARE_IMAGE, SITE_URL } from "../src/lib/content";
 
 export async function checkPages(directory = "dist/pages") {
   const fail = (message: string): never => {
@@ -19,22 +19,34 @@ export async function checkPages(directory = "dist/pages") {
     const canonical = [...html.matchAll(/<link\b[^>]*>/g)].filter(([tag]) =>
       tag.includes('rel="canonical"'),
     );
-    if (canonical.length !== 1 || !canonical[0]?.[0].includes(`href="${SITE_URL}${path}"`))
+    if (
+      canonical.length !== 1 ||
+      !canonical[0]?.[0].includes(`href="${SITE_URL}${canonicalPath(path)}"`)
+    )
       fail(`Wrong canonical: ${path}`);
     for (const [, attribute, raw] of html.matchAll(/\b(href|src)="([^"]+)"/g)) {
       if (!raw?.startsWith("/") || raw.startsWith("//")) continue;
       const target = raw.split(/[?#]/)[0];
-      if (!target || target === "/" || knownPaths.has(target.replace(/\/$/, ""))) continue;
+      if (!target || target === "/") continue;
+      if (knownPaths.has(target.replace(/\/$/, ""))) {
+        if (attribute === "href" && !target.endsWith("/") && !target.includes("."))
+          fail(`Redirecting link (missing /): ${path} -> ${target}`);
+        continue;
+      }
       const exists = await stat(join(directory, target)).catch(() => null);
       if (!exists) fail(`Broken ${attribute}: ${path} -> ${target}`);
     }
+    if (!html.includes(SHARE_IMAGE)) fail(`Missing share image: ${path}`);
+    const description = html.match(/name="description" content="([^"]*)"/)?.[1] ?? "";
+    if (!description || description.length > 165) fail(`Description length: ${path}`);
   }
+  await stat(join(directory, "img", "ocnp-partage.jpg"));
   const sitemap = await readFile(join(directory, "sitemap.xml"), "utf8");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   if (urls.length !== pagePaths.length || new Set(urls).size !== pagePaths.length)
     fail("Sitemap count or duplicates");
   for (const path of pagePaths)
-    if (!urls.includes(`${SITE_URL}${path}`)) fail(`Sitemap omitted ${path}`);
+    if (!urls.includes(`${SITE_URL}${canonicalPath(path)}`)) fail(`Sitemap omitted ${path}`);
   if (sitemap.includes("<lastmod>")) fail("No authoritative page dates: omit lastmod");
   if (sitemap.includes("not-found") || sitemap.includes("lovable.app"))
     fail("Nonpublic URL in sitemap");

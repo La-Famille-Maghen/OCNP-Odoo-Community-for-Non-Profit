@@ -3,6 +3,9 @@ export const RELEASE_TARGET = "Premier trimestre 2027";
 
 export const CONTACT_EMAIL = "contact@maghen.org";
 export const SITE_URL = "https://ocnp.maghen.org";
+// GitHub Pages sert chaque page depuis un dossier et redirige l’adresse sans « / » final.
+export const canonicalPath = (path: string) => (path === "/" ? "/" : `${path.replace(/\/$/, "")}/`);
+export const SHARE_IMAGE = `${SITE_URL}/img/ocnp-partage.jpg`;
 export const GITHUB_URL =
   "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/";
 export const SITE_REPOSITORY_URL =
@@ -206,7 +209,7 @@ export const roadmapSteps = [
     number: "03",
     title: "Distribution publique",
     objective: "Produire une version reproductible et indépendante des données internes.",
-    details: "Paramétrage générique, base vierge, données fictives et contrôle des artefacts.",
+    details: "Paramétrage générique, base vierge, exemple facultatif et contrôle des artefacts.",
     state: "À venir",
   },
   {

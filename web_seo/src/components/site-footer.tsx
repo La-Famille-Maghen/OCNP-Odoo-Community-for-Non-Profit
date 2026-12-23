@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Github, Mail } from "lucide-react";
-import heartIcon from "@/assets/ocnp-heart-icon.png.asset.json";
 import { CONTACT_EMAIL, GITHUB_URL, SITE_REPOSITORY_URL } from "@/lib/content";
 
 const footerGroups = [
@@ -44,7 +43,13 @@ export function SiteFooter() {
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.95fr_0.8fr]">
           <div>
             <Link to="/" className="inline-flex items-center gap-3" aria-label="OCNP — Accueil">
-              <img src={heartIcon.url} alt="" className="size-12 rounded-xl" />
+              <img
+                src="/img/ocnp-icone.webp"
+                width={96}
+                height={96}
+                alt=""
+                className="size-12 rounded-xl"
+              />
               <span>
                 <span className="block font-display text-2xl font-semibold tracking-tight">
                   OCNP

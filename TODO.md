@@ -1,14 +1,16 @@
 # TODO — OCNP
 
-Dernière mise à jour : 22/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
+Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
 
 ## À faire par Rostant (débloque le reste)
 
-- [ ] Relire puis commiter la mise à jour de la documentation.
 - [ ] Valider la liste blanche de [docs/construction-ocnp19.md](docs/construction-ocnp19.md).
-- [ ] Signaler quand Lovable a terminé : réimport dans `web_seo/`, puis plan SEO pour GitHub Pages.
-      Points à y traiter : URL canoniques et sitemap sans barre finale (GitHub Pages redirige
-      probablement `/projet` vers `/projet/`, à vérifier), image de partage `og:image` absente.
+- [ ] Relire puis commiter le site : étape 1 du [plan SEO](docs/plan-seo.md) et corrections de contenu.
+- [ ] Après publication : relancer Lighthouse et déclarer le site à la Search Console.
+- [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
+      (le bon numéro est celui du site OCNP).
+- [ ] Modules OCA : trancher la licence et signer le CLA, voir [docs/modules-oca.md](docs/modules-oca.md).
+- [ ] Modifier désormais le site dans `web_seo/`, et non plus dans Lovable.
 - [ ] Une fois le site vérifié, archiver le dépôt temporaire `…-3833afa1` (son workflow échoue).
 - [ ] Valider la publication de `docs/compat.md` (liste des modules de l'instance interne).
 - [ ] Valider les mentions légales du site (directeur de la publication, siège).

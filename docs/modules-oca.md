@@ -1,0 +1,46 @@
+# Préparer les modules `maghen_*` pour l'OCA
+
+Objectif fixé le 23/12/2026 : développer les modules `maghen_*` pour les proposer à l'Odoo
+Community Association (OCA). L'acceptation relève de l'OCA et n'est pas acquise.
+
+Le développement se fait dans le dépôt de l'instance interne, pas dans celui-ci.
+
+## Exigences
+
+Relevées dans le [guide de contribution OCA](https://github.com/OCA/odoo-community.org/blob/master/website/Contribution/CONTRIBUTING.rst)
+(document ancien, à recouper avec le gabarit du dépôt visé) et la [page CLA](https://odoo-community.org/page/cla) :
+
+- auteur complété par « Odoo Community Association (OCA) », `website` pointant vers le dépôt OCA ;
+- pas de logo ni d'identité commerciale dans le module ;
+- nom fonctionnel, préfixé par le module Odoo étendu (le préfixe `maghen_` ne suit pas cette règle) ;
+- version `19.0.x.y.z`, fragments `readme/` ;
+- code, commentaires et chaînes en anglais, traduction française par le système de traduction ;
+- tests des fonctions du module ; relecture dont au moins un membre ayant les droits d'écriture ;
+- CLA individuel signé par chaque développeur. Le cas d'une association (CLA d'entité) est à
+  demander à cla@odoo-community.org.
+
+**Licence :** ces pages ne listent pas les licences acceptées. L'AGPL-3 est l'usage courant à l'OCA.
+Passer vos modules de LGPL-3 à AGPL-3 réglerait aussi l'incohérence avec leurs dépendances AGPL.
+Décision à prendre.
+
+## État actuel
+
+Aucun des six n'a de dossier `readme/` ni de fichier de traduction, et tous sont en LGPL-3.
+
+| Module | Tests | Ce qui reste à faire | Nom et dépôt pressentis (à confirmer) |
+|---|---|---|---|
+| `maghen_donation_recurring` | 11 | Généraliser au-delà de l'usage LFM | `subscription_oca_…` dans `OCA/contract` |
+| `maghen_hr_recruitment_routing` | 36 | Découpler `helpdesk_mgmt` du recrutement | `hr_recruitment_…` |
+| `maghen_esignatures_light` | 35 | Rendre le relais configurable, découpler RH et CRM, évaluer l'accueil d'un connecteur à un service propriétaire | dépôt à déterminer |
+| `maghen_sentry_feedback` | 0 | Écrire les tests | `sentry_feedback`, à côté de `sentry` |
+| `maghen_hr_career_menu` | 0 | Module réduit à un menu : vérifier son intérêt pour d'autres | `OCA/hr` |
+| `maghen_website_livret_accueil` | 0 | Contenu propre à LFM : **pas proposable en l'état** | plutôt dans `ocnp_demo` |
+
+Plusieurs fichiers de ces modules citent les domaines `maghen.*` : à paramétrer ou retirer.
+
+## Ordre proposé
+
+1. Trancher la licence et signer le CLA.
+2. `maghen_donation_recurring` en premier : besoin très partagé par les associations et périmètre réduit.
+3. Ouvrir une discussion avec le dépôt visé avant de développer les généralisations.
+4. `maghen_sentry_feedback`, puis `maghen_hr_recruitment_routing`, puis la signature.

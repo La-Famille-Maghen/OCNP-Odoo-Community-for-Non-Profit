@@ -3,7 +3,7 @@
 **Un projet open source porté par La Famille Maghen pour aider les associations à réunir leurs principaux outils de gestion dans un environnement intégré, fondé sur Odoo Community. La version interne actuelle a été conçue et développée par MAGHEN NEGOU Rostant, le président de l'association.**
 
 > [!IMPORTANT]
-> **État du projet : première version en test interne.** OCNP n'est pas encore publié comme distribution stable et prête à installer. Le dépôt public est en cours de préparation. Les fonctionnalités, les modules complémentaires, les licences, la sécurité et la documentation doivent être vérifiés avant une première diffusion. Aucune date de publication n'est annoncée.
+> **État du projet : première version en test interne.** OCNP n'est pas encore publié comme distribution stable et prête à installer. Le dépôt public est en cours de préparation. Les fonctionnalités, les modules complémentaires, les licences, la sécurité et la documentation doivent être vérifiés avant une première diffusion. La première sortie est prévue au premier trimestre 2027, sous réserve des validations.
 
 <p align="center">
   <img src="docs/img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
@@ -141,14 +141,14 @@ Le processus de publication devra inclure notamment :
 - l'inventaire des modules et dépendances ;
 - la vérification des licences des composants ;
 - la construction depuis un environnement propre ;
-- des données de démonstration fictives ;
+- un exemple facultatif : La Famille Maghen, avec ses seules données publiques, et des opérations inventées ;
 - des tests d'installation et de non-régression ;
 - des contrôles de sécurité et de détection de secrets ;
 - une revue avant publication et un journal de version.
 
-### Données fictives et personnalisation
+### Association d'exemple et personnalisation
 
-La distribution pourra proposer un jeu de démonstration représentant une association fictive : identité, coordonnées, projets, produits, profils et opérations d'exemple. Ces données devront être clairement identifiées comme fictives et faciles à remplacer.
+La distribution proposera un module d'exemple **facultatif** représentant La Famille Maghen elle-même, à partir de ses seules données publiques. Membres, donateurs, bénévoles, opérations et montants seront inventés et signalés comme tels. Sans ce module, aucune identité de LFM n'est installée. Voir la [procédure de construction](./docs/construction-ocnp19.md).
 
 Le thème graphique de la version interne — notamment sa palette brique terre cuite — fait partie des éléments envisagés pour la distribution. Il devra être isolé, documenté et vérifié comme composant du projet avant publication.
 
@@ -177,12 +177,12 @@ Les grandes étapes envisagées sont les suivantes :
 1. **Inventorier l'existant** : modules, paramétrages, dépendances, fonctions, licences et limites.
 2. **Vérifier les composants** : disponibilité réelle dans Odoo Community 19.0, compatibilité des modules OCA et tiers, tests fonctionnels.
 3. **Clarifier le cadre de publication** : licences, droits de contribution, attribution, documentation et règles de sécurité.
-4. **Construire une distribution propre** : code versionné, données fictives, installation reproductible et contrôles automatisés.
+4. **Construire une distribution propre** : code versionné, base vierge, paramétrage explicitement autorisé, installation reproductible et contrôles automatisés ([procédure](./docs/construction-ocnp19.md)).
 5. **Documenter et tester** : installation vierge, parcours associatifs, non-régression, accessibilité et sécurité.
 6. **Ouvrir les essais à des associations pilotes** : retours d'utilisation, corrections et amélioration de la documentation.
 7. **Publier une première version** lorsque les conditions techniques, juridiques et documentaires seront réunies.
 
-Aucune date de publication n'est annoncée. Le projet préfère une diffusion vérifiée et documentée à une mise à disposition prématurée.
+La première sortie est prévue au premier trimestre 2027, sous réserve des validations. Le projet préfère une diffusion vérifiée et documentée à une mise à disposition prématurée.
 
 ## Installation et utilisation
 
@@ -240,6 +240,15 @@ Contact : [contact@maghen.org](mailto:contact@maghen.org). Les demandes de contr
 ### Contribuer sans programmer
 
 Il est possible d'aider sans écrire de code : tester les parcours, décrire les besoins de son association, relever les difficultés de compréhension, relire les guides, vérifier les libellés, proposer des scénarios comptables ou participer à l'évaluation de l'accessibilité.
+
+## Contenu du dépôt
+
+| Dossier ou fichier | Contenu |
+|---|---|
+| [`docs/`](./docs/) | Présentation, procédure de construction, matrice des modules, suivi des bugs |
+| [`web_seo/`](./web_seo/) | Code du site [ocnp.maghen.org](https://ocnp.maghen.org) |
+| [`scripts/`](./scripts/) | Génération de la matrice des modules |
+| [`TODO.md`](./TODO.md) | Travaux en cours et décisions attendues |
 
 ## Qui porte OCNP ?
 
@@ -318,7 +327,7 @@ Non. OCNP vise à fournir des outils de gestion et de suivi. Chaque association 
 
 ### Quand la première version sera-t-elle publiée ?
 
-Aucune date n'est annoncée. La publication dépendra de la réussite des vérifications techniques, juridiques, de sécurité et de documentation.
+La première sortie est prévue au premier trimestre 2027. Elle dépend de la réussite des vérifications techniques, juridiques, de sécurité et de documentation.
 
 ### Qui décide de la feuille de route ?
 

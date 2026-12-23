@@ -24,7 +24,7 @@ Nous accuserons réception dans les meilleurs délais et vous tiendrons informé
 
 - Ne jamais publier de mot de passe, jeton, clé privée, clé API ou identifiant sensible.
 - Ne jamais publier de données personnelles réelles dans les issues, commits, pull requests ou fichiers de démonstration.
-- Utiliser uniquement des données synthétiques dans les tests et les environnements de démonstration.
+- Utiliser uniquement des données synthétiques dans les tests et les environnements de démonstration. Seule exception : les données publiques de La Famille Maghen dans le module d'exemple `ocnp_demo`.
 - Signaler toute exposition accidentelle de secret ou de donnée personnelle immédiatement à [contact@maghen.org](mailto:contact@maghen.org).
 
 ## Responsabilité des installations

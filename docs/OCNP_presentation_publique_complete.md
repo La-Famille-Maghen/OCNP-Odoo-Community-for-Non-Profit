@@ -6,7 +6,7 @@
 
 > **Un projet open source au service des associations : rapprocher les outils de gestion dans un environnement intégré, fondé sur Odoo Community.**
 >
-> **Statut du projet — novembre 2026 : première version en test interne au sein de La Famille Maghen.** Le projet n'est pas encore ouvert au téléchargement public. Aucune date de publication n'est annoncée. La priorité est de vérifier les fonctions, les dépendances, la sécurité, les droits de diffusion et la documentation avant toute mise à disposition.
+> **Statut du projet — décembre 2026 : première version en test interne au sein de La Famille Maghen.** Le projet n'est pas encore ouvert au téléchargement public. La première sortie est prévue au premier trimestre 2027, sous réserve des validations. La priorité est de vérifier les fonctions, les dépendances, la sécurité, les droits de diffusion et la documentation avant toute mise à disposition.
 
 **OCNP** est un projet de La Famille Maghen (LFM), association loi 1901 à but non lucratif, reconnue de l'Économie Sociale et Solidaire (ESS) et signataire de la Charte de la Diversité.
 
@@ -49,7 +49,7 @@
 13. [Gratuité, coûts et limites de responsabilité](#13-gratuité-coûts-et-limites-de-responsabilité)
 14. [Contribuer à OCNP](#14-contribuer-à-ocnp)
 15. [Demande de bénévoles développeurs via GitHub for Nonprofits](#15-demande-de-bénévoles-développeurs-via-github-for-nonprofits)
-16. [Transparence : ce qu'OCNP ne promet pas](#16-transparence-ce-quocnp-ne-promet-pas)
+16. [Transparence : ce qu'OCNP ne promet pas](#16-transparence--ce-quocnp-ne-promet-pas)
 17. [Questions fréquentes](#17-questions-fréquentes)
 18. [À propos de La Famille Maghen](#18-à-propos-de-la-famille-maghen)
 19. [Glossaire](#19-glossaire)
@@ -185,7 +185,7 @@ Les objectifs de la première version sont les suivants :
 3. Identifier les modules OCA ou tiers nécessaires, leurs versions, leurs dépendances et leurs licences.
 4. Documenter les usages associatifs des fonctionnalités natives, y compris lorsqu'une fonction est utilisée pour un besoin différent de son intitulé technique initial.
 5. Construire une distribution propre à partir du code et d'un paramétrage générique, sans données opérationnelles réelles de LFM.
-6. Préparer des données de démonstration fictives pour rendre la découverte et les tests plus simples.
+6. Préparer un exemple facultatif (La Famille Maghen, avec ses seules données publiques, et des opérations inventées) pour rendre la découverte et les tests plus simples.
 7. Mettre en place des tests d'installation, de fonctionnement, de sécurité et de non-régression.
 8. Rédiger une documentation compréhensible pour les responsables associatifs et suffisamment précise pour les contributeurs techniques.
 9. Organiser les premiers essais avec des associations pilotes après la publication d'une version publique adaptée.
@@ -400,11 +400,11 @@ La version interne utilise un thème personnalisé dans une palette brique terre
 
 Le thème devra être traité comme un composant maintenable, et non comme une modification du cœur Odoo. Il devra être cohérent sur les écrans, formulaires, documents et emails concernés, tout en respectant les exigences d'accessibilité et de lisibilité.
 
-## 7.6. Des données de démonstration entièrement fictives
+## 7.6. Une association d'exemple sans données privées
 
-La distribution publique pourra proposer un exemple d'association avec des données synthétiques : nom fictif, coordonnées fictives, membres de démonstration, dons fictifs, projets exemples, cotisations et événements de test.
+La distribution publique proposera un module d'exemple **facultatif** représentant La Famille Maghen elle-même, à partir de ses seules données publiques : nom, RNA, SIREN, coordonnées officielles, logo et présentation de ses activités. Les membres de démonstration, dons, projets, cotisations et événements seront inventés et signalés comme tels.
 
-Ces données auront pour objectif de rendre l'installation plus pédagogique. Elles ne devront pas reproduire les données réelles de LFM, de ses bénévoles, donateurs, bénéficiaires, partenaires ou salariés.
+Cet exemple aura pour objectif de rendre l'installation plus pédagogique. Il ne devra reprendre aucune donnée non publique de LFM, ni aucune donnée réelle de ses bénévoles, donateurs, bénéficiaires, partenaires ou salariés. Sans ce module, aucune identité de LFM n'est installée.
 
 ---
 
@@ -420,12 +420,12 @@ La démarche visée est la suivante :
 2. construire l'environnement à partir d'un dépôt propre ;
 3. installer les modules et le paramétrage générique ;
 4. initialiser une base vierge ;
-5. charger uniquement des données de démonstration fictives ;
+5. charger, si on le souhaite, le module d'exemple (données publiques de LFM et opérations inventées) ;
 6. exécuter les tests d'installation et de fonctionnement ;
 7. contrôler les dépôts, artefacts, journaux et fichiers produits ;
 8. faire relire et valider la publication avant diffusion.
 
-Les scans de secrets et de données personnelles constituent des contrôles supplémentaires. Ils ne remplacent pas la règle principale : aucune base de production ni aucun export opérationnel de LFM ne doit servir de source à la distribution publique.
+Les scans de secrets et de données personnelles constituent des contrôles supplémentaires. Ils ne remplacent pas la règle principale : aucune base de production ni aucun export opérationnel de LFM ne doit servir de source à la distribution publique. La version de test de l'instance interne sert de référence à consulter ; seul un paramétrage générique inscrit sur une liste blanche peut en être repris. La [procédure de construction](construction-ocnp19.md) détaille cette règle.
 
 ## 8.2. Protection des secrets
 
@@ -652,7 +652,7 @@ OCNP n'annonce pas à ce stade de service d'hébergement géré ni de support co
 
 **La première version est en test interne au sein de La Famille Maghen.** Elle s'appuie sur Odoo Community 19 et sur les paramétrages et composants étudiés pour les usages internes de l'association.
 
-Le projet n'est pas encore présenté comme une version stable prête à être installée par des associations tierces. Les travaux de vérification, de documentation, de contrôle des licences et de préparation de la distribution publique restent nécessaires.
+Le projet n'est pas encore présenté comme une version stable prête à être installée par des associations tierces. Les travaux de vérification, de documentation, de contrôle des licences et de préparation de la distribution publique restent nécessaires. La première sortie est prévue au premier trimestre 2027, sous réserve des validations.
 
 ## 12.2. Les étapes prévues
 
@@ -660,15 +660,15 @@ Le projet n'est pas encore présenté comme une version stable prête à être i
 |---|---|---|
 | **1. Inventaire et vérification** | Décrire précisément l'existant | Inventaire des fonctions, modules, versions, dépendances, licences, paramétrages et limites |
 | **2. Stabilisation et tests** | Vérifier le fonctionnement réel | Installation propre, scénarios fonctionnels, tests automatisés, non-régression, vérification des modules complémentaires |
-| **3. Construction de la distribution publique** | Produire une version reproductible et indépendante des données internes | Construction depuis le code, paramétrage générique, base vierge, données fictives, analyse des secrets et contrôle des artefacts |
+| **3. Construction de la distribution publique** | Produire une version reproductible et indépendante des données internes | Construction depuis le code, paramétrage générique autorisé, base vierge, exemple facultatif, analyse des secrets et contrôle des artefacts |
 | **4. Documentation et cadre de contribution** | Rendre le projet compréhensible et contribuable | Guide d'installation, guides utilisateurs, documentation technique, licence, contribution, code de conduite et politique de sécurité |
 | **5. Première publication publique** | Mettre à disposition une version vérifiée | Revue finale, validation des droits, tests, publication du code et de la documentation |
 | **6. Associations pilotes** | Évaluer l'utilisation hors de LFM | Installation autonome, retours d'usage, remontée des défauts, amélioration de la documentation |
 | **7. Évolution et maintenance** | Faire vivre le projet | Corrections, suivi des versions, étude des montées de version, intégration des contributions et nouvelles fonctions validées |
 
-## 12.3. Aucun calendrier de publication annoncé
+## 12.3. Calendrier de publication
 
-Aucune date de publication n'est annoncée à ce stade. Le projet est porté notamment par des bénévoles et doit respecter des exigences de qualité, de droits et de sécurité.
+La première sortie est prévue au premier trimestre 2027, sous réserve des validations. Le projet est porté notamment par des bénévoles et doit respecter des exigences de qualité, de droits et de sécurité.
 
 LFM préfère publier une version plus tardive mais vérifiée, documentée et reproductible plutôt qu'une version rapide qui exposerait les associations utilisatrices à des erreurs ou à des risques évitables.
 
@@ -1109,7 +1109,7 @@ contact@maghen.org — https://maghen.org
 
 La transparence est une condition de confiance. À ce stade, OCNP ne promet pas :
 
-- **une date de publication précise** : la première version est en test interne ; le calendrier dépend des validations ;
+- **une date de publication ferme** : la sortie est prévue au premier trimestre 2027, sous réserve des validations ;
 - **une disponibilité immédiate au téléchargement** : la distribution publique n'est pas encore annoncée ;
 - **une compatibilité garantie avec les versions futures d'Odoo** : chaque montée de version nécessitera une étude et des tests ;
 - **les fonctionnalités propres à Odoo Enterprise** : OCNP se fonde sur Odoo Community et des composants libres autorisés ;
@@ -1222,7 +1222,7 @@ OCNP est l'un de ces projets. Il vise à mettre au service des associations une 
 
 - **AGPL :** licence libre de la famille GNU Affero GPL. Ses conditions diffèrent de celles de la LGPL ; chaque module doit être examiné selon sa licence exacte.
 - **Auto-hébergement (self-host) :** installation et exploitation d'un logiciel sur un serveur choisi par l'utilisateur, directement ou auprès d'un hébergeur.
-- **Base de démonstration :** base contenant des données fictives utilisées pour illustrer ou tester une application.
+- **Base de démonstration :** base contenant des données d'exemple, sans donnée privée, utilisées pour illustrer ou tester une application.
 - **CI/CD :** automatisation de certaines étapes de construction, de test et de livraison d'un logiciel (intégration continue et livraison/déploiement continus).
 - **Contribution :** travail proposé à un projet, par exemple code, tests, documentation, analyse, design ou retour fonctionnel.
 - **DCO (Developer Certificate of Origin) :** déclaration par laquelle un contributeur atteste notamment avoir le droit de soumettre sa contribution sous les conditions applicables. Un DCO n'est ni une licence de logiciel ni, à lui seul, une cession générale de droits.

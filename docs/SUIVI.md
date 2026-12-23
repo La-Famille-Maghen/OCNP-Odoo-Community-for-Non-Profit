@@ -4,13 +4,12 @@
 
 | N° | Constat (22/12/2026) | Impact | Piste |
 |---|---|---|---|
-| B1 | Site importé de Lovable non commité ; son build en CI n'a encore jamais tourné sur ce dépôt | Ancien site toujours en ligne | Commit, push, `gh run watch` |
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B3 | Le visuel OCNP affiche `contact@maghen.eu` | Incohérence de domaine | Régénérer l'image |
 | B4 | Licence du dépôt (GPL-3.0) non alignée avec les modules AGPL-3 ; 3 modules LGPL dépendent d'AGPL | Bloquant avant publication | Avis juridique, voir [compat.md](compat.md) |
 | B5 | La présentation annonce des modules « à identifier » alors que l'instance interne en utilise | Documentation en retard | Réaligner le § 5.1 après validation des états |
 
-## Bugs corrigés (en attente de revue)
+## Bugs corrigés
 
 | Constat | Cause | Correction |
 |---|---|---|
@@ -20,6 +19,7 @@
 | Build Lovable jamais réussi (`ENOENT dist/client`) | Hors Lovable, Nitro écrit dans `.output/public` | `scripts/prepare-pages.ts` accepte les deux |
 | Build dépendant de lovable.app pour les images | Images non versionnées | Copiées dans `web_seo/public/__l5e/` |
 | Liens « code du site » vers un dépôt privé | Dépôt temporaire non public | Liens vers `web_seo/` de ce dépôt |
+| Site Lovable à publier depuis ce dépôt | Import non commité | Commité et déployé le 22/12/2026 (workflow réussi, site en 200) |
 | Image du README cassée | Liée sur `maghen.eu` (voir B2) | Image versionnée dans le dépôt |
 
 ## Leçons apprises

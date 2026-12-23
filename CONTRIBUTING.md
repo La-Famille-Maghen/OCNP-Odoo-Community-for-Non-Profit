@@ -23,7 +23,7 @@ Contribuer sans programmer est possible et utile : tests fonctionnels, retours d
 - Ne pas modifier le cœur Odoo Community.
 - Ne pas utiliser ni redistribuer de code Odoo Enterprise.
 - Ne pas publier de secret, de donnée personnelle réelle ou d'information confidentielle dans les issues, commits ou pull requests.
-- Utiliser uniquement des données synthétiques dans les tests et les environnements de démonstration.
+- Utiliser uniquement des données synthétiques dans les tests et les environnements de démonstration. Seule exception : les données publiques de La Famille Maghen dans le module d'exemple `ocnp_demo`.
 - Respecter la licence du projet et les licences de chaque composant tiers.
 - Toute contribution est relue avant intégration.
 

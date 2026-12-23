@@ -12,7 +12,7 @@ Nous nous engageons à faire de la participation à ce projet une expérience re
 - Accepter les critiques constructives et les formuler avec soin.
 - Se concentrer sur ce qui est utile au projet et aux associations utilisatrices.
 - Respecter les règles de confidentialité : ne pas publier de données personnelles, de secrets ou d'informations internes.
-- Utiliser uniquement des données fictives dans les issues, tests et pull requests.
+- Utiliser uniquement des données fictives dans les issues, tests et pull requests. Seule exception : les données publiques de La Famille Maghen dans le module d'exemple `ocnp_demo`.
 
 ## Comportements inacceptables
 

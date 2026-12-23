@@ -204,7 +204,7 @@ function FeaturesPage() {
                     <span className="rounded-2xl bg-secondary p-3 text-primary">
                       <Icon className="size-6" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full bg-secondary px-3 py-1.5 text-[0.65rem] font-bold text-primary">
+                    <span className="rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-primary">
                       {item.origin}
                     </span>
                   </div>
@@ -220,7 +220,7 @@ function FeaturesPage() {
                     </span>
                     {item.modules}
                   </p>
-                  <span className="mt-3 flex items-start gap-2 text-[0.68rem] leading-5 text-muted-foreground">
+                  <span className="mt-3 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
                     <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
                     {item.origin === "Ajouts OCNP"
                       ? "Ajout annoncé · validation avant sortie publique"
@@ -290,7 +290,7 @@ function FeaturesPage() {
                 {inventory.modules.map((name) => (
                   <code
                     key={name}
-                    className="max-w-full rounded-lg bg-secondary px-2 py-1 text-[0.68rem] break-all text-primary"
+                    className="max-w-full rounded-lg bg-secondary px-2 py-1 text-xs break-all text-primary"
                   >
                     {name}
                   </code>

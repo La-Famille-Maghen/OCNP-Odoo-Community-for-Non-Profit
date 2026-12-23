@@ -4,7 +4,6 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,11 +12,22 @@ import { useEffect, type ReactNode } from "react";
 
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/bricolage-grotesque";
+import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
+
+// Les deux polices latines sont demandées dès le départ, pour limiter le décalage à l’affichage.
+const fontPreload = (href: string) => ({
+  rel: "preload",
+  as: "font",
+  type: "font/woff2",
+  href,
+  crossOrigin: "anonymous" as const,
+});
 
 function NotFoundComponent() {
   return (
@@ -98,6 +108,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#9A2B6D" },
     ],
     links: [
+      fontPreload(manropeLatin),
+      fontPreload(bricolageLatin),
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
@@ -124,11 +136,18 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const location = useLocation();
+  const router = useRouter();
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [location.pathname]);
+  // Le routeur gère le défilement (haut de page, ancres, retour). Seul le focus est déplacé ici,
+  // après un changement de page sans ancre.
+  useEffect(
+    () =>
+      router.subscribe("onResolved", ({ fromLocation, toLocation, pathChanged }) => {
+        if (!fromLocation || !pathChanged || toLocation.hash) return;
+        document.getElementById("contenu")?.focus({ preventScroll: true });
+      }),
+    [router],
+  );
 
   return (
     <QueryClientProvider client={queryClient}>

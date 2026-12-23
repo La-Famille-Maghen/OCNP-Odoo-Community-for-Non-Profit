@@ -94,7 +94,7 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
               className="rounded-3xl border border-border bg-card p-6 shadow-sm shadow-secondary/30"
             >
               {card.tag ? (
-                <p className="mb-3 text-[0.68rem] font-bold tracking-[0.12em] text-primary uppercase">
+                <p className="mb-3 text-xs font-bold tracking-[0.12em] text-primary uppercase">
                   {card.tag}
                 </p>
               ) : null}
@@ -116,7 +116,7 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
               </span>
               <div>
                 {step.tag ? (
-                  <p className="mb-1 text-[0.68rem] font-bold tracking-[0.12em] text-primary uppercase">
+                  <p className="mb-1 text-xs font-bold tracking-[0.12em] text-primary uppercase">
                     {step.tag}
                   </p>
                 ) : null}
@@ -150,7 +150,7 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
                     key={`${cellIndex}-${cell}`}
                     className="border-b border-border py-3 first:pt-0 last:border-0 last:pb-0"
                   >
-                    <p className="text-[0.65rem] font-bold tracking-[0.1em] text-primary uppercase">
+                    <p className="text-xs font-bold tracking-[0.1em] text-primary uppercase">
                       {section.table?.headers[cellIndex]}
                     </p>
                     <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{cell}</p>

@@ -88,7 +88,7 @@ function RoadmapPage() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <h2 className="font-display text-xl font-semibold sm:text-2xl">{step.title}</h2>
                     <span
-                      className={`rounded-full px-3 py-1 text-[0.68rem] font-bold ${step.state === "En cours" ? "bg-secondary text-primary" : "bg-muted text-muted-foreground"}`}
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${step.state === "En cours" ? "bg-secondary text-primary" : "bg-muted text-muted-foreground"}`}
                     >
                       {step.state}
                     </span>

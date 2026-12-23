@@ -133,7 +133,7 @@ function FaqPage() {
               >
                 <summary className="flex items-center justify-between gap-5 py-5 sm:py-6">
                   <span>
-                    <span className="mb-2 block text-[0.62rem] font-bold tracking-[0.12em] text-primary uppercase">
+                    <span className="mb-2 block text-xs font-bold tracking-[0.12em] text-primary uppercase">
                       {item.category}
                     </span>
                     <span className="font-display text-lg leading-7 font-semibold sm:text-xl">

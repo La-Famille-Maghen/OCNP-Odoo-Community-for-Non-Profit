@@ -152,7 +152,7 @@ function ProjectPage() {
       <section className="mx-4 rounded-[2rem] border border-footer-line bg-footer py-20 text-footer-foreground sm:mx-8 lg:mx-12 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold tracking-[0.18em] text-brand-magenta uppercase">
+            <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
               Choix techniques
             </p>
             <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl">

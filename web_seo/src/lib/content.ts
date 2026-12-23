@@ -331,7 +331,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Quelle licence sera utilisée ?",
     answer:
-      "La licence exacte d’OCNP sera indiquée avant la première publication, après vérification des droits sur le code initial et des licences des composants. Odoo Community 19 est publié sous LGPLv3 ; les modules complémentaires peuvent utiliser d’autres licences.",
+      "Le dépôt public OCNP comporte aujourd’hui un fichier LICENSE GPL-3.0 ; la licence définitive d’OCNP sera confirmée avant la première publication, après vérification des droits sur le code initial et des licences des composants. Odoo Community 19 est publié sous LGPLv3 ; les modules complémentaires peuvent utiliser d’autres licences.",
     category: "Technique",
   },
   {

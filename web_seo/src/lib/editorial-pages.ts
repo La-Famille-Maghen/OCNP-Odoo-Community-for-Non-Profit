@@ -75,7 +75,7 @@ export const editorialPages = {
         cards: [
           {
             title: "DINIS",
-            tag: "Ingénierie numérique",
+            tag: "Ingénierie numérique et innovation sociale",
             text: "Infrastructure et cloud, développement, intelligence artificielle, UI/UX, qualité et gestion de projet informatique.",
           },
           {
@@ -85,7 +85,7 @@ export const editorialPages = {
           },
           {
             title: "DAJCP",
-            tag: "Juridique et partenariats",
+            tag: "Affaires juridiques, contentieux et partenariats",
             text: "Vie associative, contrats, partenariats, subventions, éthique et conformité RGPD.",
           },
           {
@@ -95,7 +95,7 @@ export const editorialPages = {
           },
           {
             title: "DRIDP",
-            tag: "Relations institutionnelles",
+            tag: "Relations institutionnelles, donateurs et partenariats",
             text: "Relation donateurs, collecte, subventions publiques, entreprises, fondations et mécénat.",
           },
         ],
@@ -650,7 +650,7 @@ export const editorialPages = {
       {
         path: "/fonctionnalites",
         title: "Périmètre fonctionnel",
-        text: "Explorer les neuf besoins étudiés.",
+        text: "Explorer les cinq domaines étudiés.",
       },
       {
         path: "/architecture",
@@ -940,7 +940,7 @@ export const editorialPages = {
         eyebrow: "Licences et attribution",
         title: "Une licence racine ne couvre pas automatiquement tous les composants.",
         paragraphs: [
-          "Le dépôt public OCNP comporte un fichier LICENSE identifié comme GPL-3.0. Ce repère doit être lu avec le fichier lui-même et avec l’inventaire juridique de la future distribution.",
+          "Le dépôt public OCNP comporte aujourd’hui un fichier LICENSE GPL-3.0 ; la licence définitive d’OCNP sera confirmée avant la première publication, après vérification des droits sur le code initial et des licences des composants.",
           "Odoo Community, les modules OCA, les bibliothèques, les thèmes, les polices, les images et les autres dépendances peuvent relever de licences différentes. Le projet doit identifier chaque composant, conserver les mentions requises et vérifier la compatibilité avant diffusion.",
           "Toute contribution doit pouvoir être publiée avec les droits nécessaires. La mention publique d’un contributeur est facultative et nécessite son accord ; elle n’est jamais une contrepartie garantie.",
         ],

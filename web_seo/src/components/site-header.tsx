@@ -97,6 +97,7 @@ export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("motion-paused", motionPaused);
@@ -110,7 +111,13 @@ export function SiteHeader() {
 
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpenMenu(null);
+      if (event.key !== "Escape") return;
+      // Le focus revient au bouton qui avait ouvert le menu refermé.
+      const active = document.activeElement;
+      if (active?.closest("#menu-mobile")) menuButtonRef.current?.focus();
+      else active?.closest("[data-menu-group]")?.querySelector("button")?.focus();
+      setOpenMenu(null);
+      setMobileOpen(false);
     }
     function closeOnOutsideClick(event: PointerEvent) {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) setOpenMenu(null);
@@ -128,9 +135,12 @@ export function SiteHeader() {
       <a href="#contenu" className="skip-link">
         Aller au contenu principal
       </a>
-      <div className="release-banner mx-4 mt-3 rounded-2xl border border-primary/15 bg-background px-5 py-2.5 text-center text-xs font-medium text-primary sm:mx-auto sm:w-fit sm:rounded-full sm:text-sm">
+      <aside
+        aria-label="Prochaine sortie"
+        className="release-banner mx-4 mt-3 rounded-2xl border border-primary/15 bg-background px-5 py-2.5 text-center text-xs font-medium text-primary sm:mx-auto sm:w-fit sm:rounded-full sm:text-sm"
+      >
         OCNP 19 · Première sortie prévue au premier trimestre 2027 · Tests internes en cours
-      </div>
+      </aside>
       <header
         ref={headerRef}
         className="site-header sticky top-3 z-50 mx-4 mt-3 rounded-3xl border border-border/80 bg-background sm:mx-8 lg:mx-12"
@@ -153,7 +163,15 @@ export function SiteHeader() {
           </Link>
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 xl:flex">
             {navigationGroups.map((group) => (
-              <div key={group.id} className="relative">
+              <div
+                key={group.id}
+                data-menu-group
+                className="relative"
+                onBlur={(event) => {
+                  const next = event.relatedTarget;
+                  if (next && !event.currentTarget.contains(next)) setOpenMenu(null);
+                }}
+              >
                 <button
                   type="button"
                   aria-expanded={openMenu === group.id}
@@ -213,6 +231,7 @@ export function SiteHeader() {
             {motionPaused ? <Pause className="size-4" /> : <Sparkles className="size-4" />}
           </button>
           <button
+            ref={menuButtonRef}
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground xl:hidden"
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}

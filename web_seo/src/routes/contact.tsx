@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -41,9 +41,8 @@ function ContactPage() {
     }
   }
 
-  function prepareEmail(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
+  function composeMessage(form: HTMLFormElement) {
+    const data = new FormData(form);
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
     const organization = String(data.get("organization") || "Non renseignée");
@@ -61,8 +60,26 @@ function ContactPage() {
       `Organisation : ${organization}`,
       `Profil : ${profile}`,
     ].join("\n");
-    toast.info("Votre messagerie va s’ouvrir : vérifiez puis envoyez votre message.");
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[OCNP] ${subject}`)}&body=${encodeURIComponent(body)}`;
+    return { subject: `[OCNP] ${subject}`, body };
+  }
+
+  function prepareEmail(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const { subject, body } = composeMessage(event.currentTarget);
+    toast.info("Si votre messagerie ne s’ouvre pas, utilisez « Copier le message ».");
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  async function copyMessage(event: MouseEvent<HTMLButtonElement>) {
+    const form = event.currentTarget.form;
+    if (!form?.reportValidity()) return;
+    const { subject, body } = composeMessage(form);
+    try {
+      await navigator.clipboard.writeText(`À : ${CONTACT_EMAIL}\nObjet : ${subject}\n\n${body}`);
+      toast.success("Message copié : collez-le dans votre messagerie.");
+    } catch {
+      toast.error(`Copie impossible. Vous pouvez écrire directement à ${CONTACT_EMAIL}.`);
+    }
   }
 
   return (
@@ -188,10 +205,19 @@ function ContactPage() {
               <p className="max-w-sm text-xs leading-5 text-muted-foreground">
                 N’incluez aucun mot de passe, secret ou donnée personnelle d’une autre personne.
               </p>
-              <button type="submit" className="button-primary shrink-0">
-                Préparer l’e-mail <Send className="size-4" />
-              </button>
+              <div className="flex shrink-0 flex-col gap-3">
+                <button type="submit" className="button-primary">
+                  Préparer l’e-mail <Send className="size-4" />
+                </button>
+                <button type="button" onClick={copyMessage} className="button-secondary">
+                  Copier le message <Clipboard className="size-4" />
+                </button>
+              </div>
             </div>
+            <p className="mt-4 text-xs leading-5 text-muted-foreground">
+              Rien ne s’ouvre ? Copiez le message, puis collez-le dans votre messagerie, à l’adresse{" "}
+              {CONTACT_EMAIL}.
+            </p>
           </form>
         </div>
 

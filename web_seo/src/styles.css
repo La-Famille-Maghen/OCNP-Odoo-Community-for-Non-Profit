@@ -604,6 +604,9 @@ details[open] .faq-chevron {
 #contenu {
   scroll-margin-top: 8rem;
 }
+#contenu:focus-visible {
+  outline: none;
+}
 #contenu [id] {
   scroll-margin-top: 8rem;
 }

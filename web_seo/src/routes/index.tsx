@@ -96,7 +96,7 @@ function HomePage() {
                 <Check className="size-4 text-primary" /> Code source ouvert à terme
               </span>
               <span className="inline-flex items-center gap-2">
-                <Check className="size-4 text-primary" /> Sans licence OCNP
+                <Check className="size-4 text-primary" /> Sans redevance de licence
               </span>
               <span className="inline-flex items-center gap-2">
                 <Check className="size-4 text-primary" /> Données chez vous
@@ -109,6 +109,8 @@ function HomePage() {
             <div className="relative overflow-hidden rounded-[2rem] border border-primary/10 bg-card shadow-2xl shadow-secondary/70">
               <img
                 src={collaboration.url}
+                srcSet={`/img/ocnp-collaboration-640.webp 640w, /img/ocnp-collaboration-960.webp 960w, ${collaboration.url} 1472w`}
+                sizes="(min-width: 1280px) 548px, (min-width: 1024px) 45vw, (min-width: 654px) 590px, calc(100vw - 2.5rem)"
                 alt="Illustration d’une équipe associative réunie autour de ses dons, documents et projets"
                 width={1472}
                 height={1104}
@@ -121,7 +123,7 @@ function HomePage() {
               </div>
             </div>
             <div className="hero-label absolute -top-5 right-4 rounded-2xl border border-primary/15 bg-card px-4 py-3 shadow-lg shadow-secondary/50">
-              <span className="block text-[0.65rem] font-bold tracking-wider text-primary uppercase">
+              <span className="block text-xs font-bold tracking-wider text-primary uppercase">
                 Première sortie prévue
               </span>
               <span className="mt-1 block font-display text-xl font-semibold">T1 2027</span>
@@ -138,7 +140,10 @@ function HomePage() {
           {[
             { value: "OCNP 19", label: "Le même numéro que sa base Odoo Community 19" },
             { value: "T1 2027", label: "Première sortie publique prévue, après validation" },
-            { value: "3 socles", label: "Odoo Community, modules OCA et adaptations OCNP" },
+            {
+              value: "4 niveaux",
+              label: "Odoo Community, modules OCA, modules tiers gratuits et ajouts OCNP",
+            },
           ].map((stat, index) => (
             <div
               key={stat.value}
@@ -153,7 +158,7 @@ function HomePage() {
             </div>
           ))}
         </div>
-        <p className="border-t border-border px-5 py-3 text-center text-[0.68rem] text-muted-foreground">
+        <p className="border-t border-border px-5 py-3 text-center text-xs text-muted-foreground">
           Une version en test interne. Une échéance prévisionnelle. Aucun téléchargement public
           stable annoncé.
         </p>
@@ -241,7 +246,7 @@ function HomePage() {
         <div className="overflow-hidden rounded-[2rem] border border-footer-line bg-footer text-footer-foreground">
           <div className="grid lg:grid-cols-[1fr_0.9fr]">
             <div className="p-8 sm:p-12 lg:p-14">
-              <p className="text-xs font-bold tracking-[0.18em] text-brand-magenta uppercase">
+              <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
                 Transparence par principe
               </p>
               <h2 className="mt-5 font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">

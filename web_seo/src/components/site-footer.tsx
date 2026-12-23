@@ -42,7 +42,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.95fr_0.8fr]">
           <div>
-            <Link to="/" className="inline-flex items-center gap-3" aria-label="OCNP — Accueil">
+            <Link to="/" className="inline-flex items-center gap-3">
               <img
                 src="/img/ocnp-icone.webp"
                 width={96}

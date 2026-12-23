@@ -42,7 +42,7 @@ const workPackages = [
     letter: "C",
     title: "Distribution reproductible",
     text: "Assembler la distribution depuis les sources, initialiser une base vierge et contrôler secrets et données interdites.",
-    deliverable: "Objectif complémentaire, sans nuire aux lots A, B et D",
+    deliverable: "Livrable : procédure de construction vérifiée (lot complémentaire)",
   },
   {
     letter: "D",
@@ -92,15 +92,15 @@ function ContributePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-brand-magenta uppercase">
+              <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
                 Mission bénévole envisagée
               </p>
               <h2 className="mt-5 font-display text-3xl leading-tight font-semibold sm:text-4xl">
                 Une petite équipe. Quatre lots de travail concrets.
               </h2>
               <p className="mt-5 leading-7 text-footer-muted">
-                La demande envisagée via GitHub for Nonprofits vise une équipe de trois bénévoles,
-                avec un périmètre précis et des livrables vérifiables.
+                La mission envisagée réunit une équipe de trois bénévoles, avec un périmètre précis
+                et des livrables vérifiables.
               </p>
               <div className="mt-8 grid grid-cols-2 gap-4">
                 <div className="rounded-2xl border border-footer-line p-5">
@@ -163,7 +163,7 @@ function ContributePage() {
           </ol>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className="button-primary">
-              Préparer ma candidature <ArrowRight className="size-4" />
+              Proposer mon aide <ArrowRight className="size-4" />
             </Link>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="button-secondary">
               <Github className="size-4" /> Voir le dépôt <ArrowUpRight className="size-4" />

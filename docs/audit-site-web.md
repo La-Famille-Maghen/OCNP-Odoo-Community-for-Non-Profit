@@ -1,7 +1,7 @@
 # Audit du site ocnp.maghen.org
 
 Audit du 23/12/2026, sur la version en ligne (déploiement du commit `05cc385`).
-Les corrections proposées ne sont pas appliquées.
+État des corrections : voir « Suivi ».
 
 ## En bref
 
@@ -17,6 +17,23 @@ logiciel.
 | Robustesse | Aucune erreur console, aucun débordement horizontal jusqu'à 320 px |
 | Liens | Aucun lien interne cassé, 38 liens externes joignables |
 | Clavier | Lien d'évitement et contour de focus visibles |
+
+## Suivi
+
+**Lot A appliqué dans le code le 23/12/2026** (points 1, 3, 4, 10, 11, 12), pas encore publié.
+
+| Mesure sur l'accueil (Lighthouse, export servi en local) | Sans préchargement des polices | Avec |
+|---|---|---|
+| Décalage à l'affichage, ordinateur | 0,160 | 0,000 |
+| Décalage à l'affichage, mobile | 0,145 | 0,000 |
+| Premier affichage (FCP), mobile | 2,72 s | 2,27 s |
+
+- Accessibilité 100 sur les cinq pages repassées dans Lighthouse ; aucune anomalie axe-core sur les
+  21 pages à 360 et 1366 px ; plus de texte sous 12 px.
+- Image d'accueil : 25 Ko en 640 px et 46 Ko en 960 px, au lieu de 146 Ko.
+- Le LCP mobile de l'accueil reste voisin de 3 s, au-dessus du seuil de 2,5 s.
+- Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration
+  d'accessibilité, les menus de l'en-tête sans JavaScript (point 11).
 
 ## Priorités
 

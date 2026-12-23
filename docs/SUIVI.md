@@ -16,10 +16,7 @@
 | Build Jekyll en échec : `command not found: jekyll` | `setup-ruby` cherchait le `Gemfile` à la racine | `working-directory: web_seo` |
 | Tout le dépôt publié comme site | Second workflow `static.yml` (`path: '.'`) concurrent | Workflow supprimé |
 | `ocnp.maghen.org` destiné à afficher e-PhotoID Express | `web_seo/` copié tel quel, seul le domaine remplacé | Vrai site OCNP |
-| Build Lovable jamais réussi (`ENOENT dist/client`) | Hors Lovable, Nitro écrit dans `.output/public` | `scripts/prepare-pages.ts` accepte les deux |
-| Build dépendant de lovable.app pour les images | Images non versionnées | Copiées dans `web_seo/public/__l5e/` |
 | Liens « code du site » vers un dépôt privé | Dépôt temporaire non public | Liens vers `web_seo/` de ce dépôt |
-| Site Lovable à publier depuis ce dépôt | Import non commité | Commité et déployé le 22/12/2026 (workflow réussi, site en 200) |
 | 20 adresses du sitemap sur 21 répondaient 301 | Canoniques sans `/` final | Corrigé, contrôlé par `check-pages.ts`, publié le 23/12/2026 |
 | Image du README cassée | Liée sur `maghen.eu` (voir B2) | Image versionnée dans le dépôt |
 | Lien direct vers une section resté en haut de page (B8) | Défilement forcé dans `__root.tsx`, en plus de celui du routeur | Effet supprimé, vérifié en ligne le 23/12/2026 |

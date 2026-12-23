@@ -17,15 +17,13 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Lot C de l’audit (catalogue, bandeau mobile) : publié et vérifié en ligne le 23/12/2026.
 - [ ] Valider l’exemple de texte « le bénéfice d’abord » (`docs/prive/ocnp-lot-c-textes.md`).
 - [ ] Relire puis commiter le lot E (entretien du site), puis le vérifier en ligne.
-- [ ] Décider pour `web_seo/.lovable/` : dernier reste de Lovable, conservé en attendant.
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
       (le bon numéro est celui du site OCNP).
 - [ ] Modules OCA : trancher la licence et signer le CLA, voir [docs/modules-oca.md](docs/modules-oca.md).
-- [x] Site déplacé dans son propre dépôt, monté en sous-module dans `web_seo/` ; plus de réimport Lovable.
-- [ ] Débrancher Lovable, dépublier la version `lovable.app`, puis supprimer le dépôt temporaire
-      `…-3833afa1` (sauvegarde locale faite).
+- [x] Site déplacé dans son propre dépôt, monté en sous-module dans `web_seo/`.
+- [ ] Dépublier l’ancienne copie du site, encore en ligne sur `lovable.app`, depuis le compte Lovable.
 - [ ] Valider la publication de `docs/compat.md` (liste des modules de l'instance interne).
 - [ ] Valider les mentions légales du site (directeur de la publication, siège).
 - [ ] Faire trancher la licence : le dépôt est en GPL-3.0, beaucoup de modules sont en AGPL-3.
@@ -57,7 +55,7 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 
 ## Idées proposées (à arbitrer)
 
-- **Diagnostic « Vos besoins »** : la page écrite avant l'import Lovable (commit `b05cad0`) peut
+- **Diagnostic « Vos besoins »** : la page écrite avant le 22/12/2026 (commit `b05cad0`) peut
   être réécrite en route React.
 - **« OCNP en une commande »** : démo jetable avec les données publiques de LFM, pour essayer sans risque.
 - **Profils d'installation** (`sportive`, `culturelle`, `solidaire`) : une page « Vos besoins »

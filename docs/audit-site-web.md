@@ -59,7 +59,7 @@ logiciel.
   exemple attend la validation de LFM.
 - Lot E (23/12/2026, à publier). Retirés : 46 composants d’interface, 46 paquets directs ou leurs
   dépendances devenus inutiles (le verrou passe de 575 à 400 paquets, sans nouvelle version), la
-  configuration de construction Lovable et `react-query`. Titres et descriptions séparés du texte des
+  configuration de construction d’origine et `react-query`. Titres et descriptions séparés du texte des
   pages : le JavaScript de l’accueil passe de 181 à 154 Ko compressés, la feuille de style de 113 à
   62 Ko. Ajoutés : icônes, logo et profils de l’association dans les données structurées, fil d’Ariane
   à noms courts, lien de signalement privé sur la page « Sécurité ». Les 33 erreurs de type sont
@@ -88,7 +88,7 @@ P1 : défaut avéré ou obligation. P2 : qualité perçue. P3 : entretien.
 | 11 | P2 | Accessibilité : contraste et six points de navigation | Faible | Code |
 | 12 | P2 | Accueil qui bouge au chargement, image principale surdimensionnée | Faible | Code |
 | 13 | P3 | Contenu de toutes les pages éditoriales chargé partout | Moyen | Code |
-| 14 | P3 | Code et dépendances hérités de Lovable | Moyen | Code |
+| 14 | P3 | Code et dépendances hérités de l’outil d’origine | Moyen | Code |
 | 15 | P3 | Données structurées, icônes, durcissement | Faible | Code et LFM |
 
 ## P1 — À corriger en premier
@@ -237,16 +237,15 @@ leurs titres et descriptions viennent du même fichier. Le fichier principal pè
 dont environ la moitié n'est pas utilisée au premier affichage de l'accueil. Séparer les métadonnées
 des contenus et retirer `react-query`, qui ne charge aucune donnée.
 
-### 14. Héritage de Lovable
+### 14. Héritage de l’outil de conception d’origine
 
 Le pied de page invite à lire le code du site, qui contient encore :
 
 - 45 composants d'interface sur 46 non utilisés, et près de 40 dépendances importées seulement par eux
   ou nulle part ;
 - des données inutilisées (`features`, neuf entrées) ;
-- un rapport d'erreurs destiné à Lovable et un téléchargement de secours depuis `lovable.app` dans
-  [prepare-pages.ts](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/scripts/prepare-pages.ts) ;
-- [AGENTS.md](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/AGENTS.md), qui décrit une connexion à Lovable, et `roadmap.md`, dépassé.
+- des fichiers et du code propres à cet outil : rapport d'erreurs, téléchargement de secours,
+  consignes et feuille de route dépassées.
 
 ### 15. Référencement et durcissement
 

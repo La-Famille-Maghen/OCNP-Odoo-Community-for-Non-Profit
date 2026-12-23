@@ -12,7 +12,10 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Fiche GitHub renseignée et quatre premiers tickets créés (#1 à #4, 23/12/2026).
 - [x] Nom du projet décidé (23/12/2026) : nom conservé, avec le second nom « Outil Collaboratif Numérique Partagé »,
       basé sur Odoo Community 19.
-- [ ] Relire puis commiter les animations du site, et les regarder en ligne (23/12/2026).
+- [x] Animations du site publiées et vérifiées en ligne (23/12/2026). Leur rythme reste à juger à l’œil,
+      et Safari, Firefox et un vrai téléphone n’ont pas été essayés.
+- [ ] Relire puis commiter le lot C de l’audit (catalogue, bandeau mobile), puis le vérifier en ligne.
+- [ ] Valider l’exemple de texte « le bénéfice d’abord » (`docs/prive/ocnp-lot-c-textes.md`).
 - [ ] Corriger les 33 erreurs de type du site (liens sans `/` final), puis faire jouer `tsc` par la
       vérification du dépôt `web_seo`. Elles datent d’avant les animations.
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).

@@ -51,6 +51,12 @@ logiciel.
   aux tickets (publié et vérifié en ligne le 23/12/2026).
 - Point 6, décision de LFM du 23/12/2026 : nom conservé, avec le second nom « Outil Collaboratif Numérique Partagé »,
   basé sur Odoo Community 19.
+- Lot C, partie code (23/12/2026, à publier). Catalogue en tête de page, cartes repliées et groupées
+  par domaine : sur mobile, la recherche passe de 2 598 à 501 px et la page de 32 659 à 12 196 px.
+  Bandeau sur une ligne de 320 à 1366 px, bouton d’action de l’accueil visible à 360 × 640, « 2027 »
+  deux fois sur l’accueil. Le bouton d’animation a une icône de pause et reste dans l’en-tête : avec
+  les animations ajoutées depuis, il doit rester facile à trouver. Textes des pages éditoriales : un
+  exemple attend la validation de LFM.
 - Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration
   d'accessibilité, les menus de l'en-tête sans JavaScript (point 11).
 

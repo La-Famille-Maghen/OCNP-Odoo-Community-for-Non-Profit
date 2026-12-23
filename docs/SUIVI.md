@@ -51,3 +51,5 @@
   le routeur n’a pas vu le défilement et le retour arrière semble cassé (fausse alerte).
 - Apparition au défilement : ne masquer qu’après le chargement et seulement sous l’écran, et couper
   les `transition` pendant l’animation, car une transition l’emporte sur une animation.
+- Changer la taille d’un titre peut recréer un décalage à l’arrivée des polices, que l’équilibrage des
+  lignes (`text-balance`) amplifie : remesurer à plusieurs largeurs.

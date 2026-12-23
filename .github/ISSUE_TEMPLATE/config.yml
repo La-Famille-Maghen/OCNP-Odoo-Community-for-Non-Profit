@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Signaler une faille de sécurité
+    url: https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/SECURITY.md
+    about: Ne décrivez pas une faille dans un ticket public ; suivez la procédure de signalement.
+  - name: Proposer une modification du site
+    url: https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo
+    about: Les demandes de fusion qui touchent ocnp.maghen.org s’ouvrent dans le dépôt du site.

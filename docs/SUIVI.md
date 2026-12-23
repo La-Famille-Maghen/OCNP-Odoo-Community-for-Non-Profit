@@ -25,7 +25,7 @@
 | Image du README cassée | Liée sur `maghen.eu` (voir B2) | Image versionnée dans le dépôt |
 | Lien direct vers une section resté en haut de page (B8) | Défilement forcé dans `__root.tsx`, en plus de celui du routeur | Effet supprimé, vérifié en ligne le 23/12/2026 |
 | Accueil qui bougeait au chargement (décalage 0,160) | Polices arrivées après le premier affichage | Polices latines préchargées (Lighthouse en ligne : 0,000 ; suite en B9) |
-| Sur connexion lente, l’accueil bougeait à l’arrivée des polices (B9, 0,156) | Police de repli plus étroite : le titre gagnait une ligne | Polices de repli tirées d’Arial et réglées sur la largeur des polices du site (pire cas mesuré : 0,094) ; à vérifier en ligne |
+| Sur connexion lente, l’accueil bougeait à l’arrivée des polices (B9, 0,156) | Police de repli plus étroite : le titre gagnait une ligne | Polices de repli tirées d’Arial et réglées sur la largeur des polices du site (pire cas mesuré : 0,094), vérifié en ligne le 23/12/2026 |
 
 ## Leçons apprises
 
@@ -45,3 +45,5 @@
 - `web_seo/` est un sous-module : pousser son commit d’abord, puis commiter le pointeur, qui publie.
 - Précharger une police ne garantit pas qu’elle arrive avant le premier affichage : tester en retardant
   les polices, et donner au repli la même largeur.
+- En test automatisé, laisser passer une image après un défilement par script avant de cliquer : sinon
+  le routeur n’a pas vu le défilement et le retour arrière semble cassé (fausse alerte).

@@ -36,12 +36,16 @@ logiciel.
   2,46 s (sous le seuil de 2,5 s, contre environ 3 s sur l'export local).
 - Limite constatée : en test sur connexion ralentie, les polices arrivent après le premier affichage et
   le titre de l'accueil bougeait encore sur ordinateur (0,14, bug B9).
-- B9 corrigé dans le code le 23/12/2026, pas encore publié : polices de repli à la même largeur. Polices
-  retardées, sur 21 largeurs d'accueil, le pire décalage passe de 0,159 à 0,094 ; au-dessus de 0,1 : de
-  6 largeurs à aucune.
-- Point 2 traité dans le code le 23/12/2026, à valider par LFM : hébergeur et adresse ; responsable,
-  base légale, durée de 3 ans, destinataires, transferts, droits et CNIL. GitHub ne publie pas de numéro
-  de téléphone, la page le dit.
+- B9 corrigé, publié et vérifié en ligne le 23/12/2026 : polices de repli à la même largeur. Polices
+  retardées, sur 21 largeurs d'accueil, le pire décalage passe de 0,159 en local avant correction à
+  0,092 en ligne ; au-dessus de 0,1 : de 6 largeurs à aucune. Sur les 21 pages, maximum 0,094 et aucun
+  titre ne change de hauteur.
+- Lighthouse en ligne après publication : accueil sur ordinateur 100 partout (trois passages) ; mobile
+  96 à 97 en performances, 100 ailleurs, décalage nul. Les deux pages légales : 100 sur ordinateur, 97
+  en performances sur mobile.
+- Point 2 publié le 23/12/2026, texte à valider par LFM : hébergeur et adresse ; responsable, base
+  légale, durée de 3 ans, destinataires, transferts, droits et CNIL. GitHub ne publie pas de numéro de
+  téléphone, la page le dit.
 - Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration
   d'accessibilité, les menus de l'en-tête sans JavaScript (point 11).
 

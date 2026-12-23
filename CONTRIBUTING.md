@@ -12,6 +12,10 @@ Lisez le [README](./README.md) et la [présentation complète du projet](./docs/
 - Lire la documentation disponible et signaler les imprécisions par une issue.
 - Manifester votre intérêt par email : [contact@maghen.org](mailto:contact@maghen.org) en indiquant votre domaine de compétence, le type de contribution souhaité et vos disponibilités.
 
+## Modifier le site
+
+Le code de [ocnp.maghen.org](https://ocnp.maghen.org) a [son propre dépôt](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo) : les demandes de fusion qui touchent le site s'ouvrent là-bas. Les tickets restent dans le dépôt principal.
+
 ## Profils recherchés
 
 Développeurs Python / Odoo, spécialistes OCA, administrateurs systèmes et DevOps, testeurs QA, designers UI/UX, rédacteurs techniques, juristes, comptables associatifs, responsables associatifs et associations pilotes.

@@ -243,10 +243,18 @@ Il est possible d'aider sans écrire de code : tester les parcours, décrire les
 
 ## Contenu du dépôt
 
+Le code du site vit dans [son propre dépôt](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo), monté ici comme sous-module dans `web_seo/`. Pour récupérer les deux en une commande :
+
+```sh
+git clone --recurse-submodules https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit.git
+```
+
+Un clone sans `--recurse-submodules` laisse `web_seo/` vide : lancez alors `git submodule update --init`. Pour mettre à jour un dépôt déjà cloné : `git pull --recurse-submodules`. La publication du site est décrite dans le [README du sous-module](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo#publication).
+
 | Dossier ou fichier | Contenu |
 |---|---|
 | [`docs/`](./docs/) | Présentation, procédure de construction, matrice des modules, suivi des bugs |
-| [`web_seo/`](./web_seo/) | Code du site [ocnp.maghen.org](https://ocnp.maghen.org) |
+| [`web_seo/`](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo) | Code du site [ocnp.maghen.org](https://ocnp.maghen.org) (sous-module) |
 | [`scripts/`](./scripts/) | Génération de la matrice des modules |
 | [`TODO.md`](./TODO.md) | Travaux en cours et décisions attendues |
 

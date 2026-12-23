@@ -20,7 +20,7 @@ logiciel.
 
 ## Suivi
 
-**Lot A appliqué dans le code le 23/12/2026** (points 1, 3, 4, 10, 11, 12), pas encore publié.
+**Lot A publié et contrôlé en ligne le 23/12/2026** (points 1, 3, 4, 10, 11, 12).
 
 | Mesure sur l'accueil (Lighthouse, export servi en local) | Sans préchargement des polices | Avec |
 |---|---|---|
@@ -31,7 +31,11 @@ logiciel.
 - Accessibilité 100 sur les cinq pages repassées dans Lighthouse ; aucune anomalie axe-core sur les
   21 pages à 360 et 1366 px ; plus de texte sous 12 px.
 - Image d'accueil : 25 Ko en 640 px et 46 Ko en 960 px, au lieu de 146 Ko.
-- Le LCP mobile de l'accueil reste voisin de 3 s, au-dessus du seuil de 2,5 s.
+- En ligne (Lighthouse) : accueil sur ordinateur 100 en performances et en accessibilité, décalage nul
+  sur trois passages ; cinq pages sur mobile à 96 ou 97, accessibilité 100, décalage nul, LCP de 2,22 à
+  2,46 s (sous le seuil de 2,5 s, contre environ 3 s sur l'export local).
+- Limite constatée : en test sur connexion ralentie, les polices arrivent après le premier affichage et
+  le titre de l'accueil bouge encore sur ordinateur (0,14). Voir B9 dans [SUIVI.md](SUIVI.md).
 - Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration
   d'accessibilité, les menus de l'en-tête sans JavaScript (point 11).
 
@@ -67,7 +71,7 @@ laisse le visiteur en haut ou presque. Tout lien partagé vers une section est c
 JavaScript, le navigateur arrive au bon endroit ; les clics dans le sommaire fonctionnent aussi.
 
 - **Cause** : le défilement forcé à l'ouverture, ligne 130 de
-  [__root.tsx](../web_seo/src/routes/__root.tsx).
+  [__root.tsx](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/src/routes/__root.tsx).
 - **Correctif** : supprimer cet effet ; le routeur gère déjà le défilement.
 - **Vérifié** sur une copie locale : les trois ancres arrivent sur leur section, la navigation revient
   toujours en haut et le bouton « Retour » retrouve la position.
@@ -90,7 +94,7 @@ n'est pas un avis juridique.
 
 ### 3. « Sans licence OCNP »
 
-La formule, ligne 99 de [index.tsx](../web_seo/src/routes/index.tsx), veut dire « sans redevance ».
+La formule, ligne 99 de [index.tsx](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/src/routes/index.tsx), veut dire « sans redevance ».
 On peut la lire « sans licence », alors que la licence est justement à l'étude. Proposition :
 « Sans redevance de licence ».
 
@@ -158,9 +162,9 @@ recherche n'apparaît qu'à 2 600 px (1 580 px sur ordinateur).
 
 | Constat | Où | Proposition |
 |---|---|---|
-| « 3 socles » alors que le catalogue distingue quatre origines depuis l'ajout des modules tiers | [index.tsx](../web_seo/src/routes/index.tsx), ligne 141 | « 4 niveaux », comme sur « Architecture » |
-| « neuf besoins étudiés » ; la même page parle de « cinq domaines » | [editorial-pages.ts](../web_seo/src/lib/editorial-pages.ts), ligne 653 | « les cinq domaines » |
-| « La demande envisagée via GitHub for Nonprofits », « sans nuire aux lots A, B et D » | [contribuer.tsx](../web_seo/src/routes/contribuer.tsx) | Retirer le vocabulaire interne |
+| « 3 socles » alors que le catalogue distingue quatre origines depuis l'ajout des modules tiers | [index.tsx](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/src/routes/index.tsx), ligne 141 | « 4 niveaux », comme sur « Architecture » |
+| « neuf besoins étudiés » ; la même page parle de « cinq domaines » | [editorial-pages.ts](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/src/lib/editorial-pages.ts), ligne 653 | « les cinq domaines » |
+| « La demande envisagée via GitHub for Nonprofits », « sans nuire aux lots A, B et D » | [contribuer.tsx](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/src/routes/contribuer.tsx) | Retirer le vocabulaire interne |
 | « Préparer ma candidature » pour une contribution bénévole | idem | « Proposer mon aide » |
 | La gouvernance annonce une licence GPL-3.0, la FAQ dit qu'elle sera indiquée plus tard | `/gouvernance`, `/faq` | Une même phrase : fichier actuel GPL-3.0, choix définitif à venir |
 | Sigles DINIS, DRH, DAJCP, DAF, DRIDP non développés | `/association` | Les développer |
@@ -212,8 +216,8 @@ Le pied de page invite à lire le code du site, qui contient encore :
   ou nulle part ;
 - des données inutilisées (`features`, neuf entrées) ;
 - un rapport d'erreurs destiné à Lovable et un téléchargement de secours depuis `lovable.app` dans
-  [prepare-pages.ts](../web_seo/scripts/prepare-pages.ts) ;
-- [AGENTS.md](../web_seo/AGENTS.md), qui décrit une connexion à Lovable, et `roadmap.md`, dépassé.
+  [prepare-pages.ts](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/scripts/prepare-pages.ts) ;
+- [AGENTS.md](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo/blob/main/AGENTS.md), qui décrit une connexion à Lovable, et `roadmap.md`, dépassé.
 
 ### 15. Référencement et durcissement
 

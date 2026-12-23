@@ -1,0 +1,3 @@
+[submodule "web_seo"]
+	path = web_seo
+	url = https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo.git

@@ -1,14 +1,17 @@
 name: Site web_seo (GitHub Pages)
 
+# web_seo est un sous-module : ce qui change ici est son pointeur, pas ses fichiers.
 on:
   push:
     branches: [main]
     paths:
-      - 'web_seo/**'
+      - 'web_seo'
+      - '.gitmodules'
       - '.github/workflows/deploy.yml'
   pull_request:
     paths:
-      - 'web_seo/**'
+      - 'web_seo'
+      - '.gitmodules'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -28,6 +31,8 @@ jobs:
         working-directory: web_seo
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5

@@ -4,6 +4,7 @@
 
 | N° | Constat (22/12/2026) | Impact | Piste |
 |---|---|---|---|
+| B9 | Sur connexion lente, le titre de l’accueil bouge encore à l’arrivée des polices (0,14 en test ralenti, 0 dans Lighthouse) | Gêne au premier passage | Police de repli aux mêmes dimensions (`size-adjust`) ou `font-display: optional` |
 | B7 | Numéro de téléphone différent entre maghen.org et le site OCNP | Contact erroné | Corriger maghen.org et maghen.fr |
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B3 | Le visuel OCNP affiche `contact@maghen.eu` | Incohérence de domaine | Régénérer l'image |
@@ -23,8 +24,8 @@
 | Site Lovable à publier depuis ce dépôt | Import non commité | Commité et déployé le 22/12/2026 (workflow réussi, site en 200) |
 | 20 adresses du sitemap sur 21 répondaient 301 | Canoniques sans `/` final | Corrigé, contrôlé par `check-pages.ts`, publié le 23/12/2026 |
 | Image du README cassée | Liée sur `maghen.eu` (voir B2) | Image versionnée dans le dépôt |
-| Lien direct vers une section resté en haut de page (B8) | Défilement forcé dans `__root.tsx`, en plus de celui du routeur | Effet supprimé le 23/12/2026, à vérifier en ligne après publication |
-| Accueil qui bougeait au chargement (décalage 0,160) | Polices arrivées après le premier affichage | Polices latines préchargées (mesure locale : 0,000) |
+| Lien direct vers une section resté en haut de page (B8) | Défilement forcé dans `__root.tsx`, en plus de celui du routeur | Effet supprimé, vérifié en ligne le 23/12/2026 |
+| Accueil qui bougeait au chargement (décalage 0,160) | Polices arrivées après le premier affichage | Polices latines préchargées (Lighthouse en ligne : 0,000 ; reste B9) |
 
 ## Leçons apprises
 
@@ -38,3 +39,7 @@
 - Une mesure qui ne montre plus un défaut ne prouve rien sans témoin : refaire la même mesure sans le correctif.
 - `python -m http.server` coupe des connexions sous charge : ne pas en déduire une erreur du site.
 - Le dépôt est en fins de ligne LF (`eol=lf`) : ne pas convertir en CRLF.
+- Un export local ne vaut pas le site en ligne : l’ordre d’arrivée des fichiers change, mesurer les deux.
+- Tant qu’un dossier est suivi par le dépôt parent, un `.git` à l’intérieur ne suffit pas : un commit
+  lancé depuis l’éditeur peut partir dans le mauvais dépôt.
+- `web_seo/` est un sous-module : pousser son commit d’abord, puis commiter le pointeur, qui publie.

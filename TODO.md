@@ -7,14 +7,16 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Valider la liste blanche de [docs/construction-ocnp19.md](docs/construction-ocnp19.md).
 - [x] Relire puis commiter le site : étape 1 du [plan SEO](docs/plan-seo.md) et corrections de contenu.
 - [x] Lire l’[audit du site](docs/audit-site-web.md) : lots A à E retenus, un à la fois.
-- [ ] Relire puis commiter le lot A de l’audit (le push le publie), puis le faire vérifier en ligne.
+- [x] Lot A de l’audit publié et vérifié en ligne (23/12/2026).
+- [ ] Corriger le décalage restant sur connexion lente (B9).
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
       (le bon numéro est celui du site OCNP).
 - [ ] Modules OCA : trancher la licence et signer le CLA, voir [docs/modules-oca.md](docs/modules-oca.md).
-- [ ] Modifier désormais le site dans `web_seo/`, et non plus dans Lovable.
-- [ ] Une fois le site vérifié, archiver le dépôt temporaire `…-3833afa1` (son workflow échoue).
+- [x] Site déplacé dans son propre dépôt, monté en sous-module dans `web_seo/` ; plus de réimport Lovable.
+- [ ] Débrancher Lovable, dépublier la version `lovable.app`, puis supprimer le dépôt temporaire
+      `…-3833afa1` (sauvegarde locale faite).
 - [ ] Valider la publication de `docs/compat.md` (liste des modules de l'instance interne).
 - [ ] Valider les mentions légales du site (directeur de la publication, siège).
 - [ ] Faire trancher la licence : le dépôt est en GPL-3.0, beaucoup de modules sont en AGPL-3.

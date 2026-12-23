@@ -9,7 +9,7 @@ export const SHARE_IMAGE = `${SITE_URL}/img/ocnp-partage.jpg`;
 export const GITHUB_URL =
   "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/";
 export const SITE_REPOSITORY_URL =
-  "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/tree/main/web_seo";
+  "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo";
 
 export const pagePaths = [
   "/",

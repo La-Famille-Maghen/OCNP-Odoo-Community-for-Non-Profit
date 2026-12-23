@@ -726,7 +726,7 @@ export const editorialPages = {
           },
           {
             label: "Consulter le code du site vitrine",
-            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/tree/main/web_seo",
+            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo",
           },
         ],
       },

@@ -34,6 +34,8 @@ FULL = "ocnp_complet"
 # Nom d'import quand il diffère du nom de la bibliothèque.
 IMPORTS = {"python-stdnum": "stdnum"}
 LOG = re.compile(r" \d+ (WARNING|ERROR|CRITICAL) \S+ (.*)")
+# Dernière ligne d'une trace Python : la cause, que le journal d'Odoo ne reprend pas.
+CAUSE = re.compile(r"^(?:[\w.]+(?:Error|Exception)|Exception): .*", re.M)
 
 
 def compose(*args: str, check: bool = True) -> subprocess.CompletedProcess:
@@ -83,7 +85,8 @@ def install(database: str, modules: list, extra: tuple = ()) -> dict:
         report["premiers_avertissements"] = [text[:200] for text in warnings[:3]]
     if not report["installe"]:
         report["non_installes"] = missing
-        report["erreurs"] = [text[:300] for text in errors[:3]] or [process.stderr[-600:]]
+        causes = CAUSE.findall(process.stderr)[-1:]
+        report["erreurs"] = [text[:300] for text in causes + errors[:3]] or [process.stderr[-600:]]
     return report
 
 
@@ -163,8 +166,11 @@ def main() -> int:
     lines = APPS.read_text(encoding="utf-8").splitlines()
     apps = [] if args.modules else [x.strip() for x in lines if x.strip() and not x.startswith("#")]
     print("Installation de l'ensemble…", flush=True)
-    together = install(FULL, tested + apps, ("--load-language=fr_FR",))
+    # Un module en échec seul est écarté : il masquerait le résultat de tous les autres.
+    broken = [m for m in tested if not results[m]["installe"]]
+    together = install(FULL, [m for m in tested if m not in broken] + apps, ("--load-language=fr_FR",))
     together["modules_odoo_ajoutes"] = len(apps)
+    together["modules_ecartes"] = broken
     print(f"{'ok   ' if together['installe'] else 'ÉCHEC'} ensemble ({together['secondes']} s)")
 
     report = {

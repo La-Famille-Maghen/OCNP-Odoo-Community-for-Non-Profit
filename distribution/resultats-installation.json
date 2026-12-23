@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-23",
+  "odoo": "19.0-20260908",
+  "sources": "commits verrouillés",
+  "modules": {
+    "account_budget_oca": {
+      "installe": true,
+      "secondes": 55,
+      "avertissements": 0
+    },
+    "account_financial_report": {
+      "installe": true,
+      "secondes": 58,
+      "avertissements": 0
+    },
+    "account_reconcile_oca": {
+      "installe": true,
+      "secondes": 56,
+      "avertissements": 0
+    },
+    "account_statement_base": {
+      "installe": true,
+      "secondes": 55,
+      "avertissements": 0
+    },
+    "account_statement_import_base": {
+      "installe": true,
+      "secondes": 42,
+      "avertissements": 0
+    },
+    "account_statement_import_camt": {
+      "installe": true,
+      "secondes": 42,
+      "avertissements": 0
+    },
+    "account_statement_import_file": {
+      "installe": true,
+      "secondes": 42,
+      "avertissements": 0
+    },
+    "account_statement_import_file_reconcile_oca": {
+      "installe": true,
+      "secondes": 43,
+      "avertissements": 0
+    },
+    "account_statement_import_sheet_file": {
+      "installe": true,
+      "secondes": 48,
+      "avertissements": 0
+    },
+    "auditlog": {
+      "installe": true,
+      "secondes": 20,
+      "avertissements": 0
+    },
+    "base_user_role": {
+      "installe": true,
+      "secondes": 20,
+      "avertissements": 0
+    },
+    "date_range": {
+      "installe": true,
+      "secondes": 20,
+      "avertissements": 0
+    },
+    "document_knowledge": {
+      "installe": true,
+      "secondes": 19,
+      "avertissements": 0
+    },
+    "document_page": {
+      "installe": true,
+      "secondes": 28,
+      "avertissements": 0
+    },
+    "document_page_access_group": {
+      "installe": true,
+      "secondes": 28,
+      "avertissements": 0
+    },
+    "document_url": {
+      "installe": true,
+      "secondes": 25,
+      "avertissements": 0
+    },
+    "helpdesk_mgmt": {
+      "installe": true,
+      "secondes": 27,
+      "avertissements": 0
+    },
+    "l10n_fr_siret": {
+      "installe": true,
+      "secondes": 25,
+      "avertissements": 0
+    },
+    "mis_builder": {
+      "installe": true,
+      "secondes": 44,
+      "avertissements": 0
+    },
+    "project_hr": {
+      "installe": true,
+      "secondes": 36,
+      "avertissements": 0
+    },
+    "project_task_description_template": {
+      "installe": true,
+      "secondes": 31,
+      "avertissements": 0
+    },
+    "report_xlsx": {
+      "installe": true,
+      "secondes": 17,
+      "avertissements": 0
+    },
+    "scheduler_error_mailer": {
+      "installe": true,
+      "secondes": 24,
+      "avertissements": 0
+    },
+    "sentry": {
+      "installe": true,
+      "secondes": 16,
+      "avertissements": 0
+    },
+    "server_environment": {
+      "installe": true,
+      "secondes": 17,
+      "avertissements": 0
+    },
+    "server_environment_ir_config_parameter": {
+      "installe": true,
+      "secondes": 17,
+      "avertissements": 0
+    },
+    "sign_oca": {
+      "installe": true,
+      "secondes": 24,
+      "avertissements": 0
+    },
+    "subscription_oca": {
+      "installe": true,
+      "secondes": 34,
+      "avertissements": 0
+    }
+  },
+  "ensemble": {
+    "installe": true,
+    "secondes": 102,
+    "avertissements": 0,
+    "modules_odoo_ajoutes": 24,
+    "modules_ecartes": []
+  }
+}

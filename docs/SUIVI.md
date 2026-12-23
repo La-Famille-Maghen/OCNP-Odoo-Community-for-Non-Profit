@@ -24,6 +24,7 @@
 | Sur connexion lente, l’accueil bougeait à l’arrivée des polices (B9, 0,156) | Police de repli plus étroite : le titre gagnait une ligne | Polices de repli tirées d’Arial et réglées sur la largeur des polices du site (pire cas mesuré : 0,094), vérifié en ligne le 23/12/2026 |
 | La bannière du README affichait `contact@maghen.eu` et « Aucune date de publication annoncée » (B3) | Informations écrites dans une image, donc oubliées à chaque mise à jour | Illustration sans texte, informations en Markdown (23/12/2026) |
 | 33 erreurs de type dans le site, sans que rien ne le signale | La vérification ne jouait pas `tsc` ; liens écrits sans le `/` final attendu | Liens corrigés, étape `typecheck` dans la vérification (23/12/2026) |
+| `sentry` ne s’installait pas sur la base vierge (27 modules sur 28) | Bibliothèque `packaging` absente de l’image officielle | Ajoutée au `Dockerfile` ; 28 sur 28 en local le 23/12/2026 |
 
 ## Leçons apprises
 
@@ -53,3 +54,6 @@
   lignes (`text-balance`) amplifie : remesurer à plusieurs largeurs.
 - Avant de retirer une dépendance, chercher son import et non son appel : une recherche de `toast(`
   ratait `toast.success(`, et le formulaire de contact aurait perdu ses messages.
+- L’image officielle `odoo:19.0` ne contient pas la bibliothèque Python `packaging` : un module qui
+  déclare une version de bibliothèque (`sentry`) ne s’y installe pas, avec un message générique.
+  Lire la trace complète, pas seulement le journal d’erreurs d’Odoo.

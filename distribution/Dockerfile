@@ -1,7 +1,8 @@
-# Image officielle figée par son empreinte (Odoo 19.0-20260908), plus la seule bibliothèque qu'un
-# module verrouillé demande et qu'elle ne contient pas.
+# Image officielle figée par son empreinte (Odoo 19.0-20260908), plus les deux bibliothèques qui lui
+# manquent pour le module `sentry` : sentry_sdk, et packaging, qu'Odoo exige pour lire la contrainte
+# de version déclarée par ce module.
 FROM odoo:19.0@sha256:a627eda6b4154eead21c4fca55f84f1671d870ca111aa57f93ca305861bc4613
 
 USER root
-RUN pip3 install --no-cache-dir --break-system-packages "sentry_sdk==2.22.0"
+RUN pip3 install --no-cache-dir --break-system-packages "packaging==25.0" "sentry_sdk==2.22.0"
 USER odoo

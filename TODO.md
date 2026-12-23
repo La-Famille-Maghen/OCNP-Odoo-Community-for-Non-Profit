@@ -37,21 +37,22 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 ### 1. Inventaire et vérification
 - [x] Inventaire des modules, versions, licences (`scripts/inventaire_modules.py`)
 - [ ] Ajouter `mail_gateway_original_sender` à `addons.lock.csv` (dépôt `maghen.org`)
-- [ ] Tester chaque module sur une base vierge et remplir la colonne « Test » : installation des
-      modules OCA réussie sur les copies locales (27 sur 27, `sentry` non testé), à rejouer sur les
-      sources téléchargées ; scénarios d’usage à écrire
-- [ ] Arrêter la liste des applications Odoo Community d’OCNP (site web, événements, adhésions…) :
-      la base vierge ne contient que les modules OCA et ce dont ils dépendent
+- [x] Installation des modules OCA sur base vierge : 28 sur 28, un à un puis ensemble (essai local du
+      23/12/2026), colonne « Test » de [docs/compat.md](docs/compat.md) remplie
+- [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, puis les scénarios d’usage (une
+      installation réussie ne prouve pas que les écrans fonctionnent)
+- [ ] Valider [distribution/applications.txt](distribution/applications.txt) : 21 applications Odoo
+      Community et 3 fonctions, installées avec les modules OCA sans erreur ; connecteurs et paiement écartés
 - [ ] Inventorier le paramétrage fait en base (absent de git) : c'est le cœur d'OCNP
 - [ ] Dériver OCNP19 de la version de test de `maghen.org`, sans aucun secret ni donnée sensible
       (méthode approuvée : reconstruction sur base vierge, seul le paramétrage autorisé est repris, voir
       [docs/construction-ocnp19.md](docs/construction-ocnp19.md))
 
 ### 2. Distribution reproductible
-- [ ] `docker compose` public : Odoo 19 + PostgreSQL + modules au commit verrouillé. Écrit dans
-      [distribution/](distribution/README.md) ; téléchargement des sources et image à exécuter
-- [ ] Installation sans interface jouée en CI : script et workflow écrits, premier passage au
-      prochain envoi
+- [x] `docker compose` : Odoo 19 + PostgreSQL + modules au commit verrouillé, dans
+      [distribution/](distribution/README.md) (essai local du 23/12/2026)
+- [ ] Installation sans interface jouée en CI : les deux premiers passages (23/12/2026) ont échoué sur
+      `sentry` seul ; à confirmer au vert après l’envoi du correctif
 - [ ] Module optionnel `ocnp_demo` : La Famille Maghen, avec ses seules données publiques
 - [ ] Détection de secrets (gitleaks) en CI
 

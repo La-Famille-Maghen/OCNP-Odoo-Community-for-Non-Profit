@@ -1,5 +1,7 @@
 # OCNP — Odoo Community For Non Profit
 
+**OCNP (Odoo Community for Non Profit) est un Outil Collaboratif Numérique Partagé, basé sur Odoo Community 19.**
+
 <p align="center">
   <img src="img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
 </p>
@@ -11,6 +13,7 @@
 **OCNP** est un projet de La Famille Maghen (LFM), association loi 1901 à but non lucratif, reconnue de l'Économie Sociale et Solidaire (ESS) et signataire de la Charte de la Diversité.
 
 - **Projet :** Odoo Community For Non Profit (OCNP)
+- **Second nom :** Outil Collaboratif Numérique Partagé, basé sur Odoo Community 19
 - **Socle technique visé :** Odoo Community 19.0
 - **Public prioritaire :** associations françaises, quelle que soit leur taille
 - **Langue de la première version :** français

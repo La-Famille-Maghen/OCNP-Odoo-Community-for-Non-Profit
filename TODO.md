@@ -10,7 +10,8 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Lot A de l’audit publié et vérifié en ligne (23/12/2026).
 - [x] Correction du décalage (B9) et pages légales publiées et vérifiées en ligne (23/12/2026).
 - [x] Fiche GitHub renseignée et quatre premiers tickets créés (#1 à #4, 23/12/2026).
-- [ ] Envoyer à Odoo S.A. la demande écrite sur l’usage du nom « Odoo » (brouillon hors dépôt).
+- [x] Nom du projet décidé (23/12/2026) : nom conservé, avec le second nom « Outil Collaboratif Numérique Partagé »,
+      basé sur Odoo Community 19.
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr

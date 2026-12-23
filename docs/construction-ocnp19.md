@@ -1,7 +1,8 @@
 # Construire OCNP19 : procédure
 
-> **Projet de procédure (décembre 2026).** La liste blanche ci-dessous reste à valider et aucune
-> étape n'est encore automatisée.
+> **Projet de procédure (décembre 2026).** La liste blanche ci-dessous reste à valider. Les étapes 1,
+> 2 et 4 sont outillées dans [`distribution/`](../distribution/README.md) ; le paramétrage (étape 3)
+> reste à faire.
 
 ## Principe
 

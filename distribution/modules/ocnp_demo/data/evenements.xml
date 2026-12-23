@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Événements inventés. Les dates sont comptées à partir du jour de l'installation. Les envois
+     automatiques sont retirés : l'installation n'écrit à personne. -->
+<odoo noupdate="1">
+    <record id="evenement_assemblee" model="event.event">
+        <field name="name">Assemblée générale (exemple)</field>
+        <field name="date_begin" eval="(DateTime.today() + relativedelta(days=35)).replace(hour=17, minute=0, second=0, microsecond=0)"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=35)).replace(hour=19, minute=0, second=0, microsecond=0)"/>
+        <field name="date_tz">Europe/Paris</field>
+        <field name="event_mail_ids" eval="[Command.clear()]"/>
+        <field name="website_published" eval="True"/>
+    </record>
+    <record id="evenement_atelier" model="event.event">
+        <field name="name">Atelier : démarches en ligne (exemple)</field>
+        <field name="date_begin" eval="(DateTime.today() + relativedelta(days=12)).replace(hour=13, minute=0, second=0, microsecond=0)"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=12)).replace(hour=16, minute=0, second=0, microsecond=0)"/>
+        <field name="date_tz">Europe/Paris</field>
+        <field name="seats_limited" eval="True"/>
+        <field name="seats_max">12</field>
+        <field name="event_mail_ids" eval="[Command.clear()]"/>
+        <field name="website_published" eval="True"/>
+    </record>
+    <record id="evenement_accueil" model="event.event">
+        <field name="name">Accueil des nouveaux bénévoles (exemple)</field>
+        <field name="date_begin" eval="(DateTime.today() + relativedelta(days=58)).replace(hour=9, minute=0, second=0, microsecond=0)"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=58)).replace(hour=11, minute=0, second=0, microsecond=0)"/>
+        <field name="date_tz">Europe/Paris</field>
+        <field name="event_mail_ids" eval="[Command.clear()]"/>
+        <field name="website_published" eval="True"/>
+    </record>
+
+    <record id="inscription_assemblee_camille" model="event.registration">
+        <field name="event_id" ref="evenement_assemblee"/>
+        <field name="partner_id" ref="personne_camille"/>
+    </record>
+    <record id="inscription_assemblee_dominique" model="event.registration">
+        <field name="event_id" ref="evenement_assemblee"/>
+        <field name="partner_id" ref="personne_dominique"/>
+    </record>
+    <record id="inscription_assemblee_sacha" model="event.registration">
+        <field name="event_id" ref="evenement_assemblee"/>
+        <field name="partner_id" ref="personne_sacha"/>
+    </record>
+    <record id="inscription_atelier_alix" model="event.registration">
+        <field name="event_id" ref="evenement_atelier"/>
+        <field name="partner_id" ref="personne_alix"/>
+    </record>
+</odoo>

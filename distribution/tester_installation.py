@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Installe chaque module verrouillé sur une base vierge, puis l'ensemble d'un coup.
+"""Installe chaque module sur une base vierge, puis l'ensemble d'un coup.
 
-L'ensemble comprend aussi les modules d'Odoo Community de applications.txt.
+Sont essayés les modules verrouillés et ceux d'OCNP (dossier modules/). L'ensemble comprend aussi les
+modules d'Odoo Community de applications.txt, dans une base réglée sur la France. Le module d'exemple
+ocnp_demo n'entre dans l'ensemble qu'avec --demo.
 
 Un module est réussi si Odoo se termine sans erreur et le déclare installé. Cela ne prouve pas
 que ses fonctions marchent : seulement qu'il s'installe.
@@ -9,6 +11,7 @@ que ses fonctions marchent : seulement qu'il s'installe.
     python distribution/recuperer_modules.py
     python distribution/tester_installation.py
     python distribution/tester_installation.py --modules sign_oca,auditlog
+    python distribution/tester_installation.py --demo
 
 Le rapport resultats-installation.json n'est écrit que pour un essai complet fait sur les modules
 téléchargés par recuperer_modules.py. La base « ocnp_complet » est conservée pour l'essayer.
@@ -30,7 +33,14 @@ DIR = Path(__file__).resolve().parent
 LOCK = DIR / "modules.lock.csv"
 APPS = DIR / "applications.txt"
 REPORT = DIR / "resultats-installation.json"
+# Modules d'OCNP, versionnés ici. ocnp_demo est facultatif : il n'entre dans l'ensemble qu'à la demande.
+OWN = DIR / "modules"
+DEMO = "ocnp_demo"
 FULL = "ocnp_complet"
+# Crée la base avec son pays avant toute application : le plan comptable et la monnaie en dépendent.
+# Les accès à PostgreSQL viennent de l'environnement du conteneur.
+INIT = ('odoo db --db_host "$HOST" --db_user "$USER" --db_password "$PASSWORD" '
+        'init --language fr_FR --country "$1" "$2"')
 # Nom d'import quand il diffère du nom de la bibliothèque.
 IMPORTS = {"python-stdnum": "stdnum"}
 LOG = re.compile(r" \d+ (WARNING|ERROR|CRITICAL) \S+ (.*)")
@@ -60,12 +70,16 @@ def in_db(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return compose("exec", "-T", "db", *args, check=check)
 
 
-def install(database: str, modules: list, extra: tuple = ()) -> dict:
+def install(database: str, modules: list, country: str = "") -> dict:
+    """Installe les modules sur une base neuve, créée pour le pays donné s'il y en a un."""
     in_db("dropdb", "-U", "odoo", "--if-exists", "--force", database)
     start = time.monotonic()
+    if country:
+        compose("run", "--rm", "--no-deps", "-T", "--entrypoint", "bash", "odoo",
+                "-c", INIT, "bash", country, database)
     process = in_odoo(
         "odoo", "-d", database, "-i", ",".join(modules),
-        "--stop-after-init", "--no-http", *extra,
+        "--stop-after-init", "--no-http",
         check=False,
     )
     seconds = round(time.monotonic() - start)
@@ -91,7 +105,8 @@ def install(database: str, modules: list, extra: tuple = ()) -> dict:
 
 
 def manifest(addons: Path, module: str) -> dict:
-    return ast.literal_eval((addons / module / "__manifest__.py").read_text(encoding="utf-8"))
+    folder = OWN if (OWN / module).is_dir() else addons
+    return ast.literal_eval((folder / module / "__manifest__.py").read_text(encoding="utf-8"))
 
 
 def missing_libraries(addons: Path, modules: list) -> dict:
@@ -122,7 +137,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--addons", type=Path, default=DIR / "addons", help="dossier des modules")
     parser.add_argument("--image", help="image Odoo déjà présente, au lieu de construire la nôtre")
-    parser.add_argument("--modules", help="liste séparée par des virgules (sinon tout le verrou)")
+    parser.add_argument("--modules", help="liste séparée par des virgules (sinon tous)")
+    parser.add_argument("--pays", default="FR", help="pays de la base d'ensemble (FR par défaut)")
+    parser.add_argument("--demo", action="store_true", help=f"ajouter {DEMO} à la base d'ensemble")
     parser.add_argument("--simultanes", type=int, default=3, help="installations en parallèle")
     parser.add_argument("--rapport", type=Path, help="écrire aussi le rapport à cet endroit")
     args = parser.parse_args()
@@ -130,8 +147,11 @@ def main() -> int:
     addons = args.addons.resolve()
     with LOCK.open(encoding="utf-8", newline="") as handle:
         lock = {row["module"]: row["commit"] for row in csv.DictReader(handle)}
-    modules = args.modules.split(",") if args.modules else sorted(lock)
-    absent = [m for m in modules if not (addons / m / "__manifest__.py").is_file()]
+    own = sorted(path.parent.name for path in OWN.glob("*/__manifest__.py"))
+    modules = args.modules.split(",") if args.modules else sorted(lock) + own
+    if args.demo and DEMO not in modules:
+        modules.append(DEMO)
+    absent = [m for m in modules if m not in own and not (addons / m / "__manifest__.py").is_file()]
     if absent:
         sys.exit(f"Modules absents de {addons} : {', '.join(absent)}. Lancer recuperer_modules.py.")
     marker = addons / ".sources.json"
@@ -168,7 +188,9 @@ def main() -> int:
     print("Installation de l'ensemble…", flush=True)
     # Un module en échec seul est écarté : il masquerait le résultat de tous les autres.
     broken = [m for m in tested if not results[m]["installe"]]
-    together = install(FULL, [m for m in tested if m not in broken] + apps, ("--load-language=fr_FR",))
+    left_out = broken if args.demo or args.modules else broken + [DEMO]
+    together = install(FULL, [m for m in tested if m not in left_out] + apps, args.pays)
+    together["pays"] = args.pays
     together["modules_odoo_ajoutes"] = len(apps)
     together["modules_ecartes"] = broken
     print(f"{'ok   ' if together['installe'] else 'ÉCHEC'} ensemble ({together['secondes']} s)")
@@ -183,7 +205,7 @@ def main() -> int:
     text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.rapport:
         args.rapport.write_text(text, encoding="utf-8", newline="\n")
-    if locked and not args.modules:
+    if locked and not args.modules and not args.demo and args.pays == "FR":
         REPORT.write_text(text, encoding="utf-8", newline="\n")
         print(f"Rapport : {REPORT}")
 

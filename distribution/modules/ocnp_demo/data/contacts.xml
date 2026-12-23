@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Personnes et organisations inventées. Le domaine example.org est réservé : aucun courrier
+     ne peut y arriver. -->
+<odoo noupdate="1">
+    <record id="categorie_benevole" model="res.partner.category">
+        <field name="name">Bénévole (exemple)</field>
+    </record>
+    <record id="categorie_donateur" model="res.partner.category">
+        <field name="name">Donateur (exemple)</field>
+    </record>
+    <record id="categorie_partenaire" model="res.partner.category">
+        <field name="name">Partenaire (exemple)</field>
+    </record>
+
+    <record id="personne_camille" model="res.partner">
+        <field name="name">Camille Exemple</field>
+        <field name="email">camille@example.org</field>
+        <field name="city">Montpellier</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="function">Référent des bénévoles</field>
+        <field name="grade_id" ref="niveau_adherent"/>
+        <field name="category_id" eval="[Command.set([ref('categorie_benevole')])]"/>
+    </record>
+    <record id="personne_dominique" model="res.partner">
+        <field name="name">Dominique Exemple</field>
+        <field name="email">dominique@example.org</field>
+        <field name="city">Strasbourg</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="grade_id" ref="niveau_adherent"/>
+        <field name="category_id" eval="[Command.set([ref('categorie_benevole'), ref('categorie_donateur')])]"/>
+    </record>
+    <record id="personne_sacha" model="res.partner">
+        <field name="name">Sacha Exemple</field>
+        <field name="email">sacha@example.org</field>
+        <field name="city">Montpellier</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="grade_id" ref="niveau_adherent"/>
+    </record>
+    <record id="personne_alix" model="res.partner">
+        <field name="name">Alix Exemple</field>
+        <field name="email">alix@example.org</field>
+        <field name="city">Lyon</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="category_id" eval="[Command.set([ref('categorie_donateur')])]"/>
+    </record>
+
+    <record id="organisation_commune" model="res.partner">
+        <field name="name">Commune d'Exemple</field>
+        <field name="is_company" eval="True"/>
+        <field name="email">mairie@example.org</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="category_id" eval="[Command.set([ref('categorie_partenaire')])]"/>
+    </record>
+    <record id="organisation_fondation" model="res.partner">
+        <field name="name">Fondation Exemple</field>
+        <field name="is_company" eval="True"/>
+        <field name="email">fondation@example.org</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="category_id" eval="[Command.set([ref('categorie_partenaire')])]"/>
+    </record>
+    <record id="organisation_entreprise" model="res.partner">
+        <field name="name">Entreprise Exemple</field>
+        <field name="is_company" eval="True"/>
+        <field name="email">mecenat@example.org</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="category_id" eval="[Command.set([ref('categorie_partenaire')])]"/>
+    </record>
+    <record id="organisation_voisine" model="res.partner">
+        <field name="name">Association voisine (exemple)</field>
+        <field name="is_company" eval="True"/>
+        <field name="email">voisine@example.org</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="category_id" eval="[Command.set([ref('categorie_partenaire')])]"/>
+    </record>
+</odoo>

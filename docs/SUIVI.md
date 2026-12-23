@@ -24,6 +24,7 @@
 | Sur connexion lente, l’accueil bougeait à l’arrivée des polices (B9, 0,156) | Police de repli plus étroite : le titre gagnait une ligne | Polices de repli tirées d’Arial et réglées sur la largeur des polices du site (pire cas mesuré : 0,094), vérifié en ligne le 23/12/2026 |
 | La bannière du README affichait `contact@maghen.eu` et « Aucune date de publication annoncée » (B3) | Informations écrites dans une image, donc oubliées à chaque mise à jour | Illustration sans texte, informations en Markdown (23/12/2026) |
 | 33 erreurs de type dans le site, sans que rien ne le signale | La vérification ne jouait pas `tsc` ; liens écrits sans le `/` final attendu | Liens corrigés, étape `typecheck` dans la vérification (23/12/2026) |
+| La base vierge était réglée sur les États-Unis : dollars, plan comptable générique | Aucun pays choisi à la création | Base créée avec `odoo db init --country FR` avant d’installer les applications (23/12/2026) |
 | `sentry` ne s’installait pas sur la base vierge (27 modules sur 28) | Bibliothèque `packaging` absente de l’image officielle | Ajoutée au `Dockerfile` ; 28 sur 28 en local le 23/12/2026 |
 
 ## Leçons apprises

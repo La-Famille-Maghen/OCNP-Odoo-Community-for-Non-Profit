@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Données déjà publiques de La Famille Maghen, telles que publiées sur https://ocnp.maghen.org.
+     Ne rien ajouter ici qui ne soit pas public. -->
+<odoo noupdate="1">
+    <record id="base.main_company" model="res.company">
+        <field name="name">La Famille Maghen</field>
+        <field name="street">3 B rue Brueys</field>
+        <field name="zip">34000</field>
+        <field name="city">Montpellier</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="email">contact@maghen.org</field>
+        <field name="phone">+33 7 57 45 67 69</field>
+        <field name="website">https://maghen.org</field>
+        <field name="company_registry">883931222</field>
+        <field name="logo" type="base64" file="ocnp_demo/static/img/logo.png"/>
+        <field name="report_header" type="html">
+            <p>Unir pour bâtir, ensemble pour toujours.</p>
+        </field>
+        <field name="report_footer" type="html">
+            <p>Association loi 1901 · RNA W343027898 · SIREN 883 931 222 · Base d'exemple : opérations fictives</p>
+        </field>
+    </record>
+
+    <record id="base.main_partner" model="res.partner">
+        <field name="comment" type="html">
+            <p>Association loi 1901 de l'Économie Sociale et Solidaire. Trois piliers : solidarité,
+            travail et développement.</p>
+            <ul>
+                <li>e-PhotoID Express : aide à la production de photos d'identité.</li>
+                <li>Lien Social : lutte contre l'isolement.</li>
+                <li>Afrik Digital : entrepreneuriat numérique en Afrique.</li>
+                <li>OCNP : environnement de gestion pour les associations, fondé sur Odoo Community.</li>
+            </ul>
+        </field>
+    </record>
+
+    <record id="website.default_website" model="website">
+        <field name="name">La Famille Maghen</field>
+        <field name="logo" type="base64" file="ocnp_demo/static/img/logo.png"/>
+    </record>
+</odoo>

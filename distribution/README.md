@@ -12,7 +12,12 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
 - les modules OCA de [`modules.lock.csv`](modules.lock.csv), chacun à un commit précis ;
 - les applications d'Odoo Community de [`applications.txt`](applications.txt) (comptabilité, site web,
   événements, adhésions, ressources humaines…), dans la base qui réunit tout ;
-- les modules Odoo dont les uns et les autres dépendent.
+- les modules Odoo dont les uns et les autres dépendent ;
+- sur demande, l'association d'exemple [`ocnp_demo`](modules/ocnp_demo/README.md) (dossier
+  [`modules/`](modules/), où vivent les modules propres à OCNP).
+
+La base qui réunit tout est réglée sur la **France** : euros, plan comptable français.
+`--pays` permet d'en choisir un autre (code à deux lettres).
 
 Les modules `maghen_*` de La Famille Maghen et les modules tiers gratuits de la
 [matrice](../docs/compat.md) n'en font pas partie pour l'instant.
@@ -25,6 +30,8 @@ Il faut Docker avec Compose, Git et Python 3.
 python distribution/recuperer_modules.py      # télécharge les modules dans distribution/addons/
 python distribution/tester_installation.py    # un module à la fois, puis tous ensemble
 ```
+
+Pour découvrir OCNP avec une base qui n'est pas vide, ajoutez `--demo` à la seconde commande.
 
 Le test laisse une base `ocnp_complet`, en français, avec tous les modules. Pour l'ouvrir :
 

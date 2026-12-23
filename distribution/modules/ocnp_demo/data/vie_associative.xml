@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calendrier associatif d'exemple : tâches et échéances inventées. -->
+<odoo noupdate="1">
+    <record id="etape_a_faire" model="project.task.type">
+        <field name="name">À faire</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="etape_en_cours" model="project.task.type">
+        <field name="name">En cours</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="etape_fait" model="project.task.type">
+        <field name="name">Fait</field>
+        <field name="sequence">3</field>
+        <field name="fold" eval="True"/>
+    </record>
+
+    <record id="projet_vie_associative" model="project.project">
+        <field name="name">Vie associative (exemple)</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="type_ids" eval="[Command.set([ref('etape_a_faire'), ref('etape_en_cours'), ref('etape_fait')])]"/>
+    </record>
+
+    <record id="tache_convocations" model="project.task" context="{'mail_auto_subscribe_no_notify': True}">
+        <field name="name">Envoyer les convocations à l'assemblée générale</field>
+        <field name="project_id" ref="projet_vie_associative"/>
+        <field name="stage_id" ref="etape_a_faire"/>
+        <field name="user_ids" eval="[Command.set([ref('base.user_admin')])]"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=18)"/>
+    </record>
+    <record id="tache_rapport" model="project.task" context="{'mail_auto_subscribe_no_notify': True}">
+        <field name="name">Rédiger le rapport d'activité</field>
+        <field name="project_id" ref="projet_vie_associative"/>
+        <field name="stage_id" ref="etape_en_cours"/>
+        <field name="user_ids" eval="[Command.set([ref('base.user_admin')])]"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=21)"/>
+    </record>
+    <record id="tache_comptes" model="project.task">
+        <field name="name">Préparer les comptes annuels à faire approuver</field>
+        <field name="project_id" ref="projet_vie_associative"/>
+        <field name="stage_id" ref="etape_en_cours"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=25)"/>
+    </record>
+    <record id="tache_adhesions" model="project.task">
+        <field name="name">Relancer les adhésions à renouveler</field>
+        <field name="project_id" ref="projet_vie_associative"/>
+        <field name="stage_id" ref="etape_a_faire"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=40)"/>
+    </record>
+    <record id="tache_prefecture" model="project.task">
+        <field name="name">Déclarer en préfecture les changements de dirigeants, s'il y en a</field>
+        <field name="project_id" ref="projet_vie_associative"/>
+        <field name="stage_id" ref="etape_a_faire"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=65)"/>
+    </record>
+    <record id="tache_salle" model="project.task">
+        <field name="name">Réserver la salle de l'assemblée générale</field>
+        <field name="project_id" ref="projet_vie_associative"/>
+        <field name="stage_id" ref="etape_fait"/>
+    </record>
+
+    <record id="reunion_bureau" model="calendar.event"
+            context="{'no_mail_to_attendees': True}">
+        <field name="name">Réunion du bureau (exemple)</field>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=5)).replace(hour=18, minute=0, second=0, microsecond=0)"/>
+        <field name="stop" eval="(DateTime.today() + relativedelta(days=5)).replace(hour=19, minute=0, second=0, microsecond=0)"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="partner_ids" eval="[Command.set([ref('base.partner_admin'), ref('personne_camille')])]"/>
+    </record>
+</odoo>

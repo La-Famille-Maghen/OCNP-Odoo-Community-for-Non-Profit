@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Montants inventés. -->
+<odoo noupdate="1">
+    <record id="niveau_adherent" model="res.partner.grade">
+        <field name="name">Adhérent (exemple)</field>
+    </record>
+
+    <record id="produit_cotisation" model="product.template">
+        <field name="name">Cotisation annuelle (exemple)</field>
+        <field name="type">service</field>
+        <field name="service_tracking">partnership</field>
+        <field name="grade_id" ref="niveau_adherent"/>
+        <field name="list_price">20.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="supplier_taxes_id" eval="[Command.clear()]"/>
+    </record>
+
+    <record id="produit_don" model="product.template">
+        <field name="name">Don (exemple)</field>
+        <field name="type">service</field>
+        <field name="list_price">10.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="supplier_taxes_id" eval="[Command.clear()]"/>
+    </record>
+</odoo>

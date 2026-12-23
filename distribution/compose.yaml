@@ -30,6 +30,7 @@ services:
       - "127.0.0.1:${OCNP_PORT:-8169}:8069"
     volumes:
       - ${OCNP_ADDONS:-./addons}:/mnt/extra-addons:ro
+      - ./modules:/mnt/ocnp-addons:ro
       - data:/var/lib/odoo
 
 volumes:

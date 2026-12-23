@@ -51,9 +51,12 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 ### 2. Distribution reproductible
 - [x] `docker compose` : Odoo 19 + PostgreSQL + modules au commit verrouillé, dans
       [distribution/](distribution/README.md) (essai local du 23/12/2026)
-- [ ] Installation sans interface jouée en CI : les deux premiers passages (23/12/2026) ont échoué sur
-      `sentry` seul ; à confirmer au vert après l’envoi du correctif
-- [ ] Module optionnel `ocnp_demo` : La Famille Maghen, avec ses seules données publiques
+- [x] Installation sans interface jouée en CI : au vert le 23/12/2026 (28 modules sur 28, puis
+      l’ensemble)
+- [x] Module optionnel [`ocnp_demo`](distribution/modules/ocnp_demo/README.md) : La Famille Maghen avec
+      ses seules données publiques, le reste inventé (23/12/2026)
+- [ ] Valider le contenu et le logo de `ocnp_demo` avant de vous en servir pour des captures
+- [ ] Captures d'écran pour le site, sur la base d'exemple (lot D de l'audit)
 - [ ] Détection de secrets (gitleaks) en CI
 
 ### 3. Ouverture

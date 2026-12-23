@@ -8,7 +8,7 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Relire puis commiter le site : étape 1 du [plan SEO](docs/plan-seo.md) et corrections de contenu.
 - [x] Lire l’[audit du site](docs/audit-site-web.md) : lots A à E retenus, un à la fois.
 - [x] Lot A de l’audit publié et vérifié en ligne (23/12/2026).
-- [ ] Corriger le décalage restant sur connexion lente (B9).
+- [ ] Relire, commiter et pousser la correction du décalage (B9) et les pages légales, puis vérifier en ligne.
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr

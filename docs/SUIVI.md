@@ -4,7 +4,6 @@
 
 | N° | Constat (22/12/2026) | Impact | Piste |
 |---|---|---|---|
-| B9 | Sur connexion lente, le titre de l’accueil bouge encore à l’arrivée des polices (0,14 en test ralenti, 0 dans Lighthouse) | Gêne au premier passage | Police de repli aux mêmes dimensions (`size-adjust`) ou `font-display: optional` |
 | B7 | Numéro de téléphone différent entre maghen.org et le site OCNP | Contact erroné | Corriger maghen.org et maghen.fr |
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B3 | Le visuel OCNP affiche `contact@maghen.eu` | Incohérence de domaine | Régénérer l'image |
@@ -25,7 +24,8 @@
 | 20 adresses du sitemap sur 21 répondaient 301 | Canoniques sans `/` final | Corrigé, contrôlé par `check-pages.ts`, publié le 23/12/2026 |
 | Image du README cassée | Liée sur `maghen.eu` (voir B2) | Image versionnée dans le dépôt |
 | Lien direct vers une section resté en haut de page (B8) | Défilement forcé dans `__root.tsx`, en plus de celui du routeur | Effet supprimé, vérifié en ligne le 23/12/2026 |
-| Accueil qui bougeait au chargement (décalage 0,160) | Polices arrivées après le premier affichage | Polices latines préchargées (Lighthouse en ligne : 0,000 ; reste B9) |
+| Accueil qui bougeait au chargement (décalage 0,160) | Polices arrivées après le premier affichage | Polices latines préchargées (Lighthouse en ligne : 0,000 ; suite en B9) |
+| Sur connexion lente, l’accueil bougeait à l’arrivée des polices (B9, 0,156) | Police de repli plus étroite : le titre gagnait une ligne | Polices de repli tirées d’Arial et réglées sur la largeur des polices du site (pire cas mesuré : 0,094) ; à vérifier en ligne |
 
 ## Leçons apprises
 
@@ -43,3 +43,5 @@
 - Tant qu’un dossier est suivi par le dépôt parent, un `.git` à l’intérieur ne suffit pas : un commit
   lancé depuis l’éditeur peut partir dans le mauvais dépôt.
 - `web_seo/` est un sous-module : pousser son commit d’abord, puis commiter le pointeur, qui publie.
+- Précharger une police ne garantit pas qu’elle arrive avant le premier affichage : tester en retardant
+  les polices, et donner au repli la même largeur.

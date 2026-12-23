@@ -35,7 +35,13 @@ logiciel.
   sur trois passages ; cinq pages sur mobile à 96 ou 97, accessibilité 100, décalage nul, LCP de 2,22 à
   2,46 s (sous le seuil de 2,5 s, contre environ 3 s sur l'export local).
 - Limite constatée : en test sur connexion ralentie, les polices arrivent après le premier affichage et
-  le titre de l'accueil bouge encore sur ordinateur (0,14). Voir B9 dans [SUIVI.md](SUIVI.md).
+  le titre de l'accueil bougeait encore sur ordinateur (0,14, bug B9).
+- B9 corrigé dans le code le 23/12/2026, pas encore publié : polices de repli à la même largeur. Polices
+  retardées, sur 21 largeurs d'accueil, le pire décalage passe de 0,159 à 0,094 ; au-dessus de 0,1 : de
+  6 largeurs à aucune.
+- Point 2 traité dans le code le 23/12/2026, à valider par LFM : hébergeur et adresse ; responsable,
+  base légale, durée de 3 ans, destinataires, transferts, droits et CNIL. GitHub ne publie pas de numéro
+  de téléphone, la page le dit.
 - Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration
   d'accessibilité, les menus de l'en-tête sans JavaScript (point 11).
 

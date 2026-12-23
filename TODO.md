@@ -9,7 +9,8 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Lire l’[audit du site](docs/audit-site-web.md) : lots A à E retenus, un à la fois.
 - [x] Lot A de l’audit publié et vérifié en ligne (23/12/2026).
 - [x] Correction du décalage (B9) et pages légales publiées et vérifiées en ligne (23/12/2026).
-- [ ] Valider les textes de la fiche GitHub et des quatre premiers tickets avant leur création.
+- [x] Fiche GitHub renseignée et quatre premiers tickets créés (#1 à #4, 23/12/2026).
+- [ ] Envoyer à Odoo S.A. la demande écrite sur l’usage du nom « Odoo » (brouillon hors dépôt).
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
@@ -22,7 +23,8 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Valider les mentions légales du site (directeur de la publication, siège).
 - [ ] Faire trancher la licence : le dépôt est en GPL-3.0, beaucoup de modules sont en AGPL-3.
 - [ ] Confirmer les droits sur le code LFM avant publication.
-- [ ] Refaire la bannière du README avec `contact@maghen.org` (il affiche `contact@maghen.eu`).
+- [ ] Refaire la bannière du README : elle affiche `contact@maghen.eu` et « Aucune date de publication
+      annoncée », alors que la première sortie est visée au 1er trimestre 2027.
 - [ ] Supprimer les secrets GitHub `CLOUDFLARE_*` du dépôt, devenus inutiles.
 
 ## Prochaines étapes

@@ -46,6 +46,10 @@ logiciel.
 - Point 2 publié le 23/12/2026, texte à valider par LFM : hébergeur et adresse ; responsable, base
   légale, durée de 3 ans, destinataires, transferts, droits et CNIL. GitHub ne publie pas de numéro de
   téléphone, la page le dit.
+- Point 5 fait le 23/12/2026 : description, adresse du site, sujets et quatre tickets (#1 à #4) sur
+  GitHub ; modèles de tickets et de demande de fusion dans `.github/`. La page « Contribuer » renvoie
+  aux tickets (à publier).
+- Point 6 : demande écrite à Odoo S.A. rédigée hors dépôt, à envoyer par LFM.
 - Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration
   d'accessibilité, les menus de l'en-tête sans JavaScript (point 11).
 

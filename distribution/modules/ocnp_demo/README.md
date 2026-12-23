@@ -21,10 +21,14 @@ python distribution/tester_installation.py --demo
 
 La base `ocnp_complet` contient alors l'exemple.
 
+Le formulaire de contact du site d'exemple s'adresse à `contact@maghen.org` : si vous branchez un
+serveur d'envoi sur cette base, remplacez d'abord cette adresse.
+
 ## Retirer
 
-La désinstallation supprime les données d'exemple, mais **ne rétablit pas** la fiche de la société ni
-le nom du site web. Pour repartir de zéro, créez une autre base.
+La désinstallation supprime les données d'exemple et les textes ajoutés au site, mais **ne rétablit
+pas** la fiche de la société, le nom et le logo du site, ni le bloc de l'en-tête qu'elle retire. Pour
+repartir de zéro, créez une autre base.
 
 ## Nom et logo
 

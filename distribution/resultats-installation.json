@@ -5,87 +5,87 @@
   "modules": {
     "account_budget_oca": {
       "installe": true,
-      "secondes": 55,
+      "secondes": 47,
       "avertissements": 0
     },
     "account_financial_report": {
       "installe": true,
-      "secondes": 58,
+      "secondes": 50,
       "avertissements": 0
     },
     "account_reconcile_oca": {
       "installe": true,
-      "secondes": 56,
+      "secondes": 48,
       "avertissements": 0
     },
     "account_statement_base": {
       "installe": true,
-      "secondes": 55,
+      "secondes": 47,
       "avertissements": 0
     },
     "account_statement_import_base": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 45,
       "avertissements": 0
     },
     "account_statement_import_camt": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 45,
       "avertissements": 0
     },
     "account_statement_import_file": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 45,
       "avertissements": 0
     },
     "account_statement_import_file_reconcile_oca": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 47,
       "avertissements": 0
     },
     "account_statement_import_sheet_file": {
       "installe": true,
-      "secondes": 48,
+      "secondes": 58,
       "avertissements": 0
     },
     "auditlog": {
       "installe": true,
-      "secondes": 20,
+      "secondes": 25,
       "avertissements": 0
     },
     "base_user_role": {
       "installe": true,
-      "secondes": 20,
+      "secondes": 24,
       "avertissements": 0
     },
     "date_range": {
       "installe": true,
-      "secondes": 20,
+      "secondes": 24,
       "avertissements": 0
     },
     "document_knowledge": {
       "installe": true,
-      "secondes": 19,
+      "secondes": 22,
       "avertissements": 0
     },
     "document_page": {
       "installe": true,
-      "secondes": 28,
+      "secondes": 31,
       "avertissements": 0
     },
     "document_page_access_group": {
       "installe": true,
-      "secondes": 28,
+      "secondes": 31,
       "avertissements": 0
     },
     "document_url": {
       "installe": true,
-      "secondes": 25,
+      "secondes": 26,
       "avertissements": 0
     },
     "helpdesk_mgmt": {
       "installe": true,
-      "secondes": 27,
+      "secondes": 28,
       "avertissements": 0
     },
     "l10n_fr_siret": {
@@ -95,59 +95,65 @@
     },
     "mis_builder": {
       "installe": true,
-      "secondes": 44,
+      "secondes": 45,
+      "avertissements": 0
+    },
+    "ocnp_demo": {
+      "installe": true,
+      "secondes": 76,
       "avertissements": 0
     },
     "project_hr": {
       "installe": true,
-      "secondes": 36,
+      "secondes": 42,
       "avertissements": 0
     },
     "project_task_description_template": {
       "installe": true,
-      "secondes": 31,
+      "secondes": 36,
       "avertissements": 0
     },
     "report_xlsx": {
       "installe": true,
-      "secondes": 17,
+      "secondes": 18,
       "avertissements": 0
     },
     "scheduler_error_mailer": {
       "installe": true,
-      "secondes": 24,
+      "secondes": 40,
       "avertissements": 0
     },
     "sentry": {
       "installe": true,
-      "secondes": 16,
+      "secondes": 26,
       "avertissements": 0
     },
     "server_environment": {
       "installe": true,
-      "secondes": 17,
+      "secondes": 27,
       "avertissements": 0
     },
     "server_environment_ir_config_parameter": {
       "installe": true,
-      "secondes": 17,
+      "secondes": 28,
       "avertissements": 0
     },
     "sign_oca": {
       "installe": true,
-      "secondes": 24,
+      "secondes": 32,
       "avertissements": 0
     },
     "subscription_oca": {
       "installe": true,
-      "secondes": 34,
+      "secondes": 54,
       "avertissements": 0
     }
   },
   "ensemble": {
     "installe": true,
-    "secondes": 102,
+    "secondes": 148,
     "avertissements": 0,
+    "pays": "FR",
     "modules_odoo_ajoutes": 24,
     "modules_ecartes": []
   }

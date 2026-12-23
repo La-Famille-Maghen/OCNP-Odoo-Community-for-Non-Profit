@@ -9,6 +9,7 @@
     "depends": ["contacts", "crm", "partnership", "project", "website_event"],
     "data": [
         "data/association.xml",
+        "data/site.xml",
         "data/adhesions.xml",
         "data/contacts.xml",
         "data/evenements.xml",

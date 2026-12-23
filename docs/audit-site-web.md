@@ -48,7 +48,7 @@ logiciel.
   téléphone, la page le dit.
 - Point 5 fait le 23/12/2026 : description, adresse du site, sujets et quatre tickets (#1 à #4) sur
   GitHub ; modèles de tickets et de demande de fusion dans `.github/`. La page « Contribuer » renvoie
-  aux tickets (à publier).
+  aux tickets (publié et vérifié en ligne le 23/12/2026).
 - Point 6, décision de LFM du 23/12/2026 : nom conservé, avec le second nom « Outil Collaboratif Numérique Partagé »,
   basé sur Odoo Community 19.
 - Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration

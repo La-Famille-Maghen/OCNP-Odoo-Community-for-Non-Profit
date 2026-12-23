@@ -45,5 +45,7 @@
 - `web_seo/` est un sous-module : pousser son commit d’abord, puis commiter le pointeur, qui publie.
 - Précharger une police ne garantit pas qu’elle arrive avant le premier affichage : tester en retardant
   les polices, et donner au repli la même largeur.
+- Une phrase assemblée en JSX avec des variables est découpée en plusieurs nœuds de texte, qui
+  bougent à l’arrivée des polices : la produire d’un seul bloc (gabarit de chaîne).
 - En test automatisé, laisser passer une image après un défilement par script avant de cliquer : sinon
   le routeur n’a pas vu le défilement et le retour arrière semble cassé (fausse alerte).

@@ -14,10 +14,10 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       basé sur Odoo Community 19.
 - [x] Animations du site publiées et vérifiées en ligne (23/12/2026). Leur rythme reste à juger à l’œil,
       et Safari, Firefox et un vrai téléphone n’ont pas été essayés.
-- [ ] Relire puis commiter le lot C de l’audit (catalogue, bandeau mobile), puis le vérifier en ligne.
+- [x] Lot C de l’audit (catalogue, bandeau mobile) : publié et vérifié en ligne le 23/12/2026.
 - [ ] Valider l’exemple de texte « le bénéfice d’abord » (`docs/prive/ocnp-lot-c-textes.md`).
-- [ ] Corriger les 33 erreurs de type du site (liens sans `/` final), puis faire jouer `tsc` par la
-      vérification du dépôt `web_seo`. Elles datent d’avant les animations.
+- [ ] Relire puis commiter le lot E (entretien du site), puis le vérifier en ligne.
+- [ ] Décider pour `web_seo/.lovable/` : dernier reste de Lovable, conservé en attendant.
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr

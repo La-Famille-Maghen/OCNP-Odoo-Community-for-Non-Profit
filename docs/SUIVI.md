@@ -26,6 +26,7 @@
 | Accueil qui bougeait au chargement (décalage 0,160) | Polices arrivées après le premier affichage | Polices latines préchargées (Lighthouse en ligne : 0,000 ; suite en B9) |
 | Sur connexion lente, l’accueil bougeait à l’arrivée des polices (B9, 0,156) | Police de repli plus étroite : le titre gagnait une ligne | Polices de repli tirées d’Arial et réglées sur la largeur des polices du site (pire cas mesuré : 0,094), vérifié en ligne le 23/12/2026 |
 | La bannière du README affichait `contact@maghen.eu` et « Aucune date de publication annoncée » (B3) | Informations écrites dans une image, donc oubliées à chaque mise à jour | Illustration sans texte, informations en Markdown (23/12/2026) |
+| 33 erreurs de type dans le site, sans que rien ne le signale | La vérification ne jouait pas `tsc` ; liens écrits sans le `/` final attendu | Liens corrigés, étape `typecheck` dans la vérification (23/12/2026, à publier) |
 
 ## Leçons apprises
 
@@ -53,3 +54,5 @@
   les `transition` pendant l’animation, car une transition l’emporte sur une animation.
 - Changer la taille d’un titre peut recréer un décalage à l’arrivée des polices, que l’équilibrage des
   lignes (`text-balance`) amplifie : remesurer à plusieurs largeurs.
+- Avant de retirer une dépendance, chercher son import et non son appel : une recherche de `toast(`
+  ratait `toast.success(`, et le formulaire de contact aurait perdu ses messages.

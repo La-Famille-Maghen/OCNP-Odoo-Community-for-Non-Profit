@@ -6,7 +6,8 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 
 - [ ] Valider la liste blanche de [docs/construction-ocnp19.md](docs/construction-ocnp19.md).
 - [ ] Relire puis commiter le site : étape 1 du [plan SEO](docs/plan-seo.md) et corrections de contenu.
-- [ ] Après publication : relancer Lighthouse et déclarer le site à la Search Console.
+- [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
+- [ ] Foncer le magenta des surtitres (contraste insuffisant sur l’accueil et `/projet`).
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
       (le bon numéro est celui du site OCNP).
 - [ ] Modules OCA : trancher la licence et signer le CLA, voir [docs/modules-oca.md](docs/modules-oca.md).

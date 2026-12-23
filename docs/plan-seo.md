@@ -1,8 +1,12 @@
 # Plan SEO — ocnp.maghen.org
 
-Établi le 23/12/2026. **Étape 1 appliquée le 23/12/2026, à publier** (sauf l'allègement de `/fonctionnalites/`). Étapes 2 et 3 à faire.
+Établi le 23/12/2026. **Étape 1 publiée le 23/12/2026** (sauf l'allègement de `/fonctionnalites/`). Étapes 2 et 3 à faire.
 
 Mesure de départ Lighthouse (mobile) : performances 85 (accueil), 84 (`/fonctionnalites`), 94 (`/projet`) ; SEO 100 sur les trois.
+
+Après publication (23/12/2026, un passage par page) : performances 93, 95 et 94 ; SEO 100 ; aucune
+redirection sur les 21 adresses du sitemap, image de partage sur chacune. Reste : contraste des
+surtitres magenta (accueil et `/projet`, accessibilité 96).
 
 ## Constat (mesuré sur le site en ligne)
 

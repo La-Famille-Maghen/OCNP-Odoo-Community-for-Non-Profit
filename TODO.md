@@ -12,6 +12,9 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Fiche GitHub renseignée et quatre premiers tickets créés (#1 à #4, 23/12/2026).
 - [x] Nom du projet décidé (23/12/2026) : nom conservé, avec le second nom « Outil Collaboratif Numérique Partagé »,
       basé sur Odoo Community 19.
+- [ ] Relire puis commiter les animations du site, et les regarder en ligne (23/12/2026).
+- [ ] Corriger les 33 erreurs de type du site (liens sans `/` final), puis faire jouer `tsc` par la
+      vérification du dépôt `web_seo`. Elles datent d’avant les animations.
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
@@ -24,8 +27,8 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Valider les mentions légales du site (directeur de la publication, siège).
 - [ ] Faire trancher la licence : le dépôt est en GPL-3.0, beaucoup de modules sont en AGPL-3.
 - [ ] Confirmer les droits sur le code LFM avant publication.
-- [ ] Refaire la bannière du README : elle affiche `contact@maghen.eu` et « Aucune date de publication
-      annoncée », alors que la première sortie est visée au 1er trimestre 2027.
+- [x] Bannière du README remplacée par l’illustration du site, sans texte : les informations à jour sont
+      écrites dessous, en Markdown (23/12/2026).
 - [ ] Supprimer les secrets GitHub `CLOUDFLARE_*` du dépôt, devenus inutiles.
 
 ## Prochaines étapes
@@ -46,7 +49,7 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Détection de secrets (gitleaks) en CI
 
 ### 3. Ouverture
-- [ ] Issues GitHub pour les quatre lots (présentation, § 15)
+- [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
 - [ ] Guide d'installation et guides utilisateurs
 
 ## Idées proposées (à arbitrer)

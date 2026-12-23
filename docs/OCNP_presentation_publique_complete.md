@@ -3,7 +3,11 @@
 **OCNP (Odoo Community for Non Profit) est un Outil Collaboratif Numérique Partagé, basé sur Odoo Community 19.**
 
 <p align="center">
-  <img src="img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
+  <img src="img/ocnp-banniere.jpg" alt="Trois membres d’une association travaillent autour d’une table, entourés de symboles des dons, des documents et de l’agenda" width="600" />
+</p>
+
+<p align="center">
+  Première sortie prévue au premier trimestre 2027 · <a href="https://ocnp.maghen.org">ocnp.maghen.org</a> · <a href="mailto:contact@maghen.org">contact@maghen.org</a>
 </p>
 
 > **Un projet open source au service des associations : rapprocher les outils de gestion dans un environnement intégré, fondé sur Odoo Community.**
@@ -606,9 +610,9 @@ Solidarité — Travail — Développement
 
 ## 11.1. Un projet collaboratif en ligne
 
-OCNP est développé et documenté en ligne. Les dépôts de code, les issues, les demandes de fusion, la documentation et les annonces de publication seront rendus accessibles sur les plateformes retenues par le projet.
+OCNP est développé et documenté en ligne. Le [dépôt public](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit) et le [site du projet](https://ocnp.maghen.org) sont ouverts ; les premiers lots de travail sont décrits dans les [tickets du dépôt](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/issues).
 
-Les liens définitifs vers le dépôt public, la documentation et les téléchargements seront ajoutés à cette page dès qu'ils seront prêts à être ouverts.
+Aucun téléchargement n'est encore proposé : le lien sera ajouté à cette page quand une distribution vérifiée sera prête.
 
 - **Porteur :** La Famille Maghen, Montpellier et Strasbourg, France.
 - **Cible initiale :** associations situées en France.
@@ -1288,5 +1292,5 @@ Les statistiques sont des repères de contexte et non des prévisions de marché
 
 « Odoo » est une marque d'Odoo S.A. OCNP est un projet porté par La Famille Maghen. Il n'est ni édité, ni certifié, ni approuvé par Odoo S.A. Le nom « Odoo Community For Non Profit » est utilisé pour décrire le socle technique du projet ; son emploi dans les communications publiques et son éventuelle dénomination définitive devront respecter les droits de marque applicables.
 
-**Dernière mise à jour éditoriale : 14 novembre 2026.**  
+**Dernière mise à jour éditoriale : 23 décembre 2026.**  
 **Statut public à afficher : première version en test interne.**

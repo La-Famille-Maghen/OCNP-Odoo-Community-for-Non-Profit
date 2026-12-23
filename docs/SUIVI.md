@@ -6,7 +6,6 @@
 |---|---|---|---|
 | B7 | Numéro de téléphone différent entre maghen.org et le site OCNP | Contact erroné | Corriger maghen.org et maghen.fr |
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
-| B3 | Le visuel OCNP affiche `contact@maghen.eu` | Incohérence de domaine | Régénérer l'image |
 | B4 | Licence du dépôt (GPL-3.0) non alignée avec les modules AGPL-3 ; 3 modules LGPL dépendent d'AGPL | Bloquant avant publication | Avis juridique, voir [compat.md](compat.md) |
 | B5 | La présentation annonce des modules « à identifier » alors que l'instance interne en utilise | Documentation en retard | Réaligner le § 5.1 après validation des états |
 
@@ -26,6 +25,7 @@
 | Lien direct vers une section resté en haut de page (B8) | Défilement forcé dans `__root.tsx`, en plus de celui du routeur | Effet supprimé, vérifié en ligne le 23/12/2026 |
 | Accueil qui bougeait au chargement (décalage 0,160) | Polices arrivées après le premier affichage | Polices latines préchargées (Lighthouse en ligne : 0,000 ; suite en B9) |
 | Sur connexion lente, l’accueil bougeait à l’arrivée des polices (B9, 0,156) | Police de repli plus étroite : le titre gagnait une ligne | Polices de repli tirées d’Arial et réglées sur la largeur des polices du site (pire cas mesuré : 0,094), vérifié en ligne le 23/12/2026 |
+| La bannière du README affichait `contact@maghen.eu` et « Aucune date de publication annoncée » (B3) | Informations écrites dans une image, donc oubliées à chaque mise à jour | Illustration sans texte, informations en Markdown (23/12/2026) |
 
 ## Leçons apprises
 
@@ -49,3 +49,5 @@
   bougent à l’arrivée des polices : la produire d’un seul bloc (gabarit de chaîne).
 - En test automatisé, laisser passer une image après un défilement par script avant de cliquer : sinon
   le routeur n’a pas vu le défilement et le retour arrière semble cassé (fausse alerte).
+- Apparition au défilement : ne masquer qu’après le chargement et seulement sous l’écran, et couper
+  les `transition` pendant l’animation, car une transition l’emporte sur une animation.

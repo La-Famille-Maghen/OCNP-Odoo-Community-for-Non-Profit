@@ -8,7 +8,11 @@
 > **État du projet : première version en test interne.** OCNP n'est pas encore publié comme distribution stable et prête à installer. Le dépôt public est en cours de préparation. Les fonctionnalités, les modules complémentaires, les licences, la sécurité et la documentation doivent être vérifiés avant une première diffusion. La première sortie est prévue au premier trimestre 2027, sous réserve des validations.
 
 <p align="center">
-  <img src="docs/img/ocnp-banniere.webp" alt="OCNP — Odoo Community For Non Profit" width="600" />
+  <img src="docs/img/ocnp-banniere.jpg" alt="Trois membres d’une association travaillent autour d’une table, entourés de symboles des dons, des documents et de l’agenda" width="600" />
+</p>
+
+<p align="center">
+  Première sortie prévue au premier trimestre 2027 · <a href="https://ocnp.maghen.org">ocnp.maghen.org</a> · <a href="mailto:contact@maghen.org">contact@maghen.org</a>
 </p>
 
 <p align="center">
@@ -238,7 +242,7 @@ Pour proposer votre aide, indiquez :
 3. vos disponibilités approximatives ;
 4. les sujets ou tâches sur lesquels vous souhaiteriez travailler.
 
-Contact : [contact@maghen.org](mailto:contact@maghen.org). Les demandes de contribution et les issues publiques seront organisées progressivement à mesure que les règles de contribution et les premiers lots de travail seront publiés.
+Contact : [contact@maghen.org](mailto:contact@maghen.org). Les premiers lots de travail sont décrits dans les [tickets ouverts du dépôt](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/issues) ; les règles sont dans [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ### Contribuer sans programmer
 
@@ -348,7 +352,8 @@ La Famille Maghen, selon la gouvernance de l'association. La communauté peut pr
 
 - **Dépôt GitHub :** [La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit)
 - **Organisation :** [La Famille Maghen sur GitHub](https://github.com/La-Famille-Maghen)
-- **Site web :** [https://maghen.org](https://maghen.org)
+- **Site du projet :** [https://ocnp.maghen.org](https://ocnp.maghen.org)
+- **Site de l’association :** [https://maghen.org](https://maghen.org)
 - **Contact :** [contact@maghen.org](mailto:contact@maghen.org)
 - **Mentions légales :** [https://maghen.org/mentions-legales/](https://maghen.org/mentions-legales/)
 - **Présentation complète :** [docs/OCNP_presentation_publique_complete.md](./docs/OCNP_presentation_publique_complete.md)

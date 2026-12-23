@@ -4,6 +4,7 @@
 
 | N° | Constat (22/12/2026) | Impact | Piste |
 |---|---|---|---|
+| B8 | Un lien direct vers une section (`/page/#ancre`) reste en haut de page (constaté le 23/12/2026) | Liens partagés inutilisables | Supprimer le défilement forcé de `__root.tsx`, voir [audit](audit-site-web.md) |
 | B7 | Numéro de téléphone différent entre maghen.org et le site OCNP | Contact erroné | Corriger maghen.org et maghen.fr |
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B3 | Le visuel OCNP affiche `contact@maghen.eu` | Incohérence de domaine | Régénérer l'image |
@@ -21,7 +22,7 @@
 | Build dépendant de lovable.app pour les images | Images non versionnées | Copiées dans `web_seo/public/__l5e/` |
 | Liens « code du site » vers un dépôt privé | Dépôt temporaire non public | Liens vers `web_seo/` de ce dépôt |
 | Site Lovable à publier depuis ce dépôt | Import non commité | Commité et déployé le 22/12/2026 (workflow réussi, site en 200) |
-| 20 adresses du sitemap sur 21 répondaient 301 | Canoniques sans `/` final | Corrigé, contrôlé par `check-pages.ts` (à publier) |
+| 20 adresses du sitemap sur 21 répondaient 301 | Canoniques sans `/` final | Corrigé, contrôlé par `check-pages.ts`, publié le 23/12/2026 |
 | Image du README cassée | Liée sur `maghen.eu` (voir B2) | Image versionnée dans le dépôt |
 
 ## Leçons apprises

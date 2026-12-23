@@ -5,7 +5,8 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 ## À faire par Rostant (débloque le reste)
 
 - [ ] Valider la liste blanche de [docs/construction-ocnp19.md](docs/construction-ocnp19.md).
-- [ ] Relire puis commiter le site : étape 1 du [plan SEO](docs/plan-seo.md) et corrections de contenu.
+- [x] Relire puis commiter le site : étape 1 du [plan SEO](docs/plan-seo.md) et corrections de contenu.
+- [ ] Lire l’[audit du site](docs/audit-site-web.md) et choisir les lots à traiter.
 - [ ] Déclarer le site à la Search Console (Lighthouse refait après publication le 23/12/2026).
 - [ ] Foncer le magenta des surtitres (contraste insuffisant sur l’accueil et `/projet`).
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
@@ -45,7 +46,6 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 
 - **Diagnostic « Vos besoins »** : la page écrite avant l'import Lovable (commit `b05cad0`) peut
   être réécrite en route React.
-- **Image de partage** : le site n'a pas de balise `og:image`, les liens partagés n'ont pas de visuel.
 - **« OCNP en une commande »** : démo jetable avec les données publiques de LFM, pour essayer sans risque.
 - **Profils d'installation** (`sportive`, `culturelle`, `solidaire`) : une page « Vos besoins »
   produirait la liste exacte des modules à installer.

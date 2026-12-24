@@ -4,7 +4,7 @@ Module **facultatif** pour découvrir OCNP avec une base qui n'est pas vide.
 
 | Ce qui est réel (déjà public) | Ce qui est inventé |
 |---|---|
-| Nom, adresse du siège, contact, RNA, SIREN, devise, logo et projets de La Famille Maghen | Personnes, organisations, adhésions, événements, tâches, dossiers et montants |
+| Nom, adresse du siège, contact, RNA, SIREN, devise, logo et projets de La Famille Maghen | Personnes, organisations, adhésions, dons, événements, missions, tâches, dossiers et montants |
 
 Tout ce qui est inventé porte le mot « exemple » dans son nom, et les adresses électroniques
 inventées sont en `example.org`, un domaine qui ne reçoit pas de courrier. L'installation n'envoie

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Missions bénévoles inventées. -->
+<odoo noupdate="1">
+    <record id="mission_a_pourvoir" model="project.task.type">
+        <field name="name">À pourvoir</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="mission_pourvue" model="project.task.type">
+        <field name="name">Pourvue</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="mission_terminee" model="project.task.type">
+        <field name="name">Terminée</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="etiquette_evenement" model="project.tags">
+        <field name="name">Événement</field>
+        <field name="color">4</field>
+    </record>
+    <record id="etiquette_accueil" model="project.tags">
+        <field name="name">Accueil</field>
+        <field name="color">10</field>
+    </record>
+    <record id="etiquette_numerique" model="project.tags">
+        <field name="name">Numérique</field>
+        <field name="color">7</field>
+    </record>
+
+    <record id="projet_missions" model="project.project">
+        <field name="name">Missions bénévoles (exemple)</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="type_ids" eval="[Command.set([ref('mission_a_pourvoir'), ref('mission_pourvue'), ref('mission_terminee')])]"/>
+    </record>
+
+    <record id="mission_salle" model="project.task">
+        <field name="name">Préparer la salle de l'assemblée générale</field>
+        <field name="project_id" ref="projet_missions"/>
+        <field name="stage_id" ref="mission_a_pourvoir"/>
+        <field name="tag_ids" eval="[Command.set([ref('etiquette_evenement')])]"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=33)"/>
+    </record>
+    <record id="mission_forum" model="project.task">
+        <field name="name">Tenir le stand au forum des associations</field>
+        <field name="project_id" ref="projet_missions"/>
+        <field name="stage_id" ref="mission_a_pourvoir"/>
+        <field name="tag_ids" eval="[Command.set([ref('etiquette_evenement')])]"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=70)"/>
+    </record>
+    <record id="mission_atelier" model="project.task">
+        <field name="name">Animer l'atelier sur les démarches en ligne</field>
+        <field name="project_id" ref="projet_missions"/>
+        <field name="stage_id" ref="mission_pourvue"/>
+        <field name="tag_ids" eval="[Command.set([ref('etiquette_numerique')])]"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=12)"/>
+    </record>
+    <record id="mission_accueil" model="project.task">
+        <field name="name">Accueillir les nouveaux bénévoles</field>
+        <field name="project_id" ref="projet_missions"/>
+        <field name="stage_id" ref="mission_pourvue"/>
+        <field name="tag_ids" eval="[Command.set([ref('etiquette_accueil')])]"/>
+        <field name="date_deadline" eval="DateTime.today() + relativedelta(days=58)"/>
+    </record>
+    <record id="mission_guide" model="project.task">
+        <field name="name">Mettre à jour le guide d'accueil</field>
+        <field name="project_id" ref="projet_missions"/>
+        <field name="stage_id" ref="mission_terminee"/>
+        <field name="tag_ids" eval="[Command.set([ref('etiquette_accueil')])]"/>
+    </record>
+</odoo>

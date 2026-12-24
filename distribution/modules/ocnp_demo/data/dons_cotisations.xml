@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dons et cotisations inventés, enregistrés comme des ventes confirmées. Aucune facture, aucun
+     paiement, aucun message envoyé. -->
+<odoo noupdate="1">
+    <record id="cotisation_camille" model="sale.order" context="{'mail_auto_subscribe_no_notify': True}">
+        <field name="partner_id" ref="personne_camille"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="ligne_cotisation_camille" model="sale.order.line">
+        <field name="order_id" ref="cotisation_camille"/>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('produit_cotisation'))]"/>
+    </record>
+
+    <record id="cotisation_dominique" model="sale.order" context="{'mail_auto_subscribe_no_notify': True}">
+        <field name="partner_id" ref="personne_dominique"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="ligne_cotisation_dominique" model="sale.order.line">
+        <field name="order_id" ref="cotisation_dominique"/>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('produit_cotisation'))]"/>
+    </record>
+
+    <record id="cotisation_sacha" model="sale.order" context="{'mail_auto_subscribe_no_notify': True}">
+        <field name="partner_id" ref="personne_sacha"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="ligne_cotisation_sacha" model="sale.order.line">
+        <field name="order_id" ref="cotisation_sacha"/>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('produit_cotisation'))]"/>
+    </record>
+
+    <record id="don_alix" model="sale.order" context="{'mail_auto_subscribe_no_notify': True}">
+        <field name="partner_id" ref="personne_alix"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="ligne_don_alix" model="sale.order.line">
+        <field name="order_id" ref="don_alix"/>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('produit_don'))]"/>
+        <field name="price_unit">50</field>
+    </record>
+
+    <record id="don_dominique" model="sale.order" context="{'mail_auto_subscribe_no_notify': True}">
+        <field name="partner_id" ref="personne_dominique"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="ligne_don_dominique" model="sale.order.line">
+        <field name="order_id" ref="don_dominique"/>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('produit_don'))]"/>
+        <field name="price_unit">25</field>
+    </record>
+
+    <function model="sale.order" name="action_confirm" context="{'mail_auto_subscribe_no_notify': True}">
+        <value eval="[ref('cotisation_camille'), ref('cotisation_dominique'), ref('cotisation_sacha'), ref('don_alix'), ref('don_dominique')]"/>
+    </function>
+</odoo>

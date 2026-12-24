@@ -12,6 +12,8 @@
         "data/site.xml",
         "data/adhesions.xml",
         "data/contacts.xml",
+        "data/dons_cotisations.xml",
+        "data/missions.xml",
         "data/evenements.xml",
         "data/vie_associative.xml",
         "data/partenariats.xml",

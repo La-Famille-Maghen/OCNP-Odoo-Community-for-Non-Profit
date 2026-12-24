@@ -76,3 +76,5 @@
   ne les recopie, l’association les remplace et le site suit.
 - Sous Git Bash, `--test-tags /module` est transformé en chemin Windows : aucun test ne tourne et le
   code de sortie reste 0. Mettre `MSYS_NO_PATHCONV=1` et vérifier le nombre de tests joués.
+- Un crochet Git créé sous Windows n'a pas le droit d'exécution : le poser dans l'index
+  (`git add --chmod=+x`), sinon Linux l'ignore sans bloquer. Et forcer ses fins de ligne en LF.

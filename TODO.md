@@ -74,7 +74,9 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       24/12/2026
 - [x] Page [« Où en est chaque fonction »](https://ocnp.maghen.org/etat-des-fonctions/) publiée et
       vérifiée en ligne le 24/12/2026. Après chaque nouvelle campagne : `python scripts/preuves_site.py`
-- [ ] Détection de secrets (gitleaks) en CI
+- [x] Détection de secrets (24/12/2026), à la place de gitleaks : détection et protection au push
+      de GitHub sur les deux dépôts publics, contrôle en CI et
+      [crochet de commit](CONTRIBUTING.md#contrôle-des-secrets-avant-commit)
 
 ### 3. Ouverture
 - [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
@@ -83,7 +85,8 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 ## Idées proposées (à arbitrer)
 
 - **Diagnostic « Vos besoins »** : réalisé le 24/12/2026 sous la forme « Votre association en trois
-  questions » (`/par-ou-commencer/`), à publier : `web_seo/` d'abord, puis le pointeur ici.
+  questions » ([`/par-ou-commencer/`](https://ocnp.maghen.org/par-ou-commencer/)), en ligne et
+  vérifiée le 24/12/2026.
 - **« OCNP en une commande »** : démo jetable avec les données publiques de LFM, pour essayer sans risque.
 - **Profils d'installation** (`sportive`, `culturelle`, `solidaire`) : une page « Vos besoins »
   produirait la liste exacte des modules à installer.

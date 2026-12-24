@@ -19,3 +19,9 @@ jobs:
           submodules: true
       - name: Aucune adresse ni dépendance interne
         run: python3 scripts/verifier_generique.py
+      - name: Aucun secret écrit en clair
+        run: |
+          python3 scripts/verifier_secrets.py --tout
+          cd web_seo && python3 ../scripts/verifier_secrets.py --tout
+      - name: Le crochet refuse bien un commit qui contient un secret
+        run: python3 scripts/test_verifier_secrets.py

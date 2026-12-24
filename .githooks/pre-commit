@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuse un commit qui contient un secret.
+# Activation : voir « Contrôle des secrets » dans CONTRIBUTING.md.
+script="$(dirname "$0")/../scripts/verifier_secrets.py"
+for python in python3 python py; do
+  if "$python" -c "" >/dev/null 2>&1; then
+    exec "$python" "$script"
+  fi
+done
+echo "Contrôle des secrets impossible : Python introuvable. Commit refusé." >&2
+exit 1

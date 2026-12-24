@@ -16,6 +16,19 @@ Lisez le [README](./README.md) et la [présentation complète du projet](./docs/
 
 Le code de [ocnp.maghen.org](https://ocnp.maghen.org) a [son propre dépôt](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo) : les demandes de fusion qui touchent le site s'ouvrent là-bas. Les tickets restent dans le dépôt principal.
 
+## Contrôle des secrets avant commit
+
+Un crochet Git refuse un commit qui contient une clé, un jeton ou un mot de passe écrit en clair. Il demande Python 3 et s'active une fois par clone, depuis le dépôt principal :
+
+```sh
+git config core.hooksPath .githooks
+git -C web_seo config core.hooksPath ../.githooks
+```
+
+La seconde commande vaut pour `web_seo/` cloné comme sous-module ; un clone du site seul n'a pas ce contrôle.
+
+Il n'affiche jamais la valeur trouvée. Pour une fausse alerte, ajoutez `verifier-secrets: ignorer` sur la ligne. Il ne voit pas tout : la relecture reste nécessaire. Un secret déjà publié doit être changé, le retirer du code ne suffit pas.
+
 ## Profils recherchés
 
 Développeurs Python / Odoo, spécialistes OCA, administrateurs systèmes et DevOps, testeurs QA, designers UI/UX, rédacteurs techniques, juristes, comptables associatifs, responsables associatifs et associations pilotes.

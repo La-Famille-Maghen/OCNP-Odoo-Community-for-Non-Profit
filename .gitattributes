@@ -1,0 +1,2 @@
+# Les crochets Git sont exécutés par sh : fins de ligne LF obligatoires.
+.githooks/* text eol=lf

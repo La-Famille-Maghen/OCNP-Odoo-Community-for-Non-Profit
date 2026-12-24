@@ -8,15 +8,14 @@
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B4 | Licence du dépôt (GPL-3.0) non alignée avec les modules AGPL-3 (les trois modules maison LGPL qui dépendaient de modules AGPL sont passés en AGPL-3, constaté le 23/12/2026) | Bloquant avant publication | Avis juridique, voir [compat.md](compat.md) |
 | B5 | La présentation annonce des modules « à identifier » alors que l'instance interne en utilise | Documentation en retard | Réaligner le § 5.1 après validation des états |
-
-| B10 | Sur la base vierge, un don ou une cotisation est enregistré au compte 707000 « Ventes de marchandises » (24/12/2026) | Comptes annuels faux pour une association | Plan comptable associatif (règlement ANC n° 2018-06), à valider avec la trésorerie |
 | B11 | Même l'administrateur ne peut pas saisir de ligne de relevé bancaire : le groupe « Basique » n'est attribué à personne (24/12/2026) | Rapprochement bancaire inaccessible au premier usage | Attribuer le groupe au rôle de trésorier |
-| B12 | `subscription_oca` ne produit pas la facture d'un don régulier quand ni l'article ni sa catégorie n'ont de compte de produit (24/12/2026) | Dons réguliers bloqués sur une base neuve | Correction proposée en amont (OCA/contract n° 1511) ; en attendant, renseigner le compte sur l'article |
+| B12 | `subscription_oca` ne produit pas la facture d'un don régulier quand ni l'article ni sa catégorie n'ont de compte de produit (24/12/2026) | Don régulier bloqué si l'article est hors des catégories « Dons » et « Cotisations » | Correction proposée en amont (OCA/contract n° 1511) ; ranger l'article dans l'une de ces catégories évite le défaut |
 
 ## Bugs corrigés
 
 | Constat | Cause | Correction |
 |---|---|---|
+| Sur la base vierge, dons et cotisations enregistrés au compte 707000 « Ventes de marchandises » (B10) | Plan comptable des entreprises | Module `l10n_fr_association`, vérifié par les scénarios (24/12/2026) |
 | Build Jekyll en échec : `command not found: jekyll` | `setup-ruby` cherchait le `Gemfile` à la racine | `working-directory: web_seo` |
 | Tout le dépôt publié comme site | Second workflow `static.yml` (`path: '.'`) concurrent | Workflow supprimé |
 | `ocnp.maghen.org` destiné à afficher e-PhotoID Express | `web_seo/` copié tel quel, seul le domaine remplacé | Vrai site OCNP |
@@ -32,6 +31,11 @@
 | `sentry` ne s’installait pas sur la base vierge (27 modules sur 28) | Bibliothèque `packaging` absente de l’image officielle | Ajoutée au `Dockerfile` ; 28 sur 28 en local le 23/12/2026 |
 
 ## Leçons apprises
+
+- Avant de chercher ailleurs ou d'inventer, regarder comment l'instance de LFM a réglé le problème :
+  le plan comptable des associations y existait déjà.
+- Odoo sert à toute catégorie d'articles le compte de produit par défaut de la société : un champ
+  « jamais vide » ne veut pas dire « choisi par quelqu'un ».
 
 - Sous Windows, `git archive` applique `core.autocrlf` : extraire en LF, sinon Prettier rejette tout.
 

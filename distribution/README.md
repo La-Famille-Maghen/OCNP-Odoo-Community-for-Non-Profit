@@ -13,10 +13,13 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
 - les applications d'Odoo Community de [`applications.txt`](applications.txt) (comptabilité, site web,
   événements, adhésions, ressources humaines…), dans la base qui réunit tout ;
 - les modules Odoo dont les uns et les autres dépendent ;
+- le [plan comptable des associations](modules/l10n_fr_association/README.md), ajouté au plan
+  français (**non validé par un expert-comptable**) ;
 - sur demande, l'association d'exemple [`ocnp_demo`](modules/ocnp_demo/README.md) (dossier
   [`modules/`](modules/), où vivent les modules propres à OCNP).
 
-La base qui réunit tout est réglée sur la **France** : euros, plan comptable français.
+La base qui réunit tout est réglée sur la **France** : euros, plan comptable français complété pour
+les associations.
 `--pays` permet d'en choisir un autre (code à deux lettres).
 
 Les modules `maghen_*` de La Famille Maghen et les modules tiers gratuits de la
@@ -61,12 +64,11 @@ tout, avec le compte administrateur, puis annulés : adhésion, don, don réguli
 aboutit depuis le code, **pas** que les écrans sont commodes ni que les droits de chaque rôle sont
 justes.
 
-Au 24/12/2026, tous aboutissent, quatre avec une réserve :
+Au 24/12/2026, tous aboutissent, un seul avec une réserve : pour le relevé bancaire, il faut d'abord
+ajouter à l'administrateur le groupe comptable « Basique ».
 
-- les dons et les cotisations sont enregistrés en « ventes de marchandises » : la base applique le
-  plan comptable des entreprises, pas celui des associations ;
-- le don régulier demande de renseigner le compte de produit sur l'article (défaut de
-  `subscription_oca`, correction proposée chez l'OCA : contract n° 1511) ;
-- le relevé bancaire demande d'ajouter à l'administrateur le groupe comptable « Basique ».
+Les dons et les cotisations vont sur les comptes 754100 et 756100 dès que l'article est rangé dans
+les catégories « Dons » ou « Cotisations ». Sans cela, ou sans compte sur l'article, un don régulier
+échoue (défaut de `subscription_oca`, correction proposée chez l'OCA : contract n° 1511).
 
 Le verrou est produit par `scripts/inventaire_modules.py` : ne pas le modifier à la main.

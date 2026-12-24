@@ -40,10 +40,14 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Installation des modules OCA sur base vierge : 28 sur 28, un à un puis ensemble (essai local du
       23/12/2026), colonne « Test » de [docs/compat.md](docs/compat.md) remplie
 - [x] Neuf scénarios d'usage sur base vierge ([distribution/scenarios.py](distribution/scenarios.py)),
-      rejoués en CI : tous aboutissent, quatre avec réserve (24/12/2026)
-- [ ] Comptabilité d'association : choisir avec la trésorerie les comptes des dons et des cotisations
-      (plan du règlement ANC n° 2018-06, a priori 754 et 756, à confirmer dans le texte officiel)
-- [ ] Décider qui reçoit le groupe comptable « Basique » : sans lui, pas de relevé bancaire
+      rejoués en CI : tous aboutissent, un avec réserve (24/12/2026)
+- [x] Plan comptable des associations ([distribution/modules/l10n_fr_association](distribution/modules/l10n_fr_association/README.md)),
+      repris de l'instance de LFM : 52 comptes, 4 renommés, catégories « Dons » et « Cotisations » (24/12/2026)
+- [ ] Faire valider ce plan par la trésorerie et un expert-comptable
+- [ ] Bilan et compte de résultat associatifs (`mis_builder`) : reprendre ceux de l'instance de LFM, en
+      complétant les comptes pris en compte
+- [ ] Créer un rôle « Trésorier » portant les droits comptables : sans le groupe « Basique », personne
+      ne peut saisir un relevé bancaire
 - [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou
 - [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, droits par rôle, écrans
 - [ ] Valider [distribution/applications.txt](distribution/applications.txt) : 21 applications Odoo

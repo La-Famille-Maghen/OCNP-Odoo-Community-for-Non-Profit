@@ -69,8 +69,8 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Valider le contenu et le logo de `ocnp_demo`, visibles sur les captures du site
 - [x] Captures d'écran sur la page d'accueil (lot D de l'audit) : publiées et vérifiées en ligne le
       24/12/2026
-- [ ] Relire puis publier la page « Où en est chaque fonction » : commiter dans `web_seo/` d'abord,
-      puis le pointeur ici. Après chaque nouvelle campagne : `python scripts/preuves_site.py`
+- [x] Page [« Où en est chaque fonction »](https://ocnp.maghen.org/etat-des-fonctions/) publiée et
+      vérifiée en ligne le 24/12/2026. Après chaque nouvelle campagne : `python scripts/preuves_site.py`
 - [ ] Détection de secrets (gitleaks) en CI
 
 ### 3. Ouverture

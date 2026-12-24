@@ -70,9 +70,10 @@ logiciel.
   subventions), 146 Ko en 1280 px et 52 Ko en 640 px, chargés au défilement. Contrôle à 390 et
   1366 px : aucune anomalie axe-core, décalage nul. Publiée et vérifiée en ligne le 24/12/2026
   (Lighthouse : 96 sur mobile, 100 sur ordinateur).
-- Lot D, seconde partie (préparée le 24/12/2026, à publier). Page « Où en est chaque fonction » :
-  résultats datés de l’essai sur base vierge, produits par `scripts/preuves_site.py`, réserves et
-  liste de ce qui n’a pas été essayé.
+- Lot D, seconde partie. Page « Où en est chaque fonction » : résultats datés de l’essai sur base
+  vierge, produits par `scripts/preuves_site.py`, réserves et liste de ce qui n’a pas été essayé.
+  Publiée et vérifiée en ligne le 24/12/2026 : à 390 et 1366 px, aucune anomalie axe-core, décalage
+  nul ; Lighthouse 98, 100, 100, 100 sur mobile et 100 partout sur ordinateur.
 - Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration
   d'accessibilité, les menus de l'en-tête sans JavaScript (point 11).
 

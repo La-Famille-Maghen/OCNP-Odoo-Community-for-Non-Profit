@@ -7,6 +7,7 @@
 
     <record id="produit_cotisation" model="product.template">
         <field name="name">Cotisation annuelle (exemple)</field>
+        <field name="categ_id" ref="l10n_fr_association.product_category_membership"/>
         <field name="type">service</field>
         <field name="service_tracking">partnership</field>
         <field name="grade_id" ref="niveau_adherent"/>
@@ -17,6 +18,7 @@
 
     <record id="produit_don" model="product.template">
         <field name="name">Don (exemple)</field>
+        <field name="categ_id" ref="l10n_fr_association.product_category_donation"/>
         <field name="type">service</field>
         <field name="list_price">10.0</field>
         <field name="taxes_id" eval="[Command.clear()]"/>

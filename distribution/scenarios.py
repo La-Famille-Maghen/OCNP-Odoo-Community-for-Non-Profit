@@ -36,6 +36,12 @@ def product(name, price, **values):
     )
 
 
+def category(name):
+    """Catégorie d'articles du plan comptable des associations, si le module est installé."""
+    record = env.ref(f"l10n_fr_association.product_category_{name}", raise_if_not_found=False)
+    return {"categ_id": record.id} if record else {}
+
+
 def invoice_for(partner, item, price):
     move = env["account.move"].create(
         {
@@ -55,18 +61,20 @@ def pay(move):
     assert move.payment_state in ("paid", "in_payment"), f"état du paiement : {move.payment_state}"
 
 
-def income_reserve(move):
-    """Une association attend des comptes propres aux dons et aux cotisations."""
+def income_reserve(move, expected):
+    """Une association attend des comptes propres aux dons (754) et aux cotisations (756)."""
     account = move.invoice_line_ids[:1].account_id
-    if account.code.startswith("70"):
-        return f"enregistré au compte {account.code} « {account.name} », un compte de ventes d'entreprise"
+    if not account.code.startswith(expected):
+        return f"enregistré au compte {account.code} « {account.name} » au lieu d'un compte {expected}"
     return None
 
 
 @scenario("Adhésion : la cotisation validée fait de la personne un membre")
 def adhesion():
     grade = env["res.partner.grade"].create({"name": "Membre d'essai"})
-    item = product("Cotisation d'essai", 20, service_tracking="partnership", grade_id=grade.id)
+    item = product(
+        "Cotisation d'essai", 20, service_tracking="partnership", grade_id=grade.id, **category("membership")
+    )
     partner = member()
     order = env["sale.order"].create({"partner_id": partner.id, "order_line": [Command.create({"product_id": item.id})]})
     order.action_confirm()
@@ -75,15 +83,15 @@ def adhesion():
     move.action_post()
     pay(move)
     assert move.amount_total == 20, f"montant : {move.amount_total}"
-    return income_reserve(move)
+    return income_reserve(move, "756")
 
 
 @scenario("Don : facture, paiement et écriture comptable")
 def don():
-    move = invoice_for(member(), product("Don d'essai", 50), 50)
+    move = invoice_for(member(), product("Don d'essai", 50, **category("donation")), 50)
     pay(move)
     assert sum(move.line_ids.mapped("debit")) == sum(move.line_ids.mapped("credit")) == 50
-    return income_reserve(move)
+    return income_reserve(move, "754")
 
 
 @scenario("Don régulier : un abonnement produit sa facture")
@@ -92,7 +100,7 @@ def don_regulier():
         {"name": "Don mensuel d'essai", "recurring_rule_type": "months", "recurring_interval": 1}
     )
     pricelist = env["product.pricelist"].create({"name": "Tarif d'essai"})
-    item = product("Don mensuel d'essai", 10)
+    item = product("Don mensuel d'essai", 10, **category("donation"))
 
     def invoice_once():
         subscription = env["sale.subscription"].create(
@@ -107,11 +115,11 @@ def don_regulier():
         subscription.generate_invoice()
         invoice = subscription.invoice_ids
         assert len(invoice) == 1 and invoice.amount_total == 10, f"factures : {invoice.mapped('amount_total')}"
+        return invoice
 
     try:
         with env.cr.savepoint():
-            invoice_once()
-        return None
+            return income_reserve(invoice_once(), "754")
     except Exception:
         env.invalidate_all()
         item.property_account_income_id = item.product_tmpl_id.get_product_accounts()["income"]
@@ -126,7 +134,7 @@ def rapprochement():
         env.user.sudo().write({"group_ids": [Command.link(env.ref("account.group_account_basic").id)]})
         reserve = "même l'administrateur doit d'abord recevoir le groupe comptable « Basique »"
     partner = member()
-    move = invoice_for(partner, product("Cotisation d'essai", 20), 20)
+    move = invoice_for(partner, product("Cotisation d'essai", 20, **category("membership")), 20)
     journal = env["account.journal"].search([("type", "=", "bank")], limit=1)
     line = env["account.bank.statement.line"].create(
         {"journal_id": journal.id, "date": today, "amount": 20, "partner_id": partner.id, "payment_ref": "Virement d'essai"}

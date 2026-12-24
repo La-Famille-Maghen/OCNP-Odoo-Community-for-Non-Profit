@@ -51,8 +51,22 @@ docker compose -f distribution/compose.yaml down -v
 
 ## Ce que le test prouve
 
-Un module « installé » est un module qu'Odoo charge sur une base vierge sans erreur. **Cela ne
-prouve pas que ses écrans et ses traitements fonctionnent** : les scénarios d'usage restent à écrire.
-La [matrice des modules](../docs/compat.md) reprend le résultat de chaque installation.
+Un module « installé » est un module qu'Odoo charge sur une base vierge sans erreur. Cela ne prouve
+pas que ses écrans et ses traitements fonctionnent. La [matrice des modules](../docs/compat.md)
+reprend le résultat de chaque installation.
+
+Des **scénarios d'usage** ([`scenarios.py`](scenarios.py)) sont ensuite joués sur la base qui réunit
+tout, avec le compte administrateur, puis annulés : adhésion, don, don régulier, relevé bancaire,
+événement, mission bénévole, subvention, demande d'aide et document. Ils prouvent qu'un enchaînement
+aboutit depuis le code, **pas** que les écrans sont commodes ni que les droits de chaque rôle sont
+justes.
+
+Au 24/12/2026, tous aboutissent, quatre avec une réserve :
+
+- les dons et les cotisations sont enregistrés en « ventes de marchandises » : la base applique le
+  plan comptable des entreprises, pas celui des associations ;
+- le don régulier demande de renseigner le compte de produit sur l'article (défaut de
+  `subscription_oca`, correction proposée chez l'OCA : contract n° 1511) ;
+- le relevé bancaire demande d'ajouter à l'administrateur le groupe comptable « Basique ».
 
 Le verrou est produit par `scripts/inventaire_modules.py` : ne pas le modifier à la main.

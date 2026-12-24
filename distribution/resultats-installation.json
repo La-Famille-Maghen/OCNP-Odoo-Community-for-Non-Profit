@@ -1,86 +1,86 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "odoo": "19.0-20260908",
   "sources": "commits verrouillés",
   "modules": {
     "account_budget_oca": {
       "installe": true,
-      "secondes": 47,
+      "secondes": 57,
       "avertissements": 0
     },
     "account_financial_report": {
       "installe": true,
-      "secondes": 50,
+      "secondes": 60,
       "avertissements": 0
     },
     "account_reconcile_oca": {
       "installe": true,
-      "secondes": 48,
+      "secondes": 58,
       "avertissements": 0
     },
     "account_statement_base": {
       "installe": true,
-      "secondes": 47,
+      "secondes": 57,
       "avertissements": 0
     },
     "account_statement_import_base": {
       "installe": true,
-      "secondes": 45,
+      "secondes": 53,
       "avertissements": 0
     },
     "account_statement_import_camt": {
       "installe": true,
-      "secondes": 45,
+      "secondes": 54,
       "avertissements": 0
     },
     "account_statement_import_file": {
       "installe": true,
-      "secondes": 45,
+      "secondes": 53,
       "avertissements": 0
     },
     "account_statement_import_file_reconcile_oca": {
       "installe": true,
-      "secondes": 47,
+      "secondes": 54,
       "avertissements": 0
     },
     "account_statement_import_sheet_file": {
       "installe": true,
-      "secondes": 58,
+      "secondes": 60,
       "avertissements": 0
     },
     "auditlog": {
       "installe": true,
-      "secondes": 25,
+      "secondes": 22,
       "avertissements": 0
     },
     "base_user_role": {
       "installe": true,
-      "secondes": 24,
+      "secondes": 22,
       "avertissements": 0
     },
     "date_range": {
       "installe": true,
-      "secondes": 24,
+      "secondes": 22,
       "avertissements": 0
     },
     "document_knowledge": {
       "installe": true,
-      "secondes": 22,
+      "secondes": 25,
       "avertissements": 0
     },
     "document_page": {
       "installe": true,
-      "secondes": 31,
+      "secondes": 37,
       "avertissements": 0
     },
     "document_page_access_group": {
       "installe": true,
-      "secondes": 31,
+      "secondes": 37,
       "avertissements": 0
     },
     "document_url": {
       "installe": true,
-      "secondes": 26,
+      "secondes": 27,
       "avertissements": 0
     },
     "helpdesk_mgmt": {
@@ -95,66 +95,108 @@
     },
     "mis_builder": {
       "installe": true,
-      "secondes": 45,
+      "secondes": 43,
       "avertissements": 0
     },
     "ocnp_demo": {
       "installe": true,
-      "secondes": 76,
+      "secondes": 60,
       "avertissements": 0
     },
     "project_hr": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 40,
       "avertissements": 0
     },
     "project_task_description_template": {
       "installe": true,
-      "secondes": 36,
+      "secondes": 34,
       "avertissements": 0
     },
     "report_xlsx": {
       "installe": true,
-      "secondes": 18,
+      "secondes": 17,
       "avertissements": 0
     },
     "scheduler_error_mailer": {
       "installe": true,
-      "secondes": 40,
+      "secondes": 32,
       "avertissements": 0
     },
     "sentry": {
       "installe": true,
-      "secondes": 26,
+      "secondes": 23,
       "avertissements": 0
     },
     "server_environment": {
       "installe": true,
-      "secondes": 27,
+      "secondes": 19,
       "avertissements": 0
     },
     "server_environment_ir_config_parameter": {
       "installe": true,
-      "secondes": 28,
+      "secondes": 19,
       "avertissements": 0
     },
     "sign_oca": {
       "installe": true,
-      "secondes": 32,
+      "secondes": 29,
       "avertissements": 0
     },
     "subscription_oca": {
       "installe": true,
-      "secondes": 54,
+      "secondes": 44,
       "avertissements": 0
     }
   },
   "ensemble": {
     "installe": true,
-    "secondes": 148,
+    "secondes": 136,
     "avertissements": 0,
     "pays": "FR",
     "modules_odoo_ajoutes": 24,
     "modules_ecartes": []
-  }
+  },
+  "scenarios": [
+    {
+      "scenario": "Adhésion : la cotisation validée fait de la personne un membre",
+      "reussi": true,
+      "reserve": "enregistré au compte 707000 « Ventes de marchandises », un compte de ventes d'entreprise"
+    },
+    {
+      "scenario": "Don : facture, paiement et écriture comptable",
+      "reussi": true,
+      "reserve": "enregistré au compte 707000 « Ventes de marchandises », un compte de ventes d'entreprise"
+    },
+    {
+      "scenario": "Don régulier : un abonnement produit sa facture",
+      "reussi": true,
+      "reserve": "le compte de produit doit être renseigné sur l'article (défaut de subscription_oca, OCA/contract n° 1511)"
+    },
+    {
+      "scenario": "Relevé bancaire : une ligne se rapproche d'une facture",
+      "reussi": true,
+      "reserve": "même l'administrateur doit d'abord recevoir le groupe comptable « Basique »"
+    },
+    {
+      "scenario": "Événement : inscriptions puis présence",
+      "reussi": true
+    },
+    {
+      "scenario": "Mission bénévole : suivie d'une étape à l'autre",
+      "reussi": true
+    },
+    {
+      "scenario": "Subvention : un dossier passe à « gagné »",
+      "reussi": true
+    },
+    {
+      "scenario": "Demande d'aide : un ticket est ouvert puis clos",
+      "reussi": true
+    },
+    {
+      "scenario": "Document : une page garde ses versions",
+      "reussi": true
+    }
+  ]
 }

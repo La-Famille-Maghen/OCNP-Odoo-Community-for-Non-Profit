@@ -39,8 +39,13 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Ajouter `mail_gateway_original_sender` à `addons.lock.csv` (dépôt `maghen.org`)
 - [x] Installation des modules OCA sur base vierge : 28 sur 28, un à un puis ensemble (essai local du
       23/12/2026), colonne « Test » de [docs/compat.md](docs/compat.md) remplie
-- [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, puis les scénarios d’usage (une
-      installation réussie ne prouve pas que les écrans fonctionnent)
+- [x] Neuf scénarios d'usage sur base vierge ([distribution/scenarios.py](distribution/scenarios.py)),
+      rejoués en CI : tous aboutissent, quatre avec réserve (24/12/2026)
+- [ ] Comptabilité d'association : choisir avec la trésorerie les comptes des dons et des cotisations
+      (plan du règlement ANC n° 2018-06, a priori 754 et 756, à confirmer dans le texte officiel)
+- [ ] Décider qui reçoit le groupe comptable « Basique » : sans lui, pas de relevé bancaire
+- [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou
+- [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, droits par rôle, écrans
 - [ ] Valider [distribution/applications.txt](distribution/applications.txt) : 21 applications Odoo
       Community et 3 fonctions, installées avec les modules OCA sans erreur ; connecteurs et paiement écartés
 - [ ] Inventorier le paramétrage fait en base (absent de git) : c'est le cœur d'OCNP

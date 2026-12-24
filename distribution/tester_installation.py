@@ -6,7 +6,8 @@ modules d'Odoo Community de applications.txt, dans une base réglée sur la Fran
 ocnp_demo n'entre dans l'ensemble qu'avec --demo.
 
 Un module est réussi si Odoo se termine sans erreur et le déclare installé. Cela ne prouve pas
-que ses fonctions marchent : seulement qu'il s'installe.
+que ses fonctions marchent : seulement qu'il s'installe. Les enchaînements de scenarios.py sont
+ensuite joués sur la base qui réunit tout.
 
     python distribution/recuperer_modules.py
     python distribution/tester_installation.py
@@ -32,6 +33,7 @@ from pathlib import Path
 DIR = Path(__file__).resolve().parent
 LOCK = DIR / "modules.lock.csv"
 APPS = DIR / "applications.txt"
+SCENARIOS = DIR / "scenarios.py"
 REPORT = DIR / "resultats-installation.json"
 # Modules d'OCNP, versionnés ici. ocnp_demo est facultatif : il n'entre dans l'ensemble qu'à la demande.
 OWN = DIR / "modules"
@@ -48,9 +50,10 @@ LOG = re.compile(r" \d+ (WARNING|ERROR|CRITICAL) \S+ (.*)")
 CAUSE = re.compile(r"^(?:[\w.]+(?:Error|Exception)|Exception): .*", re.M)
 
 
-def compose(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+def compose(*args: str, check: bool = True, stdin: str = None) -> subprocess.CompletedProcess:
     process = subprocess.run(
         ["docker", "compose", "-f", str(DIR / "compose.yaml"), *args],
+        input=stdin,
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -102,6 +105,25 @@ def install(database: str, modules: list, country: str = "") -> dict:
         causes = CAUSE.findall(process.stderr)[-1:]
         report["erreurs"] = [text[:300] for text in causes + errors[:3]] or [process.stderr[-600:]]
     return report
+
+
+def run_scenarios(database: str) -> list:
+    """Joue scenarios.py dans « odoo shell » et relit ses lignes « SCENARIO »."""
+    process = compose(
+        "run", "--rm", "--no-deps", "-T", "odoo", "odoo", "shell", "-d", database, "--no-http",
+        check=False,
+        stdin=SCENARIOS.read_text(encoding="utf-8"),
+    )
+    prefix = "SCENARIO "
+    results = [json.loads(line[len(prefix):]) for line in process.stdout.splitlines() if line.startswith(prefix)]
+    expected = SCENARIOS.read_text(encoding="utf-8").count('\n@scenario(')
+    if len(results) != expected:
+        results.append({
+            "scenario": "Exécution des scénarios",
+            "reussi": False,
+            "erreur": f"{len(results)} résultats sur {expected} : {process.stderr[-600:]}",
+        })
+    return results
 
 
 def manifest(addons: Path, module: str) -> dict:
@@ -195,12 +217,22 @@ def main() -> int:
     together["modules_ecartes"] = broken
     print(f"{'ok   ' if together['installe'] else 'ÉCHEC'} ensemble ({together['secondes']} s)")
 
+    scenarios = []
+    if together["installe"] and not args.modules:
+        print("Scénarios d'usage…", flush=True)
+        scenarios = run_scenarios(FULL)
+        for item in scenarios:
+            state = "ÉCHEC  " if not item["reussi"] else "RÉSERVE" if "reserve" in item else "ok     "
+            note = item.get("erreur") or item.get("reserve")
+            print(f"{state} {item['scenario']}" + (f" : {note}" if note else ""))
+
     report = {
         "date": datetime.date.today().isoformat(),
         "odoo": version,
         "sources": "commits verrouillés" if locked else "copie locale",
         "modules": dict(sorted(results.items())),
         "ensemble": together,
+        "scenarios": scenarios,
     }
     text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.rapport:
@@ -212,7 +244,11 @@ def main() -> int:
     failures = [m for m, r in results.items() if r["installe"] is False]
     print(f"Réussis {sum(r['installe'] is True for r in results.values())} ; échecs {len(failures)} "
           f"{failures} ; non testés {len(skipped)} {sorted(skipped)}")
-    return 1 if failures or not together["installe"] else 0
+    broken_scenarios = sum(not item["reussi"] for item in scenarios)
+    if scenarios:
+        print(f"Scénarios réussis {len(scenarios) - broken_scenarios} sur {len(scenarios)}, "
+              f"dont {sum('reserve' in item for item in scenarios)} avec réserve")
+    return 1 if failures or not together["installe"] or broken_scenarios else 0
 
 
 if __name__ == "__main__":

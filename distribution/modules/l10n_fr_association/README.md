@@ -11,6 +11,10 @@ Complète le plan comptable français d'Odoo pour une association (règlement AN
 | Dons | 754100 « Dons manuels » |
 | Cotisations | 756100 « Cotisations sans contrepartie » |
 
+Les libellés des comptes sont en français, avec l'anglais comme langue d'origine. Les noms des deux
+catégories restent en français : Odoo ne les traduit pas. Les fragments de [`readme/`](readme/) sont
+la version anglaise de cette page, au format attendu par l'OCA.
+
 Il complète aussi les sociétés dont le plan français était déjà chargé. Un compte déjà présent au même
 numéro est conservé, et un compte de produit choisi sur une catégorie n'est pas remplacé.
 

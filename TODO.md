@@ -46,8 +46,11 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Faire valider ce plan par la trésorerie et un expert-comptable
 - [ ] Bilan et compte de résultat associatifs (`mis_builder`) et rôle « Trésorier » : modules écrits du
       côté de l'instance de LFM, à copier ici dès qu'ils sont commités, puis à essayer sur base vierge
-- [ ] Avant de proposer `l10n_fr_association` à l'OCA : libellés et commentaires en anglais avec
-      `i18n/fr.po`, et `website` sur le dépôt OCA visé
+- [x] `l10n_fr_association` aux conventions OCA : code et libellés en anglais avec leur français,
+      fragments `readme/`, statut « Alpha » (24/12/2026)
+- [ ] Au moment de le proposer à `OCA/l10n-france`, après la validation comptable : mettre `website`
+      sur ce dépôt, retirer `README.md` (généré par l'OCA depuis `readme/`), passer les contrôles de
+      style de l'OCA et signer le CLA
 - [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou
 - [ ] Prélèvement des dons réguliers : suivre OCA/contract n° 1586 (`subscription_oca_payment`, ouverte),
       puis l'essayer sur base vierge avec un scénario

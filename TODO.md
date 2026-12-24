@@ -82,8 +82,8 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 
 ## Idées proposées (à arbitrer)
 
-- **Diagnostic « Vos besoins »** : la page écrite avant le 22/12/2026 (commit `b05cad0`) peut
-  être réécrite en route React.
+- **Diagnostic « Vos besoins »** : réalisé le 24/12/2026 sous la forme « Votre association en trois
+  questions » (`/par-ou-commencer/`), à publier : `web_seo/` d'abord, puis le pointeur ici.
 - **« OCNP en une commande »** : démo jetable avec les données publiques de LFM, pour essayer sans risque.
 - **Profils d'installation** (`sportive`, `culturelle`, `solidaire`) : une page « Vos besoins »
   produirait la liste exacte des modules à installer.

@@ -279,7 +279,7 @@ Au-delà des corrections, par ordre d'intérêt :
    produite par le script d'inventaire : modules installés sur base vierge, testés, documentés, avec la
    date. Un compteur qui avance donne envie de suivre et d'aider, là où les réserves découragent. C'est
    le prolongement du « badge de preuve » déjà noté dans [TODO.md](../TODO.md).
-2. **« Mon association en trois questions ».** Taille, activités, besoins : la page sélectionne les
+2. **« Mon association en trois questions »** (préparée le 24/12/2026, à publier : `/par-ou-commencer/`). Taille, activités, besoins : la page sélectionne les
    familles du catalogue, indique leur état et donne un lien à partager avec son bureau. Tout se passe
    dans le navigateur, à partir des données existantes (déjà envisagé dans TODO.md sous le nom
    « Vos besoins »).

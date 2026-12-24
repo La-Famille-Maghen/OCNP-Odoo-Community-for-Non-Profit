@@ -31,7 +31,7 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       modules de messagerie).
 - [x] Bannière du README remplacée par l’illustration du site, sans texte : les informations à jour sont
       écrites dessous, en Markdown (23/12/2026).
-- [ ] Supprimer les secrets GitHub `CLOUDFLARE_*` du dépôt, devenus inutiles.
+- [x] Secrets GitHub `CLOUDFLARE_*` supprimés du dépôt, aucune publication ne s’en servant plus (24/12/2026).
 
 ## Prochaines étapes
 

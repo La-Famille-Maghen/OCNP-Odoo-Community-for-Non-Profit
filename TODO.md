@@ -1,6 +1,6 @@
 # TODO — OCNP
 
-Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
+Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
 
 ## À faire par Rostant (débloque le reste)
 
@@ -44,11 +44,13 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Plan comptable des associations ([distribution/modules/l10n_fr_association](distribution/modules/l10n_fr_association/README.md)),
       repris de l'instance de LFM : 52 comptes, 4 renommés, catégories « Dons » et « Cotisations » (24/12/2026)
 - [ ] Faire valider ce plan par la trésorerie et un expert-comptable
-- [ ] Bilan et compte de résultat associatifs (`mis_builder`) : reprendre ceux de l'instance de LFM, en
-      complétant les comptes pris en compte
-- [ ] Créer un rôle « Trésorier » portant les droits comptables : sans le groupe « Basique », personne
-      ne peut saisir un relevé bancaire
+- [ ] Bilan et compte de résultat associatifs (`mis_builder`) et rôle « Trésorier » : modules écrits du
+      côté de l'instance de LFM, à copier ici dès qu'ils sont commités, puis à essayer sur base vierge
+- [ ] Avant de proposer `l10n_fr_association` à l'OCA : libellés et commentaires en anglais avec
+      `i18n/fr.po`, et `website` sur le dépôt OCA visé
 - [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou
+- [ ] Prélèvement des dons réguliers : suivre OCA/contract n° 1586 (`subscription_oca_payment`, ouverte),
+      puis l'essayer sur base vierge avec un scénario
 - [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, droits par rôle, écrans
 - [ ] Valider [distribution/applications.txt](distribution/applications.txt) : 21 applications Odoo
       Community et 3 fonctions, installées avec les modules OCA sans erreur ; connecteurs et paiement écartés
@@ -65,8 +67,10 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Module optionnel [`ocnp_demo`](distribution/modules/ocnp_demo/README.md) : La Famille Maghen avec
       ses seules données publiques, le reste inventé (23/12/2026)
 - [ ] Valider le contenu et le logo de `ocnp_demo`, visibles sur les captures du site
-- [ ] Relire puis publier les captures d'écran de la page d'accueil (lot D de l'audit, préparées le
-      24/12/2026) : commiter dans `web_seo/` d'abord, puis le pointeur ici
+- [x] Captures d'écran sur la page d'accueil (lot D de l'audit) : publiées et vérifiées en ligne le
+      24/12/2026
+- [ ] Relire puis publier la page « Où en est chaque fonction » : commiter dans `web_seo/` d'abord,
+      puis le pointeur ici. Après chaque nouvelle campagne : `python scripts/preuves_site.py`
 - [ ] Détection de secrets (gitleaks) en CI
 
 ### 3. Ouverture

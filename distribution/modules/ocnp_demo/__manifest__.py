@@ -6,7 +6,15 @@
     "author": "La Famille Maghen",
     "website": "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit",
     "license": "AGPL-3",
-    "depends": ["contacts", "crm", "l10n_fr_association", "partnership", "project", "website_event"],
+    "depends": [
+        "contacts",
+        "crm",
+        "l10n_fr_association",
+        "partnership",
+        "project",
+        "website_event",
+        "website_partner",
+    ],
     "data": [
         "data/association.xml",
         "data/site.xml",

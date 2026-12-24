@@ -67,6 +67,9 @@ justes.
 Au 24/12/2026, tous aboutissent, un seul avec une réserve : pour le relevé bancaire, il faut d'abord
 ajouter à l'administrateur le groupe comptable « Basique ».
 
+Sur GitHub, les **tests des modules d'OCNP** sont enfin joués sur une autre base neuve : le plan
+comptable associatif, et le fait que le site de la base d'exemple suit la fiche de la société.
+
 Les dons et les cotisations vont sur les comptes 754100 et 756100 dès que l'article est rangé dans
 les catégories « Dons » ou « Cotisations ». Sans cela, ou sans compte sur l'article, un don régulier
 échoue (défaut de `subscription_oca`, correction proposée chez l'OCA : contract n° 1511).

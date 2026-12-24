@@ -22,6 +22,12 @@
     </record>
 
     <record id="base.main_partner" model="res.partner">
+        <!-- Les deux textes publics du site : accueil et pied de page. -->
+        <field name="website_short_description">Association loi 1901 de l'Économie Sociale et Solidaire.</field>
+        <field name="website_description" type="html">
+            <p>La Famille Maghen part de situations concrètes : une démarche difficile, un isolement,
+            un manque d'accès aux outils ou une organisation à structurer.</p>
+        </field>
         <field name="comment" type="html">
             <p>Association loi 1901 de l'Économie Sociale et Solidaire. Trois piliers : solidarité,
             travail et développement.</p>

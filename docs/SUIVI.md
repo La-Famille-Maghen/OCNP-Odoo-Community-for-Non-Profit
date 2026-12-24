@@ -29,7 +29,7 @@
 | 33 erreurs de type dans le site, sans que rien ne le signale | La vérification ne jouait pas `tsc` ; liens écrits sans le `/` final attendu | Liens corrigés, étape `typecheck` dans la vérification (23/12/2026) |
 | La base vierge était réglée sur les États-Unis : dollars, plan comptable générique | Aucun pays choisi à la création | Base créée avec `odoo db init --country FR` avant d’installer les applications (23/12/2026) |
 | `sentry` ne s’installait pas sur la base vierge (27 modules sur 28) | Bibliothèque `packaging` absente de l’image officielle | Ajoutée au `Dockerfile` ; 28 sur 28 en local le 23/12/2026 |
-| Le formulaire de contact de la base d’exemple écrivait à l’adresse de LFM : avec un serveur d’envoi, les messages des visiteurs d’une autre association lui seraient parvenus | Odoo adresse le formulaire à la société | Destinataire `contact@example.org` dans `ocnp_demo` ; envoi d’un message vérifié en local (24/12/2026) |
+| Les pages du site d’exemple gardaient les coordonnées de LFM après remplacement de la fiche de la société | Coordonnées écrites en dur dans les gabarits | Lues dans la fiche de la société et de son contact ; test `ocnp_demo` sur base neuve (24/12/2026) |
 
 ## Leçons apprises
 
@@ -72,3 +72,7 @@
   repris de l’instance interne.
 - Odoo signe le destinataire d’un formulaire côté serveur : changer la valeur pré-remplie ne suffit
   pas, l’envoi est alors refusé sans message visible. Toujours envoyer un message réel pour vérifier.
+- Les valeurs d’exemple sont les vraies informations publiques de LFM, mais en base : aucun gabarit
+  ne les recopie, l’association les remplace et le site suit.
+- Sous Git Bash, `--test-tags /module` est transformé en chemin Windows : aucun test ne tourne et le
+  code de sortie reste 0. Mettre `MSYS_NO_PATHCONV=1` et vérifier le nombre de tests joués.

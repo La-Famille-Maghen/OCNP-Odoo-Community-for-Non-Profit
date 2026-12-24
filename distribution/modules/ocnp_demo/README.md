@@ -21,9 +21,21 @@ python distribution/tester_installation.py --demo
 
 La base `ocnp_complet` contient alors l'exemple.
 
-Le formulaire de contact du site d'exemple écrit à `contact@example.org` : les messages des
-visiteurs ne parviennent pas à La Famille Maghen. La fiche de la société garde en revanche
-`contact@maghen.org` : remplacez cette adresse avant de brancher un serveur d'envoi sur cette base.
+## Mettre les informations de votre association
+
+Les valeurs d'exemple sont les informations publiques réelles de La Famille Maghen. Elles sont en
+base, et aucune page du site ne les recopie : remplacez-les, le site suit.
+
+| Information | Où la changer |
+|---|---|
+| Nom, adresse, téléphone, courriel, devise, logo des documents | Paramètres → Sociétés |
+| Présentation de l'accueil et du pied de page | Éditeur du site, directement dans la page |
+| Nom et logo du site | Paramètres → Site web |
+
+Le formulaire de contact écrit au courriel de la société : mettez le vôtre avant de brancher un
+serveur d’envoi.
+
+`--test-tags /ocnp_demo` vérifie que changer la fiche de la société change bien le site.
 
 ## Retirer
 

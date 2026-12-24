@@ -21,6 +21,14 @@ jobs:
         run: python3 distribution/recuperer_modules.py
       - name: Installer chaque module, puis l'ensemble
         run: python3 distribution/tester_installation.py --simultanes 2 --rapport rapport.json
+      - name: Tests des modules d'OCNP (plan comptable, base d'exemple)
+        run: |
+          C="docker compose -f distribution/compose.yaml"
+          $C up -d --wait db
+          $C run --rm --no-deps -T --entrypoint bash odoo -c 'odoo db --db_host "$HOST" --db_user "$USER" --db_password "$PASSWORD" init --language fr_FR --country FR tests_ocnp'
+          $C run --rm --no-deps -T odoo odoo -d tests_ocnp -i ocnp_demo --test-enable --test-tags /ocnp_demo,/l10n_fr_association --stop-after-init 2>&1 | tee tests.log
+          # Exige au moins un test joué : une étiquette mal écrite n'en lancerait aucun sans erreur.
+          grep -E "0 failed, 0 error\(s\) of [1-9][0-9]* tests" tests.log
       - if: always()
         uses: actions/upload-artifact@v4
         with:

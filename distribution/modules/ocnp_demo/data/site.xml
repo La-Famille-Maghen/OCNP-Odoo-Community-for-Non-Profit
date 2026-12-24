@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Le site d'Odoo arrive avec des textes d'exemple commerciaux (faux numéro, fausse adresse). Ils
-     sont remplacés par les coordonnées publiques de La Famille Maghen. -->
+     sont remplacés par la fiche de la société et de son contact. Aucune coordonnée n'est écrite ici :
+     les valeurs d'exemple sont en base (association.xml), et remplacer la fiche met le site à jour. -->
 <odoo>
     <!-- En-tête : le bloc au numéro fictif est retiré. -->
     <record id="website.header_text_element" model="ir.ui.view">
@@ -11,9 +12,9 @@
         <xpath expr="//div[@id='wrap']" position="inside">
             <section class="s_text_block pt64 pb64" data-snippet="s_text_block" data-name="Texte">
                 <div class="container">
-                    <h1>La Famille Maghen</h1>
-                    <p class="lead">Unir pour bâtir, ensemble pour toujours.</p>
-                    <p>Association loi 1901 de l'Économie Sociale et Solidaire.</p>
+                    <h1 t-field="res_company.name"/>
+                    <div class="lead" t-field="res_company.report_header"/>
+                    <p t-field="res_company.partner_id.website_short_description"/>
                     <p><a class="btn btn-primary" href="/event">Voir les événements</a></p>
                     <p class="text-muted">Base d'exemple : les événements, les personnes et les montants
                     présentés sont inventés.</p>
@@ -38,15 +39,19 @@
                             </div>
                             <div class="col-lg-5 pt24 pb24">
                                 <h5>À propos</h5>
-                                <p>La Famille Maghen part de situations concrètes : une démarche difficile,
-                                un isolement, un manque d'accès aux outils ou une organisation à structurer.</p>
+                                <div t-field="res_company.partner_id.website_description"/>
                             </div>
                             <div class="col-lg-4 offset-lg-1 pt24 pb24">
                                 <h5>Nous écrire</h5>
                                 <ul class="list-unstyled">
-                                    <li><a href="mailto:contact@maghen.org">contact@maghen.org</a></li>
-                                    <li><a href="tel:+33757456769">+33 7 57 45 67 69</a></li>
-                                    <li>3 B rue Brueys, 34000 Montpellier</li>
+                                    <li t-if="res_company.email">
+                                        <a t-attf-href="mailto:#{res_company.email}" t-out="res_company.email"/>
+                                    </li>
+                                    <li t-if="res_company.phone">
+                                        <a t-attf-href="tel:#{res_company.phone.replace(' ', '')}" t-out="res_company.phone"/>
+                                    </li>
+                                    <li><t t-out="res_company.street"/><t t-if="res_company.street and res_company.city">, </t>
+                                        <t t-out="res_company.zip"/> <t t-out="res_company.city"/></li>
                                 </ul>
                             </div>
                         </div>
@@ -58,30 +63,22 @@
 
     <template id="mention_de_bas_de_page" inherit_id="website.footer_copyright_company_name" name="Mention d'exemple">
         <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
-            <span class="o_footer_copyright_name me-2 small">La Famille Maghen · base d'exemple</span>
+            <span class="o_footer_copyright_name me-2 small"><span t-field="res_company.name"/> · base d'exemple</span>
         </xpath>
     </template>
 
     <template id="page_contact" inherit_id="website.contactus" name="Coordonnées d'exemple">
-        <!-- Odoo adresse le formulaire à la société : ici il n'écrit à personne, pour qu'aucun
-             message de visiteur ne parvienne à La Famille Maghen. Les deux réglages vont ensemble :
-             le premier pré-remplit le champ, le second est la valeur que le serveur signe. -->
-        <xpath expr="//t[@t-set='contactus_form_values']" position="after">
-            <t t-set="contactus_form_values" t-value="dict(contactus_form_values, email_to='contact@example.org')"/>
-        </xpath>
-        <xpath expr="//input[@name='email_to']" position="attributes">
-            <attribute name="value">contact@example.org</attribute>
-        </xpath>
         <xpath expr="//p[hasclass('lead')]" position="replace">
             <p class="lead">Une question sur l'association ou sur ses activités ? Écrivez-nous.</p>
         </xpath>
         <xpath expr="//div[hasclass('offset-lg-1')]" position="replace">
             <div class="col-lg-4 offset-lg-1 mt-4 mt-lg-0">
-                <h5>La Famille Maghen</h5>
+                <h5 t-field="res_company.name"/>
                 <ul class="list-unstyled mb-0 ps-2">
-                    <li><i class="fa fa-map-marker fa-fw me-2"/><span>3 B rue Brueys, 34000 Montpellier</span></li>
-                    <li><i class="fa fa-phone fa-fw me-2"/><span class="o_force_ltr">+33 7 57 45 67 69</span></li>
-                    <li><i class="fa fa-1x fa-fw fa-envelope me-2"/><span>contact@maghen.org</span></li>
+                    <li><i class="fa fa-map-marker fa-fw me-2"/><span><t t-out="res_company.street"/><t t-if="res_company.street and res_company.city">, </t>
+                        <t t-out="res_company.zip"/> <t t-out="res_company.city"/></span></li>
+                    <li t-if="res_company.phone"><i class="fa fa-phone fa-fw me-2"/><span class="o_force_ltr" t-out="res_company.phone"/></li>
+                    <li t-if="res_company.email"><i class="fa fa-1x fa-fw fa-envelope me-2"/><span t-out="res_company.email"/></li>
                 </ul>
             </div>
         </xpath>

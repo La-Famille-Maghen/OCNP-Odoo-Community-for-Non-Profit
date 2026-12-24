@@ -27,8 +27,7 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Valider la publication de `docs/compat.md` (liste des modules de l'instance interne).
 - [ ] Valider les mentions légales du site (directeur de la publication, siège).
 - [ ] Faire trancher la licence : le dépôt est en GPL-3.0, beaucoup de modules sont en AGPL-3.
-- [ ] Confirmer les droits sur le code LFM avant publication (confirmés le 24/12/2026 pour les deux
-      modules de messagerie).
+- [x] Droits sur le code LFM confirmés : La Famille Maghen les détient (24/12/2026).
 - [x] Bannière du README remplacée par l’illustration du site, sans texte : les informations à jour sont
       écrites dessous, en Markdown (23/12/2026).
 - [x] Secrets GitHub `CLOUDFLARE_*` supprimés du dépôt, aucune publication ne s’en servant plus (24/12/2026).

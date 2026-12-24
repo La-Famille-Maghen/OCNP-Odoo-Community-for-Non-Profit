@@ -55,8 +55,9 @@ Dernière mise à jour : 23/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       l’ensemble)
 - [x] Module optionnel [`ocnp_demo`](distribution/modules/ocnp_demo/README.md) : La Famille Maghen avec
       ses seules données publiques, le reste inventé (23/12/2026)
-- [ ] Valider le contenu et le logo de `ocnp_demo` avant de vous en servir pour des captures
-- [ ] Captures d'écran pour le site, sur la base d'exemple (lot D de l'audit)
+- [ ] Valider le contenu et le logo de `ocnp_demo`, visibles sur les captures du site
+- [ ] Relire puis publier les captures d'écran de la page d'accueil (lot D de l'audit, préparées le
+      24/12/2026) : commiter dans `web_seo/` d'abord, puis le pointeur ici
 - [ ] Détection de secrets (gitleaks) en CI
 
 ### 3. Ouverture

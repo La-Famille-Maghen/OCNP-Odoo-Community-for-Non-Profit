@@ -65,6 +65,10 @@ logiciel.
   à noms courts, lien de signalement privé sur la page « Sécurité ». Les 33 erreurs de type sont
   corrigées et `tsc` rejoint la vérification. Contrôle : texte et affichage identiques au pixel près
   sur les 22 pages à 390 et 1366 px, sauf « Sécurité ».
+- Lot D, première partie (préparée le 24/12/2026, à publier). Section « Aperçu » sur l'accueil :
+  quatre écrans de la base d'exemple (dons et cotisations, missions bénévoles, événements,
+  subventions), 146 Ko en 1280 px et 52 Ko en 640 px, chargés au défilement. Contrôle à 390 et
+  1366 px : aucune anomalie axe-core, décalage nul. Reste la page « Où en est chaque fonction ».
 - Restent ouverts : le lien `maghen.fr` ou `maghen.org` (question à LFM, point 10), la déclaration
   d'accessibilité, les menus de l'en-tête sans JavaScript (point 11).
 

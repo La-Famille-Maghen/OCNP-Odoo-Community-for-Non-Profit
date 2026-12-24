@@ -1,3 +1,5 @@
+# Copyright 2026 La Famille Maghen
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "OCNP : association d'exemple (La Famille Maghen)",
     "summary": "Facultatif : la fiche publique de La Famille Maghen et des opérations inventées",

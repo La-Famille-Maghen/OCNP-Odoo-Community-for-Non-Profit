@@ -64,3 +64,5 @@ congé payé de la société** : choisissez **Congés payés**. OCNP le remplit 
 Quelques écrans ne sont pas traduits, par exemple « Invoice address » et « Delivery address »
 (abonnements), « Browse Wiki Content » et « Security » (documents) ou « Other Info »
 (rapprochement).
+
+Les textes de ces guides sont sous licence [CC BY-SA 4.0](../../LICENSES/CC-BY-SA-4.0.txt) ; les captures d'écran n'en font pas partie ([détail](../../LICENSES.md)).

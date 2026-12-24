@@ -1,3 +1,5 @@
+# Copyright 2026 La Famille Maghen
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo.tests import HttpCase, tagged
 
 # Ce que la base d'exemple affiche de La Famille Maghen et qui doit disparaître avec sa fiche.

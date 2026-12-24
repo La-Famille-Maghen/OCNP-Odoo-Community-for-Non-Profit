@@ -21,12 +21,13 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
       (le bon numéro est celui du site OCNP).
-- [ ] Modules OCA : trancher la licence et signer le CLA, voir [docs/modules-oca.md](docs/modules-oca.md).
+- [ ] Modules OCA : signer le CLA, voir [docs/modules-oca.md](docs/modules-oca.md).
 - [x] Site déplacé dans son propre dépôt, monté en sous-module dans `web_seo/`.
 - [ ] Dépublier l’ancienne copie du site, encore en ligne sur `lovable.app`, depuis le compte Lovable.
-- [ ] Valider la publication de `docs/compat.md` (liste des modules de l'instance interne).
+- [x] `docs/compat.md` décrit les 35 modules distribués (24/12/2026).
 - [ ] Valider les mentions légales du site (directeur de la publication, siège).
-- [ ] Faire trancher la licence : le dépôt est en GPL-3.0, beaucoup de modules sont en AGPL-3.
+- [x] Licences arrêtées par partie du projet, voir [LICENSES.md](LICENSES.md) (24/12/2026).
+- [ ] Avant la première version stable : faire relire la politique de licences par un juriste.
 - [x] Droits sur le code LFM confirmés : La Famille Maghen les détient (24/12/2026).
 - [x] Bannière du README remplacée par l’illustration du site, sans texte : les informations à jour sont
       écrites dessous, en Markdown (23/12/2026).
@@ -36,7 +37,6 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 
 ### 1. Inventaire et vérification
 - [x] Inventaire des modules, versions, licences (`scripts/inventaire_modules.py`)
-- [ ] Ajouter `mail_gateway_original_sender` à `addons.lock.csv` (dépôt `maghen.org`)
 - [x] Installation des modules OCA sur base vierge : 28 sur 28, un à un puis ensemble (essai local du
       23/12/2026), colonne « Test » de [docs/compat.md](docs/compat.md) remplie
 - [x] Neuf scénarios d'usage sur base vierge ([distribution/scenarios.py](distribution/scenarios.py)),

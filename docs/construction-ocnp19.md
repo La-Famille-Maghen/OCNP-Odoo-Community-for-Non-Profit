@@ -16,7 +16,7 @@ Une donnée oubliée lors d'un nettoyage serait publiée.
 ## Étapes
 
 1. **Sources verrouillées** : Odoo Community 19.0 et la liste des modules, chacun à un commit précis
-   (inventaire actuel : [compat.md](compat.md)).
+   (liste actuelle : [compat.md](compat.md)).
 2. **Base vierge** : installation sans interface, à partir du code seul.
 3. **Paramétrage autorisé** : chaque élément est réécrit ou exporté sous forme de fichiers de données
    dans un module versionné, puis relu.
@@ -53,7 +53,7 @@ pour présenter une autre structure.
 - recherche de secrets dans les fichiers **et** dans l'historique git (par exemple avec gitleaks) ;
 - recherche d'adresses e-mail, de numéros de téléphone et d'IBAN, chaque occurrence devant être justifiée ;
 - installation complète sur une base vierge ;
-- vérification des licences (voir [compat.md](compat.md)) ;
+- vérification des licences (voir [LICENSES.md](../LICENSES.md) et [compat.md](compat.md)) ;
 - relecture par une personne avant diffusion.
 
 Ces contrôles automatiques ne remplacent pas la liste blanche : ils la complètent.

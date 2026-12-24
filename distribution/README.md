@@ -28,8 +28,9 @@ La base qui réunit tout est réglée sur la **France** : euros, plan comptable 
 les associations.
 `--pays` permet d'en choisir un autre (code à deux lettres).
 
-Les modules `maghen_*` de La Famille Maghen et les modules tiers gratuits de la
-[matrice](../docs/compat.md) n'en font pas partie pour l'instant.
+La [matrice des modules](../docs/compat.md) donne la liste complète, avec les versions et les licences.
+Les modules `maghen_*` de La Famille Maghen et les modules tiers gratuits n'en font pas partie pour
+l'instant.
 
 ## Essayer
 
@@ -82,4 +83,6 @@ Les dons et les cotisations vont sur les comptes 754100 et 756100 dès que l'art
 les catégories « Dons » ou « Cotisations ». Sans cela, ou sans compte sur l'article, un don régulier
 échoue (défaut de `subscription_oca`, correction proposée chez l'OCA : contract n° 1511).
 
-Le verrou est produit par `scripts/inventaire_modules.py` : ne pas le modifier à la main.
+Les commits du verrou se reprennent depuis un dépôt Odoo avec
+`python scripts/inventaire_modules.py --verrou CHEMIN`. Après un essai,
+`python scripts/inventaire_modules.py` régénère la matrice.

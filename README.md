@@ -305,9 +305,14 @@ La marche à suivre pour signaler une vulnérabilité est décrite dans [SECURIT
 
 ## Licence et marques
 
-Le dépôt comporte un fichier [`LICENSE`](./LICENSE), que GitHub identifie actuellement comme **GPL-3.0**. Consultez ce fichier pour connaître les conditions déclarées pour les éléments du projet qu'il couvre. Ce marqueur ne dispense pas LFM de finaliser l'inventaire juridique de la distribution avant sa première publication.
+OCNP réunit des composants sous plusieurs licences libres. [LICENSES.md](./LICENSES.md) indique celle de chacun :
 
-Les dépendances et composants tiers — notamment Odoo Community, les modules OCA et les autres bibliothèques — peuvent être distribués sous des licences différentes. Chaque composant doit être identifié, sa compatibilité examinée et les mentions requises conservées. La présence d'un fichier `LICENSE` à la racine ne signifie pas que tous les composants tiers sont placés sous cette même licence.
+- **modules propres à OCNP** : GNU AGPL, version 3 ou ultérieure ;
+- **scripts, installation et site** : GNU GPL, version 3 ;
+- **documentation** : Creative Commons BY-SA 4.0 ;
+- **Odoo Community et modules de l'OCA** : leurs propres licences (LGPL-3.0 ou AGPL-3.0).
+
+Les noms et les logos ne sont concédés par aucune de ces licences.
 
 **Odoo** est une marque d'Odoo S.A. OCNP est un projet de La Famille Maghen ; il n'est ni édité, ni sponsorisé, ni approuvé par Odoo S.A. L'utilisation du nom « Odoo » sert uniquement à décrire le socle logiciel sur lequel le projet est construit.
 

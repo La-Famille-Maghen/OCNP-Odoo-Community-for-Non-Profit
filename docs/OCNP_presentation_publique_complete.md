@@ -21,7 +21,7 @@
 - **Socle technique visé :** Odoo Community 19.0
 - **Public prioritaire :** associations françaises, quelle que soit leur taille
 - **Langue de la première version :** français
-- **Mode de diffusion visé :** code source ouvert, sous une licence libre qui sera précisée avant la première publication
+- **Mode de diffusion visé :** code source ouvert, sous des licences libres précisées dans [LICENSES.md](../LICENSES.md)
 - **Mode d'utilisation visé :** installation sur l'infrastructure choisie par chaque association (auto-hébergement)
 - **État actuel :** première version en test interne
 - **Porteur :** La Famille Maghen — Laboratoire d'Innovation Familiale (LIF)
@@ -97,7 +97,7 @@ L'idée est de transformer cet investissement en un projet open source public af
 - contribuer à son amélioration ;
 - bénéficier des corrections et améliorations que la communauté pourra produire et documenter.
 
-L'ouverture du projet doit aussi permettre de mutualiser les efforts : plutôt que chaque association reconstruise isolément les mêmes mécanismes, les contributions utiles pourront être partagées dans le respect de la licence qui sera retenue.
+L'ouverture du projet doit aussi permettre de mutualiser les efforts : plutôt que chaque association reconstruise isolément les mêmes mécanismes, les contributions utiles pourront être partagées dans le respect des licences du projet.
 
 ## 1.4. Une démarche progressive et transparente
 
@@ -708,7 +708,7 @@ Le modèle de diffusion visé est le suivant :
 - documentation de base accessible publiquement ;
 - installation en auto-hébergement sans redevance d'utilisation à LFM.
 
-La licence exacte sera indiquée avant la publication. Les droits et licences de chaque composant tiers devront être respectés.
+La licence de chaque partie est indiquée dans [LICENSES.md](../LICENSES.md). Les droits et licences de chaque composant tiers devront être respectés.
 
 ## 13.2. Les coûts qui restent à la charge de l'association
 
@@ -1084,7 +1084,7 @@ Clear tasks, a defined scope, a contact person for project questions, code revie
 
 ### License and contributions
 
-The project license and contribution terms will be published in the repository before external contributions are accepted. Contributors must follow the applicable license and the repository's contribution procedure. A Developer Certificate of Origin (DCO), if adopted, confirms the contributor's right to submit the contribution; it does not replace a separate rights agreement where one is needed.
+The license of each part is listed in [LICENSES.md](../LICENSES.md); contribution terms will be published before external contributions are accepted. Contributors must follow the applicable license and the repository's contribution procedure. A Developer Certificate of Origin (DCO), if adopted, confirms the contributor's right to submit the contribution; it does not replace a separate rights agreement where one is needed.
 
 ### Security and privacy
 
@@ -1187,7 +1187,7 @@ Non. La contribution est bénévole et libre. Elle peut permettre de réaliser u
 
 ### Quelle licence sera utilisée ?
 
-La licence exacte d'OCNP sera indiquée avant la première publication, après vérification des droits sur le code initial et des licences de tous les composants inclus ou distribués. Odoo Community 19 est publié sous LGPLv3 ; les modules complémentaires peuvent être soumis à d'autres licences.
+Les modules propres à OCNP sont sous AGPL-3.0 ou ultérieure, les scripts et le site sous GPL-3.0, la documentation sous CC BY-SA 4.0 : voir [LICENSES.md](../LICENSES.md). Odoo Community 19 est publié sous LGPLv3 ; les modules complémentaires peuvent être soumis à d'autres licences.
 
 ### Quelle différence avec Dolibarr ?
 

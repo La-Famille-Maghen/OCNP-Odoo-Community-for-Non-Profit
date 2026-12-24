@@ -21,7 +21,7 @@ Relevées dans le [guide de contribution OCA](https://github.com/OCA/odoo-commun
 
 **Licence :** ces pages ne listent pas les licences acceptées. L'AGPL-3 est l'usage courant à l'OCA.
 Passer vos modules de LGPL-3 à AGPL-3 réglerait aussi l'incohérence avec leurs dépendances AGPL.
-Décision à prendre.
+OCNP retient l'AGPL-3.0 ou ultérieure pour ses modules ([LICENSES.md](../LICENSES.md)).
 
 ## État actuel
 
@@ -42,7 +42,7 @@ configure les siens.
 
 ## Ordre proposé
 
-1. Trancher la licence et signer le CLA.
+1. Signer le CLA.
 2. `maghen_donation_recurring` en premier : besoin très partagé par les associations et périmètre réduit.
 3. Ouvrir une discussion avec le dépôt visé avant de développer les généralisations.
 4. `maghen_sentry_feedback`, puis `maghen_hr_recruitment_routing`, puis la signature.

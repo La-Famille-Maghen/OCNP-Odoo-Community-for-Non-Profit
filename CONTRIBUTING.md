@@ -47,7 +47,7 @@ Contribuer sans programmer est possible et utile : tests fonctionnels, retours d
 
 ## Licence des contributions
 
-La licence exacte du projet sera précisée avant l'ouverture aux contributions externes. En soumettant une contribution, vous attestez avoir le droit de la proposer sous les conditions applicables au projet.
+Une contribution est placée sous la licence de la partie qu'elle modifie : AGPL-3.0 ou ultérieure pour les modules, CC BY-SA 4.0 pour la documentation, GPL-3.0 pour le reste (voir [LICENSES.md](LICENSES.md)). En soumettant une contribution, vous attestez avoir le droit de la proposer sous cette licence. La forme de cette attestation sera précisée avant l'ouverture aux contributions externes.
 
 ## Engagement bénévole
 

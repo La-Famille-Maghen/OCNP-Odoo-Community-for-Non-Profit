@@ -15,6 +15,7 @@
 
 | Constat | Cause | Correction |
 |---|---|---|
+| Sur une base française neuve, aucun paramètre ne s'enregistrait, avec le seul message « Champs obligatoires manquants » | `l10n_fr_hr_holidays` rend le « Type de congé payé de la société » obligatoire mais le laisse vide | Module `l10n_fr_hr_holidays_default_leave_type`, avec un test qui reproduit le blocage (24/12/2026) |
 | Sur la base vierge, dons et cotisations enregistrés au compte 707000 « Ventes de marchandises » (B10) | Plan comptable des entreprises | Module `l10n_fr_association`, vérifié par les scénarios (24/12/2026) |
 | Build Jekyll en échec : `command not found: jekyll` | `setup-ruby` cherchait le `Gemfile` à la racine | `working-directory: web_seo` |
 | Tout le dépôt publié comme site | Second workflow `static.yml` (`path: '.'`) concurrent | Workflow supprimé |
@@ -78,3 +79,7 @@
   code de sortie reste 0. Mettre `MSYS_NO_PATHCONV=1` et vérifier le nombre de tests joués.
 - Un crochet Git créé sous Windows n'a pas le droit d'exécution : le poser dans l'index
   (`git add --chmod=+x`), sinon Linux l'ignore sans bloquer. Et forcer ses fins de ligne en LF.
+- Un bouton « Enregistrer » qui ne fait rien : chercher la notification, elle disparaît vite. Le champ
+  en cause peut appartenir à un autre onglet des paramètres que celui qu'on modifie.
+- Des scénarios joués depuis le code ne passent pas par les écrans : ils n'avaient vu aucun des
+  blocages que les guides ont révélés.

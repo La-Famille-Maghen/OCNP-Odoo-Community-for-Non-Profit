@@ -15,6 +15,9 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
 - les modules Odoo dont les uns et les autres dépendent ;
 - le [plan comptable des associations](modules/l10n_fr_association/README.md), ajouté au plan
   français (**non validé par un expert-comptable**) ;
+- le [type de congé payé par défaut](modules/l10n_fr_hr_holidays_default_leave_type/README.md), sans
+  lequel aucun réglage ne s'enregistre sur une base française neuve ;
+- deux modules de messagerie écrits par La Famille Maghen ;
 - sur demande, l'association d'exemple [`ocnp_demo`](modules/ocnp_demo/README.md) (dossier
   [`modules/`](modules/), où vivent les modules propres à OCNP).
 
@@ -67,8 +70,10 @@ justes.
 Au 24/12/2026, tous aboutissent, un seul avec une réserve : pour le relevé bancaire, il faut d'abord
 ajouter à l'administrateur le groupe comptable « Basique ».
 
-Sur GitHub, les **tests des modules d'OCNP** sont enfin joués sur une autre base neuve : le plan
-comptable associatif, et le fait que le site de la base d'exemple suit la fiche de la société.
+Sur GitHub, les **tests de tous les modules du dossier [`modules/`](modules/)** sont enfin joués sur
+une autre base neuve.
+
+Des [guides pas à pas](../docs/guides/README.md) reprennent ces mêmes enchaînements à l'écran.
 
 Les dons et les cotisations vont sur les comptes 754100 et 756100 dès que l'article est rangé dans
 les catégories « Dons » ou « Cotisations ». Sans cela, ou sans compte sur l'article, un don régulier

@@ -197,6 +197,9 @@ La première sortie est prévue au premier trimestre 2027, sous réserve des val
 
 À ce stade, le dépôt ne contient pas encore une distribution complète, stable et accompagnée d'une procédure d'installation. Les instructions d'installation seront ajoutées lorsque les composants, dépendances et procédures auront été vérifiés.
 
+Des [guides d'utilisation](./docs/guides/README.md) montrent déjà, à l'écran, neuf tâches courantes
+d'une association.
+
 **Pour les contributeurs :** le dossier [`distribution/`](./distribution/README.md) installe, avec Docker, les modules OCA retenus sur une base Odoo 19 vierge. C'est un outil de test, pas une installation à utiliser pour votre association.
 
 Merci de ne pas utiliser la version interne de LFM en production dans une autre organisation et de ne pas considérer la présente page comme une garantie de fonctionnement.
@@ -262,7 +265,7 @@ Un clone sans `--recurse-submodules` laisse `web_seo/` vide : lancez alors `git 
 
 | Dossier ou fichier | Contenu |
 |---|---|
-| [`docs/`](./docs/) | Présentation, procédure de construction, matrice des modules, suivi des bugs |
+| [`docs/`](./docs/) | Présentation, [guides d'utilisation](./docs/guides/README.md), procédure de construction, matrice des modules, suivi des bugs |
 | [`web_seo/`](https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit_web_seo) | Code du site [ocnp.maghen.org](https://ocnp.maghen.org) (sous-module) |
 | [`scripts/`](./scripts/) | Génération de la matrice des modules |
 | [`TODO.md`](./TODO.md) | Travaux en cours et décisions attendues |

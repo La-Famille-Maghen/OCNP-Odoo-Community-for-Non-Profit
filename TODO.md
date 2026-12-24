@@ -27,7 +27,8 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Valider la publication de `docs/compat.md` (liste des modules de l'instance interne).
 - [ ] Valider les mentions légales du site (directeur de la publication, siège).
 - [ ] Faire trancher la licence : le dépôt est en GPL-3.0, beaucoup de modules sont en AGPL-3.
-- [ ] Confirmer les droits sur le code LFM avant publication.
+- [ ] Confirmer les droits sur le code LFM avant publication (confirmés le 24/12/2026 pour les deux
+      modules de messagerie).
 - [x] Bannière du README remplacée par l’illustration du site, sans texte : les informations à jour sont
       écrites dessous, en Markdown (23/12/2026).
 - [ ] Supprimer les secrets GitHub `CLOUDFLARE_*` du dépôt, devenus inutiles.
@@ -45,7 +46,13 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       repris de l'instance de LFM : 52 comptes, 4 renommés, catégories « Dons » et « Cotisations » (24/12/2026)
 - [ ] Faire valider ce plan par la trésorerie et un expert-comptable
 - [ ] Bilan et compte de résultat associatifs (`mis_builder`) et rôle « Trésorier » : modules écrits du
-      côté de l'instance de LFM, à copier ici dès qu'ils sont commités, puis à essayer sur base vierge
+      côté de l'instance de LFM (accord donné le 24/12/2026), à copier ici dès qu'ils sont commités,
+      puis à essayer sur base vierge
+- [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels
+      quels, leurs tests joués sur base neuve (24/12/2026)
+- [x] Paramètres impossibles à enregistrer sur une base française neuve : module
+      [`l10n_fr_hr_holidays_default_leave_type`](distribution/modules/l10n_fr_hr_holidays_default_leave_type/README.md)
+      (24/12/2026)
 - [x] `l10n_fr_association` aux conventions OCA : code et libellés en anglais avec leur français,
       fragments `readme/`, statut « Alpha » (24/12/2026)
 - [ ] Au moment de le proposer à `OCA/l10n-france`, après la validation comptable : mettre `website`
@@ -80,7 +87,10 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 
 ### 3. Ouverture
 - [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
-- [ ] Guide d'installation et guides utilisateurs
+- [x] [Guides utilisateurs](docs/guides/README.md) des neuf parcours, joués à l'écran avec le compte
+      administrateur (24/12/2026)
+- [ ] Rejouer les guides avec un compte par rôle, une fois les rôles définis
+- [ ] Guide d'installation
 
 ## Idées proposées (à arbitrer)
 

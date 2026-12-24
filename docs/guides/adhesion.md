@@ -1,0 +1,43 @@
+# Adhésion et cotisation
+
+La commande d'une cotisation fait de la personne un membre ; la facture garde la trace du paiement.
+
+## Préparer l'article « Cotisation » (une seule fois)
+
+1. **Ventes > Produits > Produits**, puis **Nouveau**.
+2. Donnez un nom, par exemple « Cotisation annuelle ».
+3. **Type de produit** : « Service ».
+4. **Créer à la commande** : « Adhésion / Partenariat ».
+5. **Niveau assigné** : choisissez le niveau de vos membres, ou créez-le (« Adhérent »).
+6. Indiquez le **Prix de vente**.
+7. **Catégorie** : « Cotisations ». La recette ira au compte 756100.
+8. Si votre association n'est pas assujettie à la TVA, videz **Taxes de vente** et **Taxes
+   d'achat**.
+
+![Fiche de l'article « Cotisation annuelle » : service, niveau assigné, prix et catégorie](img/adhesion-article.webp)
+
+## Enregistrer une adhésion
+
+1. **Ventes**, puis **Nouveau**.
+2. **Client** : choisissez la personne, ou créez-la.
+3. **Ajouter un produit** : la cotisation.
+4. **Confirmer**. La fiche de la personne porte désormais son **Niveau de partenariat**.
+
+![Fiche d'une personne avec le niveau « Adhérent »](img/adhesion-membre.webp)
+
+## Encaisser
+
+1. Sur la commande, **Créer une facture**, puis **Créer brouillon**.
+2. **Confirmer** la facture.
+3. **Payer**, choisissez le journal « Banque », puis **Créer un paiement**. La facture porte le
+   bandeau **Payé**.
+
+![Facture de cotisation marquée « Payé »](img/adhesion-facture-payee.webp)
+
+## Ce que ce guide ne couvre pas
+
+- **Le niveau n'expire pas tout seul.** Aucune date de fin n'est gérée : au renouvellement, c'est à
+  vous de retirer le niveau des personnes qui n'ont pas renouvelé.
+- L'adhésion et le paiement en ligne par les membres.
+
+[Retour aux guides](README.md)

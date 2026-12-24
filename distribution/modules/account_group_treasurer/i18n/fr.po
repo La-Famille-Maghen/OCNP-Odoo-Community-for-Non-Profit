@@ -1,0 +1,27 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_group_treasurer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: account_group_treasurer
+#: model:res.groups,comment:account_group_treasurer.group_treasurer
+msgid "Records, imports and reconciles bank statements. Includes the full accounting features."
+msgstr "Saisit, importe et rapproche les relevés bancaires. Comprend toutes les fonctions comptables."
+
+#. module: account_group_treasurer
+#: model:res.groups,name:account_group_treasurer.group_treasurer
+msgid "Treasurer"
+msgstr "Trésorier"
+
+#. module: account_group_treasurer
+#: model:res.groups.privilege,name:account_group_treasurer.res_groups_privilege_treasury
+msgid "Treasury"
+msgstr "Trésorerie"

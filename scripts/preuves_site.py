@@ -39,8 +39,8 @@ JOURNEYS = {
     "Relevé bancaire": {
         "title": "Rapprochement bancaire",
         "text": "Une ligne de relevé est rapprochée d’une facture, qui passe à « payée ».",
-        "reserve": "Il faut d’abord donner à la personne qui tient les comptes un droit qu’Odoo "
-        "n’attribue à personne, pas même à l’administrateur.",
+        "reserve": "Il faut d’abord donner à la personne qui tient les comptes le rôle « Trésorier » : "
+        "il n’est attribué à personne, pas même à l’administrateur.",
     },
     "Événement": {
         "title": "Événements",

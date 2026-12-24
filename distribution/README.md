@@ -17,6 +17,9 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
   français (**non validé par un expert-comptable**) ;
 - le [type de congé payé par défaut](modules/l10n_fr_hr_holidays_default_leave_type/README.md), sans
   lequel aucun réglage ne s'enregistre sur une base française neuve ;
+- le rôle [« Trésorier »](modules/account_group_treasurer/) et les modèles de
+  [bilan et de compte de résultat associatifs](modules/l10n_fr_association_mis_report/) (**non validés
+  par un expert-comptable**) ;
 - deux modules de messagerie écrits par La Famille Maghen ;
 - sur demande, l'association d'exemple [`ocnp_demo`](modules/ocnp_demo/README.md) (dossier
   [`modules/`](modules/), où vivent les modules propres à OCNP).
@@ -68,7 +71,7 @@ aboutit depuis le code, **pas** que les écrans sont commodes ni que les droits 
 justes.
 
 Au 24/12/2026, tous aboutissent, un seul avec une réserve : pour le relevé bancaire, il faut d'abord
-ajouter à l'administrateur le groupe comptable « Basique ».
+donner à l'administrateur le rôle « Trésorier ».
 
 Sur GitHub, les **tests de tous les modules du dossier [`modules/`](modules/)** sont enfin joués sur
 une autre base neuve.

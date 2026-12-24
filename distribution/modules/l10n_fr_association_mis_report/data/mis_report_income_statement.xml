@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright 2026 La Famille Maghen
+  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="mis_report_income_statement" model="mis.report">
+        <field name="name">Compte de résultat (FR - associations)</field>
+    </record>
+    <record id="mis_report_income_statement_cotisations" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">cotisations</field>
+        <field name="description">Cotisations</field>
+        <field name="expression">-balp[756%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">10</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_ventes" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">ventes</field>
+        <field name="description">Ventes de biens et services</field>
+        <field name="expression">-balp[70%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">20</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_concours_subventions" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">concours_subventions</field>
+        <field name="description">Concours publics et subventions d'exploitation</field>
+        <field name="expression">-balp[73%,74%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">30</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_generosite" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">generosite</field>
+        <field name="description">Ressources liées à la générosité du public</field>
+        <field name="expression">-balp[754%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">40</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_contributions_financieres" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">contributions_financieres</field>
+        <field name="description">Contributions financières</field>
+        <field name="expression">-balp[755%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">50</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_reprises" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">reprises</field>
+        <field name="description">Reprises et transferts de charges</field>
+        <field name="expression">-balp[781%,791%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">60</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_fonds_dedies_utilises" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">fonds_dedies_utilises</field>
+        <field name="description">Utilisations des fonds reportés et dédiés</field>
+        <field name="expression">-balp[789%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">70</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_autres_produits" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">autres_produits</field>
+        <field name="description">Autres produits d'exploitation</field>
+        <field name="expression">produits_exploitation - cotisations - ventes - concours_subventions - generosite - contributions_financieres - reprises - fonds_dedies_utilises</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">80</field>
+        <field name="style_id" ref="style_line" />
+    </record>
+    <record id="mis_report_income_statement_produits_exploitation" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">produits_exploitation</field>
+        <field name="description">Total des produits d'exploitation</field>
+        <field name="expression">-balp[7%] - produits_financiers - produits_exceptionnels</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">90</field>
+        <field name="style_id" ref="style_subtotal" />
+    </record>
+    <record id="mis_report_income_statement_achats" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">achats</field>
+        <field name="description">Achats</field>
+        <field name="expression">balp[60%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">100</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_services_exterieurs" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">services_exterieurs</field>
+        <field name="description">Services extérieurs</field>
+        <field name="expression">balp[61%,62%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">110</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_impots_taxes" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">impots_taxes</field>
+        <field name="description">Impôts, taxes et versements assimilés</field>
+        <field name="expression">balp[63%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">120</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_personnel" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">personnel</field>
+        <field name="description">Charges de personnel</field>
+        <field name="expression">balp[64%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">130</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_autres_gestion" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">autres_gestion</field>
+        <field name="description">Autres charges de gestion courante</field>
+        <field name="expression">balp[65%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">140</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_dotations" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">dotations</field>
+        <field name="description">Dotations aux amortissements, dépréciations et provisions</field>
+        <field name="expression">balp[681%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">150</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_reports_fonds_dedies" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">reports_fonds_dedies</field>
+        <field name="description">Reports en fonds dédiés</field>
+        <field name="expression">balp[689%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">160</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_autres_charges" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">autres_charges</field>
+        <field name="description">Autres charges d'exploitation</field>
+        <field name="expression">charges_exploitation - achats - services_exterieurs - impots_taxes - personnel - autres_gestion - dotations - reports_fonds_dedies</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">170</field>
+        <field name="style_id" ref="style_line" />
+    </record>
+    <record id="mis_report_income_statement_charges_exploitation" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">charges_exploitation</field>
+        <field name="description">Total des charges d'exploitation</field>
+        <field name="expression">balp[6%] - charges_financieres - charges_exceptionnelles - impots_benefices</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">180</field>
+        <field name="style_id" ref="style_subtotal" />
+    </record>
+    <record id="mis_report_income_statement_resultat_exploitation" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">resultat_exploitation</field>
+        <field name="description">Résultat d'exploitation</field>
+        <field name="expression">produits_exploitation - charges_exploitation</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">190</field>
+        <field name="style_id" ref="style_subtotal" />
+    </record>
+    <record id="mis_report_income_statement_produits_financiers" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">produits_financiers</field>
+        <field name="description">Produits financiers</field>
+        <field name="expression">-balp[76%,786%,796%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">200</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_charges_financieres" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">charges_financieres</field>
+        <field name="description">Charges financières</field>
+        <field name="expression">balp[66%,686%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">210</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_resultat_financier" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">resultat_financier</field>
+        <field name="description">Résultat financier</field>
+        <field name="expression">produits_financiers - charges_financieres</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">220</field>
+        <field name="style_id" ref="style_subtotal" />
+    </record>
+    <record id="mis_report_income_statement_produits_exceptionnels" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">produits_exceptionnels</field>
+        <field name="description">Produits exceptionnels</field>
+        <field name="expression">-balp[77%,787%,797%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">230</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_charges_exceptionnelles" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">charges_exceptionnelles</field>
+        <field name="description">Charges exceptionnelles</field>
+        <field name="expression">balp[67%,687%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">240</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_resultat_exceptionnel" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">resultat_exceptionnel</field>
+        <field name="description">Résultat exceptionnel</field>
+        <field name="expression">produits_exceptionnels - charges_exceptionnelles</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">250</field>
+        <field name="style_id" ref="style_subtotal" />
+    </record>
+    <record id="mis_report_income_statement_impots_benefices" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">impots_benefices</field>
+        <field name="description">Impôts sur les bénéfices</field>
+        <field name="expression">balp[69%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">260</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_produits" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">produits</field>
+        <field name="description">TOTAL DES PRODUITS</field>
+        <field name="expression">-balp[7%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">270</field>
+        <field name="style_id" ref="style_total" />
+    </record>
+    <record id="mis_report_income_statement_charges" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">charges</field>
+        <field name="description">TOTAL DES CHARGES</field>
+        <field name="expression">balp[6%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">280</field>
+        <field name="style_id" ref="style_total" />
+    </record>
+    <record id="mis_report_income_statement_resultat" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">resultat</field>
+        <field name="description">EXCÉDENT OU DÉFICIT</field>
+        <field name="expression">produits - charges</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">290</field>
+        <field name="style_id" ref="style_total" />
+    </record>
+    <record id="mis_report_income_statement_contributions_volontaires" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">contributions_volontaires</field>
+        <field name="description">Contributions volontaires en nature</field>
+        <field name="expression">-balp[87%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">300</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+    <record id="mis_report_income_statement_charges_contributions" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_income_statement" />
+        <field name="name">charges_contributions</field>
+        <field name="description">Charges des contributions volontaires en nature</field>
+        <field name="expression">balp[86%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">pct</field>
+        <field name="sequence">310</field>
+        <field name="style_id" ref="style_line" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="style_account" />
+    </record>
+</odoo>

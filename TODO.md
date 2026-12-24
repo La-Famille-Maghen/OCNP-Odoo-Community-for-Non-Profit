@@ -44,9 +44,11 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Plan comptable des associations ([distribution/modules/l10n_fr_association](distribution/modules/l10n_fr_association/README.md)),
       repris de l'instance de LFM : 52 comptes, 4 renommés, catégories « Dons » et « Cotisations » (24/12/2026)
 - [ ] Faire valider ce plan par la trésorerie et un expert-comptable
-- [ ] Bilan et compte de résultat associatifs (`mis_builder`) et rôle « Trésorier » : modules écrits du
-      côté de l'instance de LFM (accord donné le 24/12/2026), à copier ici dès qu'ils sont commités,
-      puis à essayer sur base vierge
+- [x] Bilan et compte de résultat associatifs (`mis_builder`) et rôle « Trésorier » : copiés depuis
+      l'instance de LFM, tests joués sur base neuve (24/12/2026)
+- [ ] Faire valider le bilan et le compte de résultat par un expert-comptable, et les essayer à l'écran
+- [ ] Décider si les connecteurs de signature électronique de LFM entrent dans OCNP : ils relient à un
+      service tiers propriétaire
 - [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels
       quels, leurs tests joués sur base neuve (24/12/2026)
 - [x] Paramètres impossibles à enregistrer sur une base française neuve : module

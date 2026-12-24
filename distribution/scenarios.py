@@ -131,8 +131,8 @@ def don_regulier():
 def rapprochement():
     reserve = None
     if not env.user.has_group("account.group_account_basic"):
-        env.user.sudo().write({"group_ids": [Command.link(env.ref("account.group_account_basic").id)]})
-        reserve = "même l'administrateur doit d'abord recevoir le groupe comptable « Basique »"
+        env.user.sudo().write({"group_ids": [Command.link(env.ref("account_group_treasurer.group_treasurer").id)]})
+        reserve = "même l'administrateur doit d'abord recevoir le rôle « Trésorier »"
     partner = member()
     move = invoice_for(partner, product("Cotisation d'essai", 20, **category("membership")), 20)
     journal = env["account.journal"].search([("type", "=", "bank")], limit=1)

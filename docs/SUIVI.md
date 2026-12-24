@@ -8,13 +8,13 @@
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B4 | Licence du dépôt (GPL-3.0) non alignée avec les modules AGPL-3 (les trois modules maison LGPL qui dépendaient de modules AGPL sont passés en AGPL-3, constaté le 23/12/2026) | Bloquant avant publication | Avis juridique, voir [compat.md](compat.md) |
 | B5 | La présentation annonce des modules « à identifier » alors que l'instance interne en utilise | Documentation en retard | Réaligner le § 5.1 après validation des états |
-| B11 | Même l'administrateur ne peut pas saisir de ligne de relevé bancaire : le groupe « Basique » n'est attribué à personne (24/12/2026) | Rapprochement bancaire inaccessible au premier usage | Attribuer le groupe au rôle de trésorier |
 | B12 | `subscription_oca` ne produit pas la facture d'un don régulier quand ni l'article ni sa catégorie n'ont de compte de produit (24/12/2026) | Don régulier bloqué si l'article est hors des catégories « Dons » et « Cotisations » | Correction proposée en amont (OCA/contract n° 1511) ; ranger l'article dans l'une de ces catégories évite le défaut |
 
 ## Bugs corrigés
 
 | Constat | Cause | Correction |
 |---|---|---|
+| Même l'administrateur ne pouvait pas saisir de ligne de relevé bancaire (B11) | La fiche d'un utilisateur ne propose pas les droits comptables nécessaires | Module `account_group_treasurer` : un rôle « Trésorier », attribué à personne, qui comprend toutes les fonctions comptables (24/12/2026) |
 | Sur une base française neuve, aucun paramètre ne s'enregistrait, avec le seul message « Champs obligatoires manquants » | `l10n_fr_hr_holidays` rend le « Type de congé payé de la société » obligatoire mais le laisse vide | Module `l10n_fr_hr_holidays_default_leave_type`, avec un test qui reproduit le blocage (24/12/2026) |
 | Sur la base vierge, dons et cotisations enregistrés au compte 707000 « Ventes de marchandises » (B10) | Plan comptable des entreprises | Module `l10n_fr_association`, vérifié par les scénarios (24/12/2026) |
 | Build Jekyll en échec : `command not found: jekyll` | `setup-ruby` cherchait le `Gemfile` à la racine | `working-directory: web_seo` |

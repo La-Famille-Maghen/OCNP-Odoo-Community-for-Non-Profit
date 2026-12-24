@@ -21,8 +21,9 @@ python distribution/tester_installation.py --demo
 
 La base `ocnp_complet` contient alors l'exemple.
 
-Le formulaire de contact du site d'exemple s'adresse à `contact@maghen.org` : si vous branchez un
-serveur d'envoi sur cette base, remplacez d'abord cette adresse.
+Le formulaire de contact du site d'exemple écrit à `contact@example.org` : les messages des
+visiteurs ne parviennent pas à La Famille Maghen. La fiche de la société garde en revanche
+`contact@maghen.org` : remplacez cette adresse avant de brancher un serveur d'envoi sur cette base.
 
 ## Retirer
 

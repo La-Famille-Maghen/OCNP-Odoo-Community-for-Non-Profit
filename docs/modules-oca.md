@@ -36,7 +36,9 @@ Aucun des six n'a de dossier `readme/` ni de fichier de traduction, et tous sont
 | `maghen_hr_career_menu` | 0 | Module réduit à un menu : vérifier son intérêt pour d'autres | `OCA/hr` |
 | `maghen_website_livret_accueil` | 0 | Contenu propre à LFM : **pas proposable en l'état** | plutôt dans `ocnp_demo` |
 
-Plusieurs fichiers de ces modules citent les domaines `maghen.*` : à paramétrer ou retirer.
+Plusieurs fichiers de ces modules citent les domaines `maghen.*` : à paramétrer ou retirer. OCNP
+n’en reprend aucun tant qu’il suppose un service propre à La Famille Maghen : chaque association
+configure les siens.
 
 ## Ordre proposé
 

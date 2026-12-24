@@ -63,6 +63,15 @@
     </template>
 
     <template id="page_contact" inherit_id="website.contactus" name="Coordonnées d'exemple">
+        <!-- Odoo adresse le formulaire à la société : ici il n'écrit à personne, pour qu'aucun
+             message de visiteur ne parvienne à La Famille Maghen. Les deux réglages vont ensemble :
+             le premier pré-remplit le champ, le second est la valeur que le serveur signe. -->
+        <xpath expr="//t[@t-set='contactus_form_values']" position="after">
+            <t t-set="contactus_form_values" t-value="dict(contactus_form_values, email_to='contact@example.org')"/>
+        </xpath>
+        <xpath expr="//input[@name='email_to']" position="attributes">
+            <attribute name="value">contact@example.org</attribute>
+        </xpath>
         <xpath expr="//p[hasclass('lead')]" position="replace">
             <p class="lead">Une question sur l'association ou sur ses activités ? Écrivez-nous.</p>
         </xpath>

@@ -26,6 +26,7 @@ Contribuer sans programmer est possible et utile : tests fonctionnels, retours d
 
 - Ne pas modifier le cœur Odoo Community.
 - Ne pas utiliser ni redistribuer de code Odoo Enterprise.
+- Rester générique : aucune dépendance à un service propre à une association (identité, messagerie, connecteurs), ni son adresse, même comme valeur par défaut. Chaque association choisit et configure les siens. `python scripts/verifier_generique.py` le contrôle en partie.
 - Ne pas publier de secret, de donnée personnelle réelle ou d'information confidentielle dans les issues, commits ou pull requests.
 - Utiliser uniquement des données synthétiques dans les tests et les environnements de démonstration. Seule exception : les données publiques de La Famille Maghen dans le module d'exemple `ocnp_demo`.
 - Respecter la licence du projet et les licences de chaque composant tiers.

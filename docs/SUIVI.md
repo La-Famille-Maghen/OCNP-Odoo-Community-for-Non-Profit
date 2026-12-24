@@ -29,6 +29,7 @@
 | 33 erreurs de type dans le site, sans que rien ne le signale | La vérification ne jouait pas `tsc` ; liens écrits sans le `/` final attendu | Liens corrigés, étape `typecheck` dans la vérification (23/12/2026) |
 | La base vierge était réglée sur les États-Unis : dollars, plan comptable générique | Aucun pays choisi à la création | Base créée avec `odoo db init --country FR` avant d’installer les applications (23/12/2026) |
 | `sentry` ne s’installait pas sur la base vierge (27 modules sur 28) | Bibliothèque `packaging` absente de l’image officielle | Ajoutée au `Dockerfile` ; 28 sur 28 en local le 23/12/2026 |
+| Le formulaire de contact de la base d’exemple écrivait à l’adresse de LFM : avec un serveur d’envoi, les messages des visiteurs d’une autre association lui seraient parvenus | Odoo adresse le formulaire à la société | Destinataire `contact@example.org` dans `ocnp_demo` ; envoi d’un message vérifié en local (24/12/2026) |
 
 ## Leçons apprises
 
@@ -66,3 +67,8 @@
 - L’image officielle `odoo:19.0` ne contient pas la bibliothèque Python `packaging` : un module qui
   déclare une version de bibliothèque (`sentry`) ne s’y installe pas, avec un message générique.
   Lire la trace complète, pas seulement le journal d’erreurs d’Odoo.
+- OCNP est destiné à toute association : aucun service propre à La Famille Maghen, ni son adresse,
+  même par défaut. `python scripts/verifier_generique.py` le contrôle en partie ; relire ce qui est
+  repris de l’instance interne.
+- Odoo signe le destinataire d’un formulaire côté serveur : changer la valeur pré-remplie ne suffit
+  pas, l’envoi est alors refusé sans message visible. Toujours envoyer un message réel pour vérifier.

@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class SignEsignaturesSendWizard(models.TransientModel):
@@ -9,9 +9,7 @@ class SignEsignaturesSendWizard(models.TransientModel):
         selection="_selection_res_model", string="Source model", required=True
     )
     res_id = fields.Integer(string="Source ID", required=True)
-    template_id = fields.Many2one(
-        "sign.esignatures.template", string="Template", required=True
-    )
+    template_id = fields.Many2one("sign.esignatures.template", required=True)
     signer_name = fields.Char(required=True)
     signer_email = fields.Char(string="Signer e-mail", required=True)
     signer_address = fields.Char()
@@ -24,8 +22,15 @@ class SignEsignaturesSendWizard(models.TransientModel):
         readonly=False,
     )
     sms_code_required = fields.Boolean(related="template_id.sms_code_required")
+    third_signer_name = fields.Char(string="Third signer's name")
+    third_signer_email = fields.Char(string="Third signer's e-mail")
     total_signers_expected = fields.Integer(
-        string="Expected signatures", default=2, required=True
+        string="Expected signatures",
+        compute="_compute_total_signers_expected",
+        store=True,
+        precompute=True,
+        readonly=False,
+        required=True,
     )
 
     @api.model
@@ -36,6 +41,11 @@ class SignEsignaturesSendWizard(models.TransientModel):
     def _compute_sms_code(self):
         for wizard in self:
             wizard.sms_code = wizard.template_id.sms_code_required
+
+    @api.depends("third_signer_email")
+    def _compute_total_signers_expected(self):
+        for wizard in self:
+            wizard.total_signers_expected = 3 if wizard.third_signer_email else 2
 
     def _prepare_envelope_values(self):
         self.ensure_one()
@@ -49,6 +59,8 @@ class SignEsignaturesSendWizard(models.TransientModel):
             "signer_phone": self.signer_phone,
             "send_by_sms": self.send_by_sms,
             "sms_code": self.sms_code,
+            "third_signer_name": self.third_signer_name,
+            "third_signer_email": self.third_signer_email,
             "total_signers_expected": self.total_signers_expected,
         }
 
@@ -59,7 +71,7 @@ class SignEsignaturesSendWizard(models.TransientModel):
         )
         return {
             "type": "ir.actions.act_window",
-            "name": _("Signature envelope"),
+            "name": self.env._("Signature envelope"),
             "res_model": "sign.esignatures.envelope",
             "view_mode": "form",
             "res_id": envelope.id,

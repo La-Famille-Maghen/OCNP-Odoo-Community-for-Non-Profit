@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.fields import Domain
 
 
@@ -52,6 +52,6 @@ class SignEsignaturesEnvelope(models.Model):
                 }
             )
         else:
-            self.sudo().sharepoint_sync_error = result.get("error_message") or _(
-                "Unknown error."
-            )
+            self.sudo().sharepoint_sync_error = result.get(
+                "error_message"
+            ) or self.env._("Unknown error.")

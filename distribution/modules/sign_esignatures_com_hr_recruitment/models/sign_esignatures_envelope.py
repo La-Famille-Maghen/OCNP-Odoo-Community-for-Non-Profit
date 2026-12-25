@@ -1,4 +1,4 @@
-from odoo import _, api, models
+from odoo import api, models
 
 
 class SignEsignaturesEnvelope(models.Model):
@@ -6,4 +6,6 @@ class SignEsignaturesEnvelope(models.Model):
 
     @api.model
     def _get_allowed_res_models(self):
-        return super()._get_allowed_res_models() + [("hr.applicant", _("Application"))]
+        return super()._get_allowed_res_models() + [
+            ("hr.applicant", self.env._("Application"))
+        ]

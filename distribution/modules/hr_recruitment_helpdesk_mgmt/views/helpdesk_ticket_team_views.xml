@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <record id="view_helpdesk_team_form" model="ir.ui.view">
-        <field name="name">helpdesk.ticket.team.form.inherit.recruitment</field>
-        <field name="model">helpdesk.ticket.team</field>
-        <field name="inherit_id" ref="helpdesk_mgmt.view_helpdesk_team_form" />
-        <field name="arch" type="xml">
-            <field name="show_in_portal" position="after">
-                <field name="no_recruitment_forward" />
-            </field>
-        </field>
-    </record>
+  <record id="view_helpdesk_team_form" model="ir.ui.view">
+    <field name="name">helpdesk.ticket.team.form.inherit.recruitment</field>
+    <field name="model">helpdesk.ticket.team</field>
+    <field name="inherit_id" ref="helpdesk_mgmt.view_helpdesk_team_form" />
+    <field name="arch" type="xml">
+      <field name="show_in_portal" position="after">
+        <field name="no_recruitment_forward" />
+      </field>
+    </field>
+  </record>
 </odoo>

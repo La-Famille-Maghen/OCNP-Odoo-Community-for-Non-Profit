@@ -29,7 +29,6 @@ class HelpdeskTicket(models.Model):
 
     applicant_id = fields.Many2one(
         "hr.applicant",
-        string="Applicant",
         readonly=True,
         copy=False,
         help="Application created from this ticket.",
@@ -67,8 +66,7 @@ class HelpdeskTicket(models.Model):
             )
         env = self._get_recruitment_env()
         applicant.message_post(
-            body=Markup(env._("New message received on helpdesk ticket #%s."))
-            % self.id
+            body=Markup(env._("New message received on helpdesk ticket #%s.")) % self.id
             + Markup("<br/><br/>")
             + Markup(message.body or ""),
             attachment_ids=copies.ids,
@@ -107,7 +105,9 @@ class HelpdeskTicket(models.Model):
             for word in words.split(",")
             if word.strip()
         ]
-        return re.compile(r"\b(?:%s)\b" % "|".join(patterns)) if patterns else None
+        return (
+            re.compile(r"\b(?:{})\b".format("|".join(patterns))) if patterns else None
+        )
 
     def _looks_like_job_application(self, message):
         """Both a PDF (the résumé) and application words are needed: a PDF alone
@@ -128,7 +128,7 @@ class HelpdeskTicket(models.Model):
         if not self._get_ticket_pdfs():
             return False
         keywords = self._get_application_keywords_regex()
-        text = "%s %s" % (
+        text = "{} {}".format(
             message.subject or self.name or "",
             html2plaintext(self.description) if self.description else "",
         )

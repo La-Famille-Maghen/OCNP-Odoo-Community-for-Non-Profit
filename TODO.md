@@ -66,6 +66,12 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       (25/12/2026)
 - [ ] Rejouer les guides à l'écran avec un compte « Secrétaire », et essayer l'invitation au portail
       avec un serveur de courrier
+- [x] Courriels rejetés au traitement : conservés et rejouables (`fetchmail_keep_failed`), essayé avec
+      une relève POP sur le serveur d'essai (25/12/2026)
+- [x] Modules repris de LFM mis à niveau : mise en forme conforme aux contrôles de l'OCA, CV illisible
+      sans alerte, troisième signataire et contrats « démo » pour la signature (25/12/2026)
+- [ ] Passer les contrôles de style de l'OCA (`pre-commit`) sur les modules écrits dans OCNP ; ceux repris
+      de LFM les passent déjà
 - [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels
       quels, leurs tests joués sur base neuve (24/12/2026)
 - [x] Cinq modules de recrutement copiés de LFM : candidatures reçues par courriel et par

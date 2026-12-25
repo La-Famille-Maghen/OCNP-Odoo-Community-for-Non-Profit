@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright 2026 La Famille Maghen
+  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+  <record id="view_email_server_form" model="ir.ui.view">
+    <field name="name">fetchmail.server.form.failed.messages</field>
+    <field name="model">fetchmail.server</field>
+    <field name="inherit_id" ref="mail.view_email_server_form" />
+    <field name="arch" type="xml">
+      <widget name="web_ribbon" position="before">
+        <div class="oe_button_box" name="button_box">
+          <button
+            name="action_open_failed_messages"
+            type="object"
+            class="oe_stat_button"
+            icon="fa-exclamation-triangle"
+            invisible="failed_message_count == 0"
+          >
+            <field name="failed_message_count" widget="statinfo" string="Failed" />
+          </button>
+        </div>
+      </widget>
+    </field>
+  </record>
+</odoo>

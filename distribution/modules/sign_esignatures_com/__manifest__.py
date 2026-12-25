@@ -3,7 +3,7 @@
 {
     "name": "Electronic Signature with eSignatures.com",
     "summary": "Send documents for signature through eSignatures.com and follow them",
-    "version": "19.0.1.1.2",
+    "version": "19.0.1.3.0",
     "development_status": "Alpha",
     "category": "Productivity",
     "website": "https://github.com/OCA/sign",

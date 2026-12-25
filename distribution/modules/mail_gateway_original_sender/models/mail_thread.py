@@ -32,6 +32,8 @@ class MailThread(models.AbstractModel):
     def _mail_gateway_get_list_domains(self):
         """Your own domains: the alias domains, plus those listed in the
         ``mail_gateway_original_sender.list_domains`` system parameter."""
+        # A configuration table: every row is needed.
+        # pylint: disable-next=no-search-all
         domains = self.env["mail.alias.domain"].sudo().search([]).mapped("name")
         parameters = self.env["ir.config_parameter"].sudo()
         extra = parameters.get_param("mail_gateway_original_sender.list_domains")

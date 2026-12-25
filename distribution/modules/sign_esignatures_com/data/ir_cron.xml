@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo noupdate="1">
-    <record id="ir_cron_reconcile_envelopes" model="ir.cron">
-        <field name="name">Electronic signature: check open envelopes</field>
-        <field name="model_id" ref="model_sign_esignatures_envelope" />
-        <field name="state">code</field>
-        <field name="code">model._cron_reconcile_open_envelopes()</field>
-        <field name="interval_number">1</field>
-        <field name="interval_type">days</field>
-    </record>
-    <record id="ir_cron_archive_signed_documents" model="ir.cron">
-        <field name="name">Electronic signature: archive signed documents</field>
-        <field name="model_id" ref="model_sign_esignatures_envelope" />
-        <field name="state">code</field>
-        <field name="code">model._cron_archive_signed_documents()</field>
-        <field name="interval_number">1</field>
-        <field name="interval_type">hours</field>
-    </record>
+  <record id="ir_cron_reconcile_envelopes" model="ir.cron">
+    <field name="name">Electronic signature: check open envelopes</field>
+    <field name="model_id" ref="model_sign_esignatures_envelope" />
+    <field name="state">code</field>
+    <field name="code">model._cron_reconcile_open_envelopes()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+  </record>
+  <record id="ir_cron_archive_signed_documents" model="ir.cron">
+    <field name="name">Electronic signature: archive signed documents</field>
+    <field name="model_id" ref="model_sign_esignatures_envelope" />
+    <field name="state">code</field>
+    <field name="code">model._cron_archive_signed_documents()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">hours</field>
+  </record>
 </odoo>

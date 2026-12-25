@@ -37,10 +37,8 @@ class TestHelpdeskRecruitment(TransactionCase):
 
     def _post(self, ticket, body=_BODY, subject="Job application", **kwargs):
         kwargs.setdefault("attachments", [_PDF])
-        kwargs.setdefault("message_id", "<%s@client.example.org>" % len(body))
-        ticket.message_post(
-            body=body, subject=subject, message_type="email", **kwargs
-        )
+        kwargs.setdefault("message_id", f"<{len(body)}@client.example.org>")
+        ticket.message_post(body=body, subject=subject, message_type="email", **kwargs)
 
     def _applicants(self, email=_EMAIL):
         return (
@@ -62,7 +60,7 @@ class TestHelpdeskRecruitment(TransactionCase):
         team = self.env["helpdesk.ticket.team"].search(
             [("alias_id.alias_name", "=", alias_name)], limit=1
         ) or self.env["helpdesk.ticket.team"].create(
-            {"name": "[TEST] %s" % alias_name, "alias_name": alias_name}
+            {"name": f"[TEST] {alias_name}", "alias_name": alias_name}
         )
         team.write(values)
         return team
@@ -224,9 +222,7 @@ class TestHelpdeskRecruitment(TransactionCase):
         self.assertTrue(ticket.active)
 
     def test_only_the_address_is_kept(self):
-        ticket = self._new_ticket(
-            "Job application", _BODY, email='"Alex" <%s>' % _EMAIL
-        )
+        ticket = self._new_ticket("Job application", _BODY, email=f'"Alex" <{_EMAIL}>')
         self._post(ticket)
         # The search is on the bare address: a formatted one would find nothing.
         self.assertEqual(self._applicants().email_from, _EMAIL)

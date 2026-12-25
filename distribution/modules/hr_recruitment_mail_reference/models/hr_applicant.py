@@ -79,9 +79,7 @@ class HrApplicant(models.Model):
                         )
                     )
                 )
-            category = self.env.ref(
-                TO_CONFIRM_CATEGORY_XMLID, raise_if_not_found=False
-            )
+            category = self.env.ref(TO_CONFIRM_CATEGORY_XMLID, raise_if_not_found=False)
             if category:
                 self._name_tag_in_company_language(category)
                 self.categ_ids = [(4, category.id)]
@@ -105,4 +103,6 @@ class HrApplicant(models.Model):
                 )
                 % names
             )
-        self.message_post(body=Markup("<br/>").join(lines), subtype_xmlid="mail.mt_note")
+        self.message_post(
+            body=Markup("<br/>").join(lines), subtype_xmlid="mail.mt_note"
+        )

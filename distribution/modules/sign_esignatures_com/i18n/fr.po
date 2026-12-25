@@ -1181,3 +1181,67 @@ msgstr "Les messages reçus d'eSignatures.com sont effacés du journal des évè
 #: model:ir.model.constraint,message:sign_esignatures_com.constraint_res_company_esignature_payload_retention_positive
 msgid "The retention of received messages cannot be negative."
 msgstr "La durée de conservation des messages reçus ne peut pas être négative."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__third_signer_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__third_signer_name
+msgid "Third signer's name"
+msgstr "Nom du troisième signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__third_signer_email
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__third_signer_email
+msgid "Third signer's e-mail"
+msgstr "E-mail du troisième signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__third_signer_name
+msgid "Third signer name"
+msgstr "Nom du troisième signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__third_signer_email
+msgid "Third signer e-mail"
+msgstr "E-mail du troisième signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__third_signer_name
+msgid ""
+"Only for a three-party document, such as an internship agreement that the "
+"school signs too. Signs after the two others, by e-mail."
+msgstr ""
+"Seulement pour un document à trois parties, par exemple une convention de "
+"stage que l'établissement signe aussi. Signe après les deux autres, par "
+"e-mail."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Give both the name and the e-mail of the third signer, or neither."
+msgstr "Indiquez à la fois le nom et l'adresse du troisième signataire, ou aucun des deux."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "%s - demo, signed document.pdf"
+msgstr "%s - démonstration, document signé.pdf"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__is_demo
+msgid "Demo contract"
+msgstr "Contrat de démonstration"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__is_demo
+msgid "eSignatures.com stamps this contract “Demo”: it is a try-out, not to be filed as a signed agreement."
+msgstr "eSignatures.com appose le tampon « Demo » sur ce contrat : c'est un essai, à ne pas classer comme un accord signé."
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Demo"
+msgstr "Démonstration"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "eSignatures.com stamps this contract “Demo”: do not file it as a signed agreement."
+msgstr "eSignatures.com appose le tampon « Demo » sur ce contrat : ne le classez pas comme un accord signé."

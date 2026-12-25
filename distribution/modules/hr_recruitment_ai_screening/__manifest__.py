@@ -3,7 +3,7 @@
 {
     "name": "Recruitment AI Screening",
     "summary": "Optional AI assessment of résumés, identifiers removed, off by default",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "development_status": "Alpha",
     "category": "Human Resources/Recruitment",
     "website": "https://github.com/OCA/hr",

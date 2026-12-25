@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <menuitem
-        id="menu_sign_esignatures_root"
-        name="Signatures"
-        groups="sign_esignatures_com.group_esignature_sender"
-        sequence="200"
-    />
-    <menuitem
-        id="menu_sign_esignatures_envelope"
-        name="Envelopes"
-        parent="menu_sign_esignatures_root"
-        action="sign_esignatures_envelope_action"
-        sequence="10"
-    />
-    <menuitem
-        id="menu_sign_esignatures_template"
-        name="Templates"
-        parent="menu_sign_esignatures_root"
-        action="sign_esignatures_template_action"
-        groups="sign_esignatures_com.group_esignature_manager"
-        sequence="20"
-    />
+  <menuitem
+    id="menu_sign_esignatures_root"
+    name="Signatures"
+    groups="sign_esignatures_com.group_esignature_sender"
+    sequence="200"
+  />
+  <menuitem
+    id="menu_sign_esignatures_envelope"
+    name="Envelopes"
+    parent="menu_sign_esignatures_root"
+    action="sign_esignatures_envelope_action"
+    sequence="10"
+  />
+  <menuitem
+    id="menu_sign_esignatures_template"
+    name="Templates"
+    parent="menu_sign_esignatures_root"
+    action="sign_esignatures_template_action"
+    groups="sign_esignatures_com.group_esignature_manager"
+    sequence="20"
+  />
 </odoo>

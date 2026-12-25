@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <record id="res_company_view_form" model="ir.ui.view">
-        <field name="name">res.company.form.sign.esignatures</field>
-        <field name="model">res.company</field>
-        <field name="inherit_id" ref="base.view_company_form" />
-        <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Electronic signature" name="esignature">
-                    <group>
-                        <field name="esignature_signer_id" />
-                        <field name="esignature_place" />
-                        <field name="esignature_payload_retention_months" />
-                    </group>
-                </page>
-            </xpath>
-        </field>
-    </record>
+  <record id="res_company_view_form" model="ir.ui.view">
+    <field name="name">res.company.form.sign.esignatures</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="base.view_company_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Electronic signature" name="esignature">
+          <group>
+            <field name="esignature_signer_id" />
+            <field name="esignature_place" />
+            <field name="esignature_payload_retention_months" />
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
 </odoo>

@@ -66,8 +66,11 @@ ne sont jamais transmises.
    (IMAP ou POP), puis **Tester & confirmer**. Odoo relève ensuite la boîte toutes les cinq minutes ;
    **Récupérer maintenant** le fait tout de suite.
 
-   > **Préférez IMAP** (non essayé ici). Quand le traitement d'un courriel échoue, Odoo le marque
-   > comme lu en IMAP, mais le **supprime** de la boîte en POP : il est alors perdu.
+   > **Un courriel que le traitement rejette n'est pas perdu.** Odoo seul le marque comme lu (IMAP)
+   > ou le **supprime** de la boîte (POP), sans prévenir. OCNP en garde une copie, avec la cause, dans
+   > **Paramètres > Technique > E-mail > Courriels reçus en échec** (mode développeur) : corrigez,
+   > puis cliquez sur **Réessayer**. La fiche du serveur entrant en affiche le nombre. Les copies sont
+   > effacées après 90 jours.
 
 4. **L'adresse de recrutement** : **Paramètres > Technique > Alias > Nouveau** : nom `recrutement`,
    **Modèle concerné** : **Candidat**. Chez votre fournisseur, les messages envoyés à cette adresse

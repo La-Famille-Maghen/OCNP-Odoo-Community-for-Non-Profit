@@ -6,15 +6,16 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**49 modules** ajoutés à Odoo Community : 29 de l'OCA, 20 propres à OCNP.
+**50 modules** ajoutés à Odoo Community : 29 de l'OCA, 21 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
 | `account_group_treasurer` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `account_statement_import_xlsx_cells` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `base_user_role_association` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `fetchmail_keep_failed` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `fetchmail_verify_certificate` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
-| `hr_recruitment_ai_screening` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `hr_recruitment_ai_screening` | OCNP | 19.0.1.0.1 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `hr_recruitment_helpdesk_mgmt` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `hr_recruitment_mail_reference` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `hr_recruitment_mail_triage` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
@@ -25,7 +26,7 @@
 | `mail_gateway_no_echo` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `mail_gateway_original_sender` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `ocnp_demo` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
-| `sign_esignatures_com` | OCNP | 19.0.1.1.2 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `sign_esignatures_com` | OCNP | 19.0.1.3.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `sign_esignatures_com_crm` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `sign_esignatures_com_hr` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `sign_esignatures_com_hr_recruitment` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |

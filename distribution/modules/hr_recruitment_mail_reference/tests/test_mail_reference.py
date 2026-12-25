@@ -10,10 +10,16 @@ class TestMailReference(TransactionCase):
         super().setUpClass()
         job = cls.env["hr.job"]
         cls.job_volunteer = job.create(
-            {"name": "[TEST] Volunteer CloudOps", "reference_code": "VOLUNTEER-CLOUDOPS-ZZ"}
+            {
+                "name": "[TEST] Volunteer CloudOps",
+                "reference_code": "VOLUNTEER-CLOUDOPS-ZZ",
+            }
         )
         cls.job_trainee = job.create(
-            {"name": "[TEST] Trainee CloudOps", "reference_code": "TRAINEE-CLOUDOPS-2M-ZZ"}
+            {
+                "name": "[TEST] Trainee CloudOps",
+                "reference_code": "TRAINEE-CLOUDOPS-2M-ZZ",
+            }
         )
         cls.to_confirm = cls.env.ref(
             "hr_recruitment_mail_reference.hr_applicant_category_triage_needed"

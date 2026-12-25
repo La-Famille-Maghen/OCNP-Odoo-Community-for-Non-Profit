@@ -18,8 +18,7 @@ class TestTemplate(EsignaturesCase, TransactionCase):
             self._envelope(**vals)
         )
         return {
-            item["placeholder_key"]: item["replace_with_text"]
-            for item in fields_values
+            item["placeholder_key"]: item["replace_with_text"] for item in fields_values
         }, missing
 
     def test_fixed_text_and_optional_empty_value(self):

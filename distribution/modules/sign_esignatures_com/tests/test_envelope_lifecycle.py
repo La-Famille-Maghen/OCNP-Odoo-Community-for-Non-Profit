@@ -112,7 +112,7 @@ class TestEnvelopeLifecycle(EsignaturesCase, TransactionCase):
             company_ids=[(6, 0, company.ids)],
         )
         for model in ("envelope", "attempt", "event"):
-            records = self.env["sign.esignatures.%s" % model].with_user(user)
+            records = self.env[f"sign.esignatures.{model}"].with_user(user)
             self.assertFalse(records.search([]), model)
 
     def test_contact_counts_its_envelopes(self):
@@ -213,7 +213,7 @@ class TestEnvelopeLifecycle(EsignaturesCase, TransactionCase):
             event = self._event(
                 envelope,
                 "contract-sent-to-signer",
-                "evt-date-%s" % index,
+                f"evt-date-{index}",
                 occurred_at_provider=value,
             )
             self.assertEqual(
@@ -283,9 +283,7 @@ class TestEnvelopeLifecycle(EsignaturesCase, TransactionCase):
         triggers = self.env["ir.cron.trigger"].search_count(domain)
         self._reconcile({"data": {"contract": {"status": "signed"}}})
         self.assertEqual(envelope.state, "signed")
-        self.assertEqual(
-            self.env["ir.cron.trigger"].search_count(domain), triggers + 1
-        )
+        self.assertEqual(self.env["ir.cron.trigger"].search_count(domain), triggers + 1)
 
     def test_reconciliation_leaves_open_contracts_alone(self):
         envelope = self._sent_envelope()

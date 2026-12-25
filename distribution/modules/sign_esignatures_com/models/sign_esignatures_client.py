@@ -5,7 +5,7 @@ import re
 
 import requests
 
-from odoo import _, models
+from odoo import models
 from odoo.tools import str2bool
 
 from .config import esignatures_config
@@ -50,7 +50,7 @@ class SignEsignaturesClient(models.AbstractModel):
             return signer, None
         mobile = re.sub(r"\(0\)|[\s.\-()]", "", envelope.signer_phone or "")
         if not re.fullmatch(r"\+\d{8,15}", mobile):
-            return None, _(
+            return None, self.env._(
                 "Sending or checking by SMS needs the signer's mobile in "
                 "international format (+33…)."
             )
@@ -71,23 +71,32 @@ class SignEsignaturesClient(models.AbstractModel):
         template = envelope.template_id
         placeholder_fields, missing = template._get_placeholder_values(envelope)
         if missing:
-            return None, _(
+            return None, self.env._(
                 "Missing values for this template: %(fields)s",
                 fields=", ".join(missing),
             )
         counterpart, error_message = self._build_counterpart_signer(envelope)
         if error_message:
             return None, error_message
+        signers = [
+            {
+                "name": envelope.association_signer_name,
+                "email": envelope.association_signer_email,
+                "signing_order": "1",
+            },
+            counterpart,
+        ]
+        if envelope.third_signer_email:
+            signers.append(
+                {
+                    "name": envelope.third_signer_name,
+                    "email": envelope.third_signer_email,
+                    "signing_order": "3",
+                }
+            )
         payload = {
             "template_id": template.provider_template_id,
-            "signers": [
-                {
-                    "name": envelope.association_signer_name,
-                    "email": envelope.association_signer_email,
-                    "signing_order": "1",
-                },
-                counterpart,
-            ],
+            "signers": signers,
             "placeholder_fields": placeholder_fields,
             "metadata": str(envelope.id),
             "test": "yes"
@@ -103,7 +112,7 @@ class SignEsignaturesClient(models.AbstractModel):
         api_token = self._get_api_token()
         if not api_token:
             return self._error(
-                _(
+                self.env._(
                     "eSignatures.com is not configured: api_token is missing from "
                     "[sign_esignatures_com] in the Odoo configuration file."
                 )
@@ -129,13 +138,14 @@ class SignEsignaturesClient(models.AbstractModel):
             body = response.json()
         except ValueError:
             return self._error(
-                _("eSignatures.com did not answer in JSON."), response.status_code
+                self.env._("eSignatures.com did not answer in JSON."),
+                response.status_code,
             )
 
         contract = (body.get("data") or {}).get("contract") or {}
         if not contract.get("id"):
             return self._error(
-                _("Answer without contract ID: %s", response.text[:500]),
+                self.env._("Answer without contract ID: %s", response.text[:500]),
                 response.status_code,
             )
 
@@ -155,12 +165,14 @@ class SignEsignaturesClient(models.AbstractModel):
             "provider_document_id": contract["id"],
             "document_fingerprint": hashlib.sha256(str(payload).encode()).hexdigest(),
             "sign_page_url": signer.get("sign_page_url"),
+            # Asked for, or decided by the provider.
+            "is_demo": "yes" in (payload["test"], contract.get("test")),
         }
 
     def _call_contract_api(self, method, provider_document_id, suffix=""):
         api_token = self._get_api_token()
         if not api_token:
-            return self._error(_("The eSignatures.com API token is missing."))
+            return self._error(self.env._("The eSignatures.com API token is missing."))
         path = f"contracts/{provider_document_id}{suffix}"
         try:
             response = requests.request(
@@ -174,14 +186,14 @@ class SignEsignaturesClient(models.AbstractModel):
             return self._error(str(exc))
         if response.status_code >= 400:
             return self._error(
-                "%s /%s: HTTP %s — %s"
-                % (method, path, response.status_code, response.text[:500]),
+                f"{method} /{path}: HTTP {response.status_code} — "
+                f"{response.text[:500]}",
                 response.status_code,
             )
         try:
             body = response.json()
         except ValueError:
-            return self._error(_("eSignatures.com did not answer in JSON."))
+            return self._error(self.env._("eSignatures.com did not answer in JSON."))
         return {"status": "accepted", "body": body}
 
     def withdraw_contract(self, provider_document_id):
@@ -192,7 +204,7 @@ class SignEsignaturesClient(models.AbstractModel):
             and result["body"].get("status") != "withdrawn"
         ):
             return self._error(
-                _("Withdrawal not confirmed: %s", str(result["body"])[:500])
+                self.env._("Withdrawal not confirmed: %s", str(result["body"])[:500])
             )
         return result
 
@@ -202,7 +214,11 @@ class SignEsignaturesClient(models.AbstractModel):
         if result["status"] != "accepted":
             return result
         contract = (result["body"].get("data") or {}).get("contract") or {}
-        return {"status": "accepted", "contract_status": contract.get("status")}
+        return {
+            "status": "accepted",
+            "contract_status": contract.get("status"),
+            "is_demo": contract.get("test") == "yes",
+        }
 
     def fetch_signed_document(self, provider_document_id):
         """Download the final PDF. Its link is not part of the webhook and is
@@ -213,7 +229,7 @@ class SignEsignaturesClient(models.AbstractModel):
         contract = (result["body"].get("data") or {}).get("contract") or {}
         pdf_url = contract.get("contract_pdf_url")
         if not pdf_url:
-            return self._error(_("The signed PDF is not available yet."))
+            return self._error(self.env._("The signed PDF is not available yet."))
         try:
             response = requests.get(pdf_url, timeout=REQUEST_TIMEOUT_SECONDS + 10)
         except requests.RequestException as exc:
@@ -221,7 +237,11 @@ class SignEsignaturesClient(models.AbstractModel):
             return self._error(str(exc))
         if response.status_code >= 400:
             return self._error(
-                _("Download of the PDF: HTTP %s", response.status_code),
+                self.env._("Download of the PDF: HTTP %s", response.status_code),
                 response.status_code,
             )
-        return {"status": "accepted", "pdf_bytes": response.content}
+        return {
+            "status": "accepted",
+            "pdf_bytes": response.content,
+            "is_demo": contract.get("test") == "yes",
+        }

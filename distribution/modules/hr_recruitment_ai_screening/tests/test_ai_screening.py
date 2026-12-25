@@ -52,7 +52,7 @@ class TestAiScreening(TransactionCase):
 
     def _applicant(self, name="Test Applicant", **values):
         values.setdefault(
-            "email_from", "%s@example.org" % name.lower().replace(" ", ".")
+            "email_from", "{}@example.org".format(name.lower().replace(" ", "."))
         )
         return self.env["hr.applicant"].create(dict(values, partner_name=name))
 
@@ -99,7 +99,9 @@ class TestAiScreening(TransactionCase):
 
     def test_identifiers_are_removed_before_the_call(self):
         applicant = self._applicant(
-            "Jean Test", email_from="jean.test@example.org", partner_phone="+447700900123"
+            "Jean Test",
+            email_from="jean.test@example.org",
+            partner_phone="+447700900123",
         )
         text = (
             "Jean Test — jean.test@example.org — +44 7700 900123\n"
@@ -232,6 +234,20 @@ class TestAiScreening(TransactionCase):
         self.assertTrue(applicant.ai_screening_pending)
         self.assertFalse(applicant.ai_screening_done)
         self.assertEqual(len(applicant.message_ids), before)
+
+    def test_a_file_only_declared_as_pdf_is_not_an_error(self):
+        applicant = self._applicant()
+        applicant.message_post(
+            body="Please find my application",
+            message_type="email",
+            attachments=[("cv.pdf", b"PK\x03\x04 a word processor document")],
+        )
+        with self._patch_post() as post, self.assertNoLogs(_MODULE, level="WARNING"):
+            self._run_cron()
+        post.assert_not_called()
+        self.assertTrue(applicant.ai_screening_done)
+        self.assertFalse(applicant.ai_screening_pending)
+        self.assertIn("could not be read", self._last_note(applicant))
 
     def test_a_broken_application_does_not_block_the_queue(self):
         first = self._applicant("First Applicant")

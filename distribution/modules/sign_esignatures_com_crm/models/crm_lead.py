@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class CrmLead(models.Model):
@@ -26,7 +26,7 @@ class CrmLead(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Signature envelopes"),
+            "name": self.env._("Signature envelopes"),
             "res_model": "sign.esignatures.envelope",
             "view_mode": "list,form",
             "domain": [("crm_lead_id", "=", self.id)],
@@ -38,7 +38,7 @@ class CrmLead(models.Model):
             self.partner_id._esignature_signer_defaults() if self.partner_id else {}
         )
         signer["signer_email"] = signer.get("signer_email") or self.email_from
-        context = {"default_%s" % name: value for name, value in signer.items()}
+        context = {f"default_{name}": value for name, value in signer.items()}
         context.update(
             default_crm_lead_id=self.id,
             default_res_model="res.partner",
@@ -46,7 +46,7 @@ class CrmLead(models.Model):
         )
         return {
             "type": "ir.actions.act_window",
-            "name": _("Request an electronic signature"),
+            "name": self.env._("Request an electronic signature"),
             "res_model": "sign.esignatures.send.wizard",
             "view_mode": "form",
             "target": "new",

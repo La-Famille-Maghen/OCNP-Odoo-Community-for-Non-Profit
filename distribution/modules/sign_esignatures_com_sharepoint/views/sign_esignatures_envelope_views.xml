@@ -1,29 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <record id="sign_esignatures_envelope_view_form" model="ir.ui.view">
-        <field name="name">sign.esignatures.envelope.form.sharepoint</field>
-        <field name="model">sign.esignatures.envelope</field>
+  <record id="sign_esignatures_envelope_view_form" model="ir.ui.view">
+    <field name="name">sign.esignatures.envelope.form.sharepoint</field>
+    <field name="model">sign.esignatures.envelope</field>
+    <field
+      name="inherit_id"
+      ref="sign_esignatures_com.sign_esignatures_envelope_view_form"
+    />
+    <field name="arch" type="xml">
+      <button name="action_retry_archive" position="attributes">
+        <attribute
+          name="invisible"
+        >state != 'signed' or (signed_document_id and sharepoint_reference)</attribute>
+      </button>
+      <group name="archive" position="inside">
         <field
-            name="inherit_id"
-            ref="sign_esignatures_com.sign_esignatures_envelope_view_form"
+          name="sharepoint_reference"
+          widget="url"
+          invisible="not sharepoint_reference"
         />
-        <field name="arch" type="xml">
-            <button name="action_retry_archive" position="attributes">
-                <attribute
-                    name="invisible"
-                >state != 'signed' or (signed_document_id and sharepoint_reference)</attribute>
-            </button>
-            <group name="archive" position="inside">
-                <field
-                    name="sharepoint_reference"
-                    widget="url"
-                    invisible="not sharepoint_reference"
-                />
-                <field
-                    name="sharepoint_sync_error"
-                    invisible="not sharepoint_sync_error"
-                />
-            </group>
-        </field>
-    </record>
+        <field name="sharepoint_sync_error" invisible="not sharepoint_sync_error" />
+      </group>
+    </field>
+  </record>
 </odoo>

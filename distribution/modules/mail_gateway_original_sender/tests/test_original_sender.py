@@ -101,7 +101,9 @@ class TestOriginalSender(TransactionCase):
             created.append(
                 self.env["mail.thread"].message_process(
                     # thread_id=0: the route of an alias creating records
-                    "res.partner", message.as_string(), thread_id=0
+                    "res.partner",
+                    message.as_string(),
+                    thread_id=0,
                 )
             )
         self.assertTrue(all(created), "no relayed message may be dropped")

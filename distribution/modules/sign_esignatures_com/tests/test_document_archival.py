@@ -43,8 +43,11 @@ class TestDocumentArchival(EsignaturesCase, TransactionCase):
         self._setup_esignatures_config()
 
     def _run_archive_cron(self, provider):
-        with provider() as mocks, patch.object(
-            type(self.env["ir.cron"]), "_commit_progress", return_value=float("inf")
+        with (
+            provider() as mocks,
+            patch.object(
+                type(self.env["ir.cron"]), "_commit_progress", return_value=float("inf")
+            ),
         ):
             self.env["sign.esignatures.envelope"]._cron_archive_signed_documents()
         return mocks
@@ -151,9 +154,7 @@ class TestDocumentArchival(EsignaturesCase, TransactionCase):
         request.assert_not_called()
         get.assert_not_called()
         self.assertEqual(envelope.state, "signed")
-        self.assertEqual(
-            self.env["ir.cron.trigger"].search_count(domain), triggers + 1
-        )
+        self.assertEqual(self.env["ir.cron.trigger"].search_count(domain), triggers + 1)
 
         self._run_archive_cron(provider_up)
         self.assertTrue(envelope.signed_document_id)

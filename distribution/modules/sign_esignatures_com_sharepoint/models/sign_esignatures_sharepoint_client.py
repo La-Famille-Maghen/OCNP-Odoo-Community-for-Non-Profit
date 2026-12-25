@@ -3,7 +3,7 @@ from urllib.parse import quote
 
 import requests
 
-from odoo import _, api, models
+from odoo import api, models
 
 from odoo.addons.sign_esignatures_com.models.config import read_section
 
@@ -45,7 +45,7 @@ class SignEsignaturesSharepointClient(models.AbstractModel):
             _logger.warning("Microsoft Graph authentication failed: %s", exc)
             return None, str(exc)
         if response.status_code >= 400:
-            return None, _(
+            return None, self.env._(
                 "Microsoft Graph authentication: HTTP %(status)s: %(text)s",
                 status=response.status_code,
                 text=response.text[:500],
@@ -53,7 +53,7 @@ class SignEsignaturesSharepointClient(models.AbstractModel):
         try:
             return response.json()["access_token"], None
         except (ValueError, KeyError):
-            return None, _("Microsoft Graph answered without an access token.")
+            return None, self.env._("Microsoft Graph answered without an access token.")
 
     @api.model
     def upload_document(self, filename, pdf_bytes):
@@ -62,7 +62,7 @@ class SignEsignaturesSharepointClient(models.AbstractModel):
         missing = [key for key in CONFIG_KEYS if not config[key]]
         if missing:
             return self._error(
-                _(
+                self.env._(
                     "SharePoint is not configured: %(keys)s missing from "
                     "[%(section)s] in the Odoo configuration file.",
                     keys=", ".join(missing),
@@ -74,7 +74,7 @@ class SignEsignaturesSharepointClient(models.AbstractModel):
         if not access_token:
             return self._error(error_message)
 
-        url = "%s/sites/%s/drive/root:/%s:/content" % (
+        url = "{}/sites/{}/drive/root:/{}:/content".format(
             GRAPH_API_BASE_URL,
             config["site_id"],
             quote(filename),
@@ -83,7 +83,7 @@ class SignEsignaturesSharepointClient(models.AbstractModel):
             response = requests.put(
                 url,
                 headers={
-                    "Authorization": "Bearer %s" % access_token,
+                    "Authorization": f"Bearer {access_token}",
                     "Content-Type": "application/pdf",
                 },
                 data=pdf_bytes,
@@ -94,7 +94,7 @@ class SignEsignaturesSharepointClient(models.AbstractModel):
             return self._error(str(exc))
         if response.status_code >= 400:
             return self._error(
-                _(
+                self.env._(
                     "Upload to SharePoint: HTTP %(status)s: %(text)s",
                     status=response.status_code,
                     text=response.text[:500],
@@ -106,6 +106,6 @@ class SignEsignaturesSharepointClient(models.AbstractModel):
             web_url = None
         if not web_url:
             return self._error(
-                _("Unexpected answer from SharePoint: %s", response.text[:500])
+                self.env._("Unexpected answer from SharePoint: %s", response.text[:500])
             )
         return {"status": "accepted", "web_url": web_url}

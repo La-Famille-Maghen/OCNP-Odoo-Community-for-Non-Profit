@@ -59,6 +59,8 @@ class SignEsignaturesTemplateField(models.Model):
             ("signer_email", "Signer e-mail"),
             ("signer_phone", "Signer phone"),
             ("signer_address", "Signer address"),
+            ("third_signer_name", "Third signer name"),
+            ("third_signer_email", "Third signer e-mail"),
             ("association_signer_name", "Our signatory"),
             ("signature_place", "Place of signature"),
             ("send_date", "Date of sending"),

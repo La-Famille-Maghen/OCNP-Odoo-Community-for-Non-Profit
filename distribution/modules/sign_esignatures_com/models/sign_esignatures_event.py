@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from dateutil.relativedelta import relativedelta
 from markupsafe import escape
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 from .event_mapping import EVENT_MAPPING, TERMINAL_STATES
 
@@ -24,6 +24,13 @@ def _parse_provider_datetime(value):
     if parsed.tzinfo:
         parsed = parsed.astimezone(timezone.utc).replace(tzinfo=None)
     return parsed.replace(microsecond=0)
+
+
+def _says_demo(payload):
+    """Whether a message of the provider is about a demo contract."""
+    data = payload.get("data") if isinstance(payload, dict) else None
+    contract = data.get("contract") if isinstance(data, dict) else None
+    return isinstance(contract, dict) and contract.get("test") == "yes"
 
 
 class SignEsignaturesEvent(models.Model):
@@ -136,6 +143,8 @@ class SignEsignaturesEvent(models.Model):
         ):
             return {"duplicate": True, "envelope_state": envelope.state}
 
+        envelope._mark_demo(_says_demo(raw_payload))
+
         base_vals = {
             "envelope_id": envelope.id,
             "external_event_type": external_event_type,
@@ -158,8 +167,8 @@ class SignEsignaturesEvent(models.Model):
             self.create({**base_vals, "processing_result": "unmapped_unknown"})
             envelope.activity_schedule(
                 "mail.mail_activity_data_todo",
-                summary=_("Unknown signature event received"),
-                note=_(
+                summary=self.env._("Unknown signature event received"),
+                note=self.env._(
                     "Type received: %(event_type)s. Nothing was changed.",
                     event_type=external_event_type,
                 ),
@@ -190,7 +199,9 @@ class SignEsignaturesEvent(models.Model):
             labels = dict(envelope._fields["state"]._description_selection(self.env))
             envelope.activity_schedule(
                 "mail.mail_activity_data_todo",
-                summary=_("Signature envelope: %(state)s", state=labels[new_state]),
+                summary=self.env._(
+                    "Signature envelope: %(state)s", state=labels[new_state]
+                ),
                 user_id=envelope.requested_by_id.id,
             )
 
@@ -208,22 +219,26 @@ class SignEsignaturesEvent(models.Model):
         data = (raw_payload or {}).get("data")
         data = data if isinstance(data, dict) else {}
         if side_effect == "notify_delivery_error":
-            summary = _("Signature: the signer did not receive the message")
-            note = _(
+            summary = self.env._("Signature: the signer did not receive the message")
+            note = self.env._(
                 "Provider error code: %(error_code)s",
-                error_code=data.get("error_code") or _("unknown"),
+                error_code=data.get("error_code") or self.env._("unknown"),
             )
         elif side_effect == "notify_mobile_update_request":
-            summary = _("Signature: the signer asks to change the mobile number")
-            note = _(
+            summary = self.env._(
+                "Signature: the signer asks to change the mobile number"
+            )
+            note = self.env._(
                 "Requested number: %(mobile)s",
-                mobile=data.get("mobile_new") or _("unknown"),
+                mobile=data.get("mobile_new") or self.env._("unknown"),
             )
         elif side_effect == "notify_sms_reply":
             sms = data.get("sms")
             text = sms.get("sms_text") if isinstance(sms, dict) else None
-            summary = _("Signature: the signer replied by SMS")
-            note = _("Message received: %(text)s", text=text or _("unknown"))
+            summary = self.env._("Signature: the signer replied by SMS")
+            note = self.env._(
+                "Message received: %(text)s", text=text or self.env._("unknown")
+            )
         else:
             return
         # Written by the signer: never read as HTML.

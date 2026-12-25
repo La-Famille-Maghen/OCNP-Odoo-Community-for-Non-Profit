@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <record id="view_email_server_form" model="ir.ui.view">
-        <field name="model">fetchmail.server</field>
-        <field name="inherit_id" ref="mail.view_email_server_form" />
-        <field name="arch" type="xml">
-            <field name="is_ssl" position="after">
-                <field name="verify_certificate" invisible="not is_ssl" />
-            </field>
-        </field>
-    </record>
+  <record id="view_email_server_form" model="ir.ui.view">
+    <field name="model">fetchmail.server</field>
+    <field name="inherit_id" ref="mail.view_email_server_form" />
+    <field name="arch" type="xml">
+      <field name="is_ssl" position="after">
+        <field name="verify_certificate" invisible="not is_ssl" />
+      </field>
+    </field>
+  </record>
 </odoo>

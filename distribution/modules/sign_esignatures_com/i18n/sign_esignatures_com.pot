@@ -1180,3 +1180,29 @@ msgstr ""
 #: model:ir.model.constraint,message:sign_esignatures_com.constraint_res_company_esignature_payload_retention_positive
 msgid "The retention of received messages cannot be negative."
 msgstr ""
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "%s - demo, signed document.pdf"
+msgstr ""
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__is_demo
+msgid "Demo contract"
+msgstr ""
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__is_demo
+msgid "eSignatures.com stamps this contract “Demo”: it is a try-out, not to be filed as a signed agreement."
+msgstr ""
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Demo"
+msgstr ""
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "eSignatures.com stamps this contract “Demo”: do not file it as a signed agreement."
+msgstr ""

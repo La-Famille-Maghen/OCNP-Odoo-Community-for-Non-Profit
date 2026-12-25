@@ -55,7 +55,7 @@ class TestSharepoint(EsignaturesCase, TransactionCase):
         if with_archive:
             envelope.signed_document_id = self.env["ir.attachment"].create(
                 {
-                    "name": "%s - signed document.pdf" % envelope.name,
+                    "name": f"{envelope.name} - signed document.pdf",
                     "datas": base64.b64encode(FAKE_PDF_BYTES),
                     "res_model": envelope._name,
                     "res_id": envelope.id,

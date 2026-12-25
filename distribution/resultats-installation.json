@@ -5,157 +5,162 @@
   "modules": {
     "account_budget_oca": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 52,
       "avertissements": 0
     },
     "account_financial_report": {
       "installe": true,
-      "secondes": 45,
+      "secondes": 55,
       "avertissements": 0
     },
     "account_group_treasurer": {
       "installe": true,
-      "secondes": 41,
+      "secondes": 42,
       "avertissements": 0
     },
     "account_reconcile_oca": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 53,
       "avertissements": 0
     },
     "account_statement_base": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 68,
       "avertissements": 0
     },
     "account_statement_import_base": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 67,
       "avertissements": 0
     },
     "account_statement_import_camt": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 69,
       "avertissements": 0
     },
     "account_statement_import_file": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 61,
       "avertissements": 0
     },
     "account_statement_import_file_reconcile_oca": {
       "installe": true,
-      "secondes": 44,
+      "secondes": 62,
       "avertissements": 0
     },
     "account_statement_import_sheet_file": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 62,
       "avertissements": 0
     },
     "account_statement_import_sheet_file_xlsx": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 63,
       "avertissements": 0
     },
     "account_statement_import_xlsx_cells": {
       "installe": true,
-      "secondes": 41,
+      "secondes": 43,
       "avertissements": 0
     },
     "auditlog": {
       "installe": true,
-      "secondes": 18,
+      "secondes": 29,
       "avertissements": 0
     },
     "base_user_role": {
       "installe": true,
-      "secondes": 18,
+      "secondes": 29,
       "avertissements": 0
     },
     "base_user_role_association": {
       "installe": true,
-      "secondes": 60,
+      "secondes": 65,
       "avertissements": 0
     },
     "date_range": {
       "installe": true,
-      "secondes": 18,
+      "secondes": 22,
       "avertissements": 0
     },
     "document_knowledge": {
       "installe": true,
-      "secondes": 18,
+      "secondes": 22,
       "avertissements": 0
     },
     "document_page": {
       "installe": true,
-      "secondes": 26,
+      "secondes": 36,
       "avertissements": 0
     },
     "document_page_access_group": {
       "installe": true,
-      "secondes": 26,
+      "secondes": 36,
       "avertissements": 0
     },
     "document_url": {
       "installe": true,
-      "secondes": 25,
+      "secondes": 34,
+      "avertissements": 0
+    },
+    "fetchmail_keep_failed": {
+      "installe": true,
+      "secondes": 28,
       "avertissements": 0
     },
     "fetchmail_verify_certificate": {
       "installe": true,
-      "secondes": 26,
+      "secondes": 28,
       "avertissements": 0
     },
     "helpdesk_mgmt": {
       "installe": true,
-      "secondes": 27,
+      "secondes": 32,
       "avertissements": 0
     },
     "hr_recruitment_ai_screening": {
       "installe": true,
-      "secondes": 36,
+      "secondes": 40,
       "avertissements": 0
     },
     "hr_recruitment_helpdesk_mgmt": {
       "installe": true,
-      "secondes": 38,
+      "secondes": 43,
       "avertissements": 0
     },
     "hr_recruitment_mail_reference": {
       "installe": true,
-      "secondes": 37,
+      "secondes": 40,
       "avertissements": 0
     },
     "hr_recruitment_mail_triage": {
       "installe": true,
-      "secondes": 37,
+      "secondes": 40,
       "avertissements": 0
     },
     "l10n_fr_association": {
       "installe": true,
-      "secondes": 48,
+      "secondes": 50,
       "avertissements": 0
     },
     "l10n_fr_association_mis_report": {
       "installe": true,
-      "secondes": 51,
+      "secondes": 55,
       "avertissements": 0
     },
     "l10n_fr_association_mis_report_instance": {
       "installe": true,
-      "secondes": 51,
+      "secondes": 53,
       "avertissements": 0
     },
     "l10n_fr_hr_holidays_default_leave_type": {
       "installe": true,
-      "secondes": 37,
+      "secondes": 38,
       "avertissements": 0
     },
     "l10n_fr_siret": {
       "installe": true,
-      "secondes": 25,
+      "secondes": 30,
       "avertissements": 0
     },
     "mail_gateway_no_echo": {
@@ -165,22 +170,22 @@
     },
     "mail_gateway_original_sender": {
       "installe": true,
-      "secondes": 26,
+      "secondes": 33,
       "avertissements": 0
     },
     "mis_builder": {
       "installe": true,
-      "secondes": 44,
+      "secondes": 46,
       "avertissements": 0
     },
     "ocnp_demo": {
       "installe": true,
-      "secondes": 74,
+      "secondes": 88,
       "avertissements": 0
     },
     "project_hr": {
       "installe": true,
-      "secondes": 37,
+      "secondes": 36,
       "avertissements": 0
     },
     "project_task_description_template": {
@@ -190,68 +195,68 @@
     },
     "report_xlsx": {
       "installe": true,
-      "secondes": 18,
+      "secondes": 19,
       "avertissements": 0
     },
     "scheduler_error_mailer": {
       "installe": true,
-      "secondes": 27,
+      "secondes": 31,
       "avertissements": 0
     },
     "sentry": {
       "installe": true,
-      "secondes": 18,
+      "secondes": 21,
       "avertissements": 0
     },
     "server_environment": {
       "installe": true,
-      "secondes": 19,
+      "secondes": 30,
       "avertissements": 0
     },
     "server_environment_ir_config_parameter": {
       "installe": true,
-      "secondes": 19,
+      "secondes": 30,
       "avertissements": 0
     },
     "sign_esignatures_com": {
       "installe": true,
-      "secondes": 28,
+      "secondes": 34,
       "avertissements": 0
     },
     "sign_esignatures_com_crm": {
       "installe": true,
-      "secondes": 34,
+      "secondes": 36,
       "avertissements": 0
     },
     "sign_esignatures_com_hr": {
       "installe": true,
-      "secondes": 34,
+      "secondes": 33,
       "avertissements": 0
     },
     "sign_esignatures_com_hr_recruitment": {
       "installe": true,
-      "secondes": 35,
+      "secondes": 36,
       "avertissements": 0
     },
     "sign_esignatures_com_sharepoint": {
       "installe": true,
-      "secondes": 26,
+      "secondes": 25,
       "avertissements": 0
     },
     "sign_oca": {
       "installe": true,
-      "secondes": 27,
+      "secondes": 34,
       "avertissements": 0
     },
     "subscription_oca": {
       "installe": true,
-      "secondes": 46,
+      "secondes": 51,
       "avertissements": 0
     }
   },
   "ensemble": {
     "installe": true,
-    "secondes": 119,
+    "secondes": 150,
     "avertissements": 0,
     "pays": "FR",
     "modules_odoo_ajoutes": 24,

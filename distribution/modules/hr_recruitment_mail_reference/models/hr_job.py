@@ -63,12 +63,16 @@ class HrJob(models.Model):
         jobs = self.search([("active", "=", True)])
         jobs_with_reference = jobs.filtered("reference_code")
 
-        haystack = _normalize("%s %s" % (subject or "", body or ""))
+        haystack = _normalize("{} {}".format(subject or "", body or ""))
         exact = jobs_with_reference.filtered(
             lambda job: _normalize(job.reference_code) in haystack
         )
         if len(exact) == 1:
-            return {"job": exact, "token": exact.reference_code, "scores": [(exact, 1.0)]}
+            return {
+                "job": exact,
+                "token": exact.reference_code,
+                "scores": [(exact, 1.0)],
+            }
 
         match = _BRACKETS_RE.search(subject or "") or _BRACKETS_RE.search(body or "")
         token = _normalize(match.group(1)) if match else None

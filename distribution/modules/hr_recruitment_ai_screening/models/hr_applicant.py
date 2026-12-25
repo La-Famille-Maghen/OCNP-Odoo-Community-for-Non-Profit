@@ -48,9 +48,7 @@ BATCH_SECONDS = 40
 
 _EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE_RE = re.compile(r"(?:\+\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?){3,5}\d{2,4}")
-_ADDRESS_RE = re.compile(
-    r"\b\d{1,4}[ ,]+(?:[A-Za-zÀ-ÿ'\-]+[ ,]+){1,4}\d{4,6}\b"
-)
+_ADDRESS_RE = re.compile(r"\b\d{1,4}[ ,]+(?:[A-Za-zÀ-ÿ'\-]+[ ,]+){1,4}\d{4,6}\b")
 # Lines naming a third party (referee) are removed whole.
 _THIRD_PARTY_RE = re.compile(
     r"(?im)^.*\b(r[ée]f[ée]rences?|referees?|contact professionnel|"
@@ -174,8 +172,18 @@ class HrApplicant(models.Model):
         # the posting hook.
         self.ai_screening_done = True
         env = self._get_ai_env()
+        from pdfminer.psparser import PSException  # base of its errors
+
         try:
             text = self._extract_cv_text(attachment)
+        except PSException as error:
+            # A damaged file, or one only declared as a PDF: the sender's, not
+            # ours. Not an error to report to an error tracker.
+            _logger.info(
+                "Résumé is not a readable PDF (applicant %s): %s", self.id, error
+            )
+            self._post_ai_failure_note(env._("the résumé text could not be read"))
+            return True
         except Exception:
             _logger.exception("Résumé text not extracted (applicant %s)", self.id)
             self._post_ai_failure_note(env._("the résumé text could not be read"))
@@ -184,11 +192,7 @@ class HrApplicant(models.Model):
             self._post_ai_failure_note(env._("empty résumé or no text in it"))
             return True
         instructions = self._get_ai_param(INSTRUCTIONS_PARAM, DEFAULT_INSTRUCTIONS)
-        prompt = "%s\n\n%s\n%s" % (
-            instructions,
-            _CV_HEADER,
-            self._redact_cv_text(text),
-        )
+        prompt = f"{instructions}\n\n{_CV_HEADER}\n{self._redact_cv_text(text)}"
         try:
             answer = self._call_llm(prompt)
         except requests.exceptions.Timeout:
@@ -252,7 +256,7 @@ class HrApplicant(models.Model):
         response = requests.post(
             self._get_ai_param(ENDPOINT_PARAM, DEFAULT_ENDPOINT),
             headers={
-                "Authorization": "Bearer %s" % api_key,
+                "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
             },
             json={

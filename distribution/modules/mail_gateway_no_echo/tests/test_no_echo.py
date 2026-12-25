@@ -26,7 +26,7 @@ class TestNoEcho(TransactionCase):
             message_type=message_type,
             partner_ids=self.platform.ids,
             incoming_email_to=to,
-            message_id="<%s-%s@client.example.org>" % (message_type, self.thread.id),
+            message_id=f"<{message_type}-{self.thread.id}@client.example.org>",
         )
         return self.env["mail.notification"].search(
             [

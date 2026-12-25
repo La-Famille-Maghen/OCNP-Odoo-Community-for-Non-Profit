@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo noupdate="1">
-    <record id="hr_applicant_category_triage_needed" model="hr.applicant.category">
-        <field name="name">Job position to be confirmed</field>
-        <field name="color">2</field>
-    </record>
+  <record id="hr_applicant_category_triage_needed" model="hr.applicant.category">
+    <field name="name">Job position to be confirmed</field>
+    <field name="color">2</field>
+  </record>
 </odoo>

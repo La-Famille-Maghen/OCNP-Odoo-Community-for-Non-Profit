@@ -2,7 +2,7 @@ import base64
 import logging
 import uuid
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Domain
 
@@ -20,7 +20,9 @@ class SignEsignaturesEnvelope(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "id desc"
 
-    name = fields.Char(default=lambda self: _("New"), readonly=True, copy=False)
+    name = fields.Char(
+        default=lambda self: self.env._("New"), readonly=True, copy=False
+    )
     res_model = fields.Selection(
         selection="_selection_res_model",
         string="Source model",
@@ -34,7 +36,7 @@ class SignEsignaturesEnvelope(models.Model):
         string="Source record",
     )
     template_id = fields.Many2one(
-        "sign.esignatures.template", string="Template", required=True, tracking=True
+        "sign.esignatures.template", required=True, tracking=True
     )
 
     signer_name = fields.Char(required=True)
@@ -56,6 +58,13 @@ class SignEsignaturesEnvelope(models.Model):
     )
     sms_code_required = fields.Boolean(related="template_id.sms_code_required")
 
+    third_signer_name = fields.Char(
+        string="Third signer's name",
+        help="Only for a three-party document, such as an internship agreement "
+        "that the school signs too. Signs after the two others, by e-mail.",
+    )
+    third_signer_email = fields.Char(string="Third signer's e-mail")
+
     association_signer_name = fields.Char(
         string="Our signatory",
         compute="_compute_association_signer",
@@ -76,7 +85,12 @@ class SignEsignaturesEnvelope(models.Model):
     )
 
     total_signers_expected = fields.Integer(
-        string="Expected signatures", default=2, required=True
+        string="Expected signatures",
+        compute="_compute_total_signers_expected",
+        store=True,
+        precompute=True,
+        readonly=False,
+        required=True,
     )
     signed_count = fields.Integer(
         string="Signatures received", readonly=True, copy=False
@@ -98,6 +112,13 @@ class SignEsignaturesEnvelope(models.Model):
         required=True,
         copy=False,
         tracking=True,
+    )
+    is_demo = fields.Boolean(
+        string="Demo contract",
+        readonly=True,
+        copy=False,
+        help="eSignatures.com stamps this contract “Demo”: it is a try-out, not to "
+        "be filed as a signed agreement.",
     )
     last_error = fields.Text(readonly=True, copy=False)
     last_viewed_at = fields.Datetime(string="Last viewed", readonly=True, copy=False)
@@ -149,7 +170,7 @@ class SignEsignaturesEnvelope(models.Model):
     def _get_allowed_res_models(self):
         """(model, label) pairs that can be sent for signature. Modules linking
         another model extend this list."""
-        return [("res.partner", _("Contact"))]
+        return [("res.partner", self.env._("Contact"))]
 
     @api.model
     def _selection_res_model(self):
@@ -159,6 +180,11 @@ class SignEsignaturesEnvelope(models.Model):
     def _compute_sms_code(self):
         for envelope in self:
             envelope.sms_code = envelope.template_id.sms_code_required
+
+    @api.depends("third_signer_email")
+    def _compute_total_signers_expected(self):
+        for envelope in self:
+            envelope.total_signers_expected = 3 if envelope.third_signer_email else 2
 
     @api.depends("company_id")
     def _compute_association_signer(self):
@@ -196,6 +222,7 @@ class SignEsignaturesEnvelope(models.Model):
             "state",
             "signed_count",
             "signed_document_id",
+            "is_demo",
             "last_error",
             "last_viewed_at",
             "archive_error",
@@ -218,6 +245,8 @@ class SignEsignaturesEnvelope(models.Model):
             "signer_phone",
             "send_by_sms",
             "sms_code",
+            "third_signer_name",
+            "third_signer_email",
             "association_signer_name",
             "association_signer_email",
             "signature_place",
@@ -230,8 +259,7 @@ class SignEsignaturesEnvelope(models.Model):
         for envelope in self:
             forged = [
                 name
-                for name in self._get_workflow_fields()
-                - {"state", "requested_by_id"}
+                for name in self._get_workflow_fields() - {"state", "requested_by_id"}
                 if envelope.sudo()[name]
             ]
             if (
@@ -239,25 +267,29 @@ class SignEsignaturesEnvelope(models.Model):
                 or envelope.state != "draft"
                 or envelope.requested_by_id != self.env.user
             ):
-                raise AccessError(_("A new envelope can only be a draft."))
+                raise AccessError(self.env._("A new envelope can only be a draft."))
 
     def write(self, vals):
         if not self.env.su:
             if self._get_workflow_fields() & vals.keys():
                 raise AccessError(
-                    _("The progress of a signature is only recorded by the workflow.")
+                    self.env._(
+                        "The progress of a signature is only recorded by the workflow."
+                    )
                 )
             if self._get_draft_only_fields() & vals.keys() and any(
                 envelope.state != "draft" for envelope in self
             ):
                 raise UserError(
-                    _("What was sent for signature cannot be changed afterwards.")
+                    self.env._(
+                        "What was sent for signature cannot be changed afterwards."
+                    )
                 )
         return super().write(vals)
 
     @api.model_create_multi
     def create(self, vals_list):
-        new = _("New")
+        new = self.env._("New")
         for vals in vals_list:
             if vals.get("name", new) == new:
                 vals["name"] = (
@@ -272,12 +304,18 @@ class SignEsignaturesEnvelope(models.Model):
     def _check_ready_to_send(self):
         self.ensure_one()
         if self.state != "draft":
-            raise UserError(_("Only a draft envelope can be sent."))
+            raise UserError(self.env._("Only a draft envelope can be sent."))
         if not self.signer_email or not self.signer_name:
-            raise UserError(_("The signer's name and e-mail are required."))
+            raise UserError(self.env._("The signer's name and e-mail are required."))
+        if bool(self.third_signer_name) != bool(self.third_signer_email):
+            raise UserError(
+                self.env._(
+                    "Give both the name and the e-mail of the third signer, or neither."
+                )
+            )
         if not self.association_signer_name or not self.association_signer_email:
             raise UserError(
-                _(
+                self.env._(
                     "Our signatory is missing: fill it in here, or set it once on "
                     "the company."
                 )
@@ -321,6 +359,7 @@ class SignEsignaturesEnvelope(models.Model):
                     "state": "sent",
                     "document_fingerprint": result.get("document_fingerprint"),
                     "sign_page_url": result.get("sign_page_url") or False,
+                    "is_demo": bool(result.get("is_demo")),
                 }
             )
         else:
@@ -329,7 +368,7 @@ class SignEsignaturesEnvelope(models.Model):
             self.sudo().write({"state": "error", "last_error": error_message})
             self.activity_schedule(
                 "mail.mail_activity_data_todo",
-                summary=_("Sending for signature failed"),
+                summary=self.env._("Sending for signature failed"),
                 note=error_message or "",
                 user_id=self.requested_by_id.id,
             )
@@ -342,9 +381,18 @@ class SignEsignaturesEnvelope(models.Model):
         )[:1]
         return attempt.provider_document_id
 
+    def _mark_demo(self, is_demo):
+        """Record what the provider says. A demo contract never becomes a live
+        one, so the mark is never removed."""
+        self.ensure_one()
+        if is_demo and not self.is_demo:
+            self.sudo().is_demo = True
+
     def _get_document_filename(self):
         self.ensure_one()
-        return _("%s - signed document.pdf", self.name)
+        if self.is_demo:
+            return self.env._("%s - demo, signed document.pdf", self.name)
+        return self.env._("%s - signed document.pdf", self.name)
 
     def _archive_signed_document(self):
         """Download the final PDF and keep it in Odoo, then publish it. Network
@@ -353,7 +401,7 @@ class SignEsignaturesEnvelope(models.Model):
         if not self.signed_document_id:
             provider_document_id = self._get_provider_document_id()
             if not provider_document_id:
-                self.sudo().archive_error = _(
+                self.sudo().archive_error = self.env._(
                     "No contract ID is known for this envelope."
                 )
                 return
@@ -361,17 +409,20 @@ class SignEsignaturesEnvelope(models.Model):
                 provider_document_id
             )
             if result.get("status") != "accepted":
-                error_message = result.get("error_message") or _("Unknown error.")
+                error_message = result.get("error_message") or self.env._(
+                    "Unknown error."
+                )
                 first_failure = not self.archive_error
                 self.sudo().archive_error = error_message
                 if first_failure:  # one alert, not one per retry
                     self.activity_schedule(
                         "mail.mail_activity_data_todo",
-                        summary=_("Archiving the signed document failed"),
+                        summary=self.env._("Archiving the signed document failed"),
                         note=error_message,
                         user_id=self.requested_by_id.id,
                     )
                 return
+            self._mark_demo(result.get("is_demo"))
             attachment = (
                 self.env["ir.attachment"]
                 .sudo()
@@ -390,7 +441,7 @@ class SignEsignaturesEnvelope(models.Model):
                 {"signed_document_id": attachment.id, "archive_error": False}
             )
             self.message_post(
-                body=_("Signed document downloaded and archived in Odoo."),
+                body=self.env._("Signed document downloaded and archived in Odoo."),
                 attachment_ids=[attachment.id],
             )
         self._publish_signed_document()
@@ -428,7 +479,7 @@ class SignEsignaturesEnvelope(models.Model):
         self.check_access("write")
         for envelope in self:
             if envelope.state != "signed":
-                raise UserError(_("Only a signed envelope can be archived."))
+                raise UserError(self.env._("Only a signed envelope can be archived."))
             envelope._archive_signed_document()
         return True
 
@@ -439,7 +490,7 @@ class SignEsignaturesEnvelope(models.Model):
         self.ensure_one()
         self.check_access("write")
         if self.state in TERMINAL_STATES:
-            raise UserError(_("This envelope is already closed."))
+            raise UserError(self.env._("This envelope is already closed."))
         provider_document_id = self._get_provider_document_id()
         if provider_document_id:
             result = self.env["sign.esignatures.client"].withdraw_contract(
@@ -447,16 +498,16 @@ class SignEsignaturesEnvelope(models.Model):
             )
             if result.get("status") != "accepted":
                 raise UserError(
-                    _(
+                    self.env._(
                         "The contract was not withdrawn at eSignatures.com: the "
                         "signing link is still valid.\n\n%(error)s",
                         error=result.get("error_message"),
                     )
                 )
-            self.message_post(body=_("Contract withdrawn at eSignatures.com."))
+            self.message_post(body=self.env._("Contract withdrawn at eSignatures.com."))
         elif self.state != "draft":
             self.message_post(
-                body=_(
+                body=self.env._(
                     "No contract ID known: only marked here. Check at "
                     "eSignatures.com that no contract can still be signed."
                 )
@@ -482,6 +533,7 @@ class SignEsignaturesEnvelope(models.Model):
                     result.get("error_message"),
                 )
                 continue
+            envelope._mark_demo(result.get("is_demo"))
             event_type = event_types.get(result.get("contract_status"))
             if not event_type:
                 continue
@@ -497,7 +549,7 @@ class SignEsignaturesEnvelope(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Send attempts"),
+            "name": self.env._("Send attempts"),
             "res_model": "sign.esignatures.attempt",
             "view_mode": "list,form",
             "domain": [("envelope_id", "=", self.id)],
@@ -507,7 +559,7 @@ class SignEsignaturesEnvelope(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Event log"),
+            "name": self.env._("Event log"),
             "res_model": "sign.esignatures.event",
             "view_mode": "list,form",
             "domain": [("envelope_id", "=", self.id)],

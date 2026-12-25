@@ -31,6 +31,7 @@
 | La base vierge était réglée sur les États-Unis : dollars, plan comptable générique | Aucun pays choisi à la création | Base créée avec `odoo db init --country FR` avant d’installer les applications (23/12/2026) |
 | `sentry` ne s’installait pas sur la base vierge (27 modules sur 28) | Bibliothèque `packaging` absente de l’image officielle | Ajoutée au `Dockerfile` ; 28 sur 28 en local le 23/12/2026 |
 | Les pages du site d’exemple gardaient les coordonnées de LFM après remplacement de la fiche de la société | Coordonnées écrites en dur dans les gabarits | Lues dans la fiche de la société et de son contact ; test `ocnp_demo` sur base neuve (24/12/2026) |
+| Un courriel rejeté au traitement disparaissait : lu (IMAP) ou supprimé (POP), avec une seule ligne de journal | Comportement de la relève d’Odoo | Module `fetchmail_keep_failed` : le message est conservé et rejouable (25/12/2026) |
 | Depuis un compte portail, la fiche d’une mission partagée ne s’ouvrait pas, sans message | `project_hr` ajoutait aux vues un champ fermé au portail | Verrou mis à jour sur la version corrigée par l’OCA (OCA/project n° 1876), et contrôle ajouté au parcours « Mission bénévole » (25/12/2026) |
 
 ## Leçons apprises

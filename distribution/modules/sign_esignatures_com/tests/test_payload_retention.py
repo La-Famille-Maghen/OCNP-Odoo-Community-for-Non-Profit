@@ -24,8 +24,7 @@ class TestPayloadRetention(EsignaturesCase, TransactionCase):
                 "external_event_type": "signer-signed",
                 "external_event_id": f"{envelope.id}-{months_ago}",
                 "signer_email": "volunteer@example.org",
-                "received_at": fields.Datetime.now()
-                - relativedelta(months=months_ago),
+                "received_at": fields.Datetime.now() - relativedelta(months=months_ago),
                 "processing_result": "applied",
                 "raw_payload": PAYLOAD,
             }

@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class SignEsignaturesOwnerMixin(models.AbstractModel):
@@ -38,7 +38,7 @@ class SignEsignaturesOwnerMixin(models.AbstractModel):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Signature envelopes"),
+            "name": self.env._("Signature envelopes"),
             "res_model": "sign.esignatures.envelope",
             "view_mode": "list,form",
             "domain": [("res_model", "=", self._name), ("res_id", "=", self.id)],
@@ -50,13 +50,13 @@ class SignEsignaturesOwnerMixin(models.AbstractModel):
         context = {"default_res_model": self._name, "default_res_id": self.id}
         context.update(
             {
-                "default_%s" % name: value
+                f"default_{name}": value
                 for name, value in self._esignature_signer_defaults().items()
             }
         )
         return {
             "type": "ir.actions.act_window",
-            "name": _("Request an electronic signature"),
+            "name": self.env._("Request an electronic signature"),
             "res_model": "sign.esignatures.send.wizard",
             "view_mode": "form",
             "target": "new",

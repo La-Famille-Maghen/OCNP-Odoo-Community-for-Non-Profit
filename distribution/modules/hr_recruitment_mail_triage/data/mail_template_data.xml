@@ -1,35 +1,37 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo noupdate="1">
-    <record id="mail_template_application_ack" model="mail.template">
-        <field name="name">Recruitment: acknowledgement of receipt</field>
-        <field name="model_id" ref="hr_recruitment.model_hr_applicant" />
-        <field
-            name="email_from"
-        >{{ object.company_id.email_formatted or user.email_formatted }}</field>
-        <field name="use_default_to" eval="True" />
-        <field name="subject">We have received your application</field>
-        <field
-            name="description"
-        >Sent once to applicants, when the sending is enabled</field>
-        <field name="body_html" type="html">
-<div>
-    <p>Hello,</p>
-    <p>
+  <record id="mail_template_application_ack" model="mail.template">
+    <field name="name">Recruitment: acknowledgement of receipt</field>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant" />
+    <field
+      name="email_from"
+    >{{ object.company_id.email_formatted or user.email_formatted }}</field>
+    <field name="use_default_to" eval="True" />
+    <field name="subject">We have received your application</field>
+    <field
+      name="description"
+    >Sent once to applicants, when the sending is enabled</field>
+    <field name="body_html" type="html">
+      <div>
+        <p>Hello,</p>
+        <p>
         We have received your application
-        <t t-if="object.job_id">for the position <strong t-out="object.job_id.name" /></t>
+        <t t-if="object.job_id">for the position <strong
+          t-out="object.job_id.name"
+        /></t>
         at <strong t-out="object.company_id.name or ''" />.
     </p>
-    <p t-if="not object.job_id">
+        <p t-if="not object.job_id">
         If you applied for a specific position, please reply to this e-mail with
         its title or reference.
     </p>
-    <p>We will get back to you.</p>
-    <p>
+        <p>We will get back to you.</p>
+        <p>
         Best regards,<br />
         <span t-out="object.company_id.name or ''" />
     </p>
-</div>
-        </field>
-        <field name="auto_delete" eval="True" />
-    </record>
+      </div>
+    </field>
+    <field name="auto_delete" eval="True" />
+  </record>
 </odoo>

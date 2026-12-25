@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fetchmail_failed_message_system,fetchmail.failed.message system,model_fetchmail_failed_message,base.group_system,1,1,0,1

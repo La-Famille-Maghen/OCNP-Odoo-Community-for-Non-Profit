@@ -53,8 +53,7 @@ class TestMailTriage(TransactionCase):
             "hr_recruitment_mail_triage.hr_applicant_category_relay_masked"
         )
         cls.recovered = cls.env.ref(
-            "hr_recruitment_mail_triage."
-            "hr_applicant_category_relay_identity_recovered"
+            "hr_recruitment_mail_triage.hr_applicant_category_relay_identity_recovered"
         )
 
     def _incoming(self, sender, subject="Application"):
@@ -115,7 +114,7 @@ class TestMailTriage(TransactionCase):
     def test_our_own_notification_is_flagged(self):
         for domain in ("ours.example.com", "legacy.example.com"):
             with self.subTest(domain):
-                applicant = self._incoming('"Us" <notifications@%s>' % domain)
+                applicant = self._incoming(f'"Us" <notifications@{domain}>')
                 self._post_email(applicant)
                 self.assertFalse(self._acknowledgements(applicant))
                 self.assertIn(self.not_an_application, applicant.categ_ids)
@@ -152,7 +151,9 @@ class TestMailTriage(TransactionCase):
         self.assertIn(self.recovered, applicant.categ_ids)
         self.assertNotIn(self.relayed, applicant.categ_ids)
         mail = self._acknowledgements(applicant)
-        self.assertIn("camilletest@mail.example.net", mail.recipient_ids.mapped("email"))
+        self.assertIn(
+            "camilletest@mail.example.net", mail.recipient_ids.mapped("email")
+        )
 
     def test_unknown_relay_subject_changes_nothing(self):
         applicant = self._incoming(_RELAYED_FROM)
@@ -218,8 +219,8 @@ class TestMailTriage(TransactionCase):
     def test_only_consumer_providers_are_trusted_by_default(self):
         self.config.set_param(PUBLIC_DOMAINS_PARAM, False)
         extract = self.env["hr.applicant"]._extract_relayed_email
-        address = "camilletest@%s" % DEFAULT_PUBLIC_EMAIL_DOMAINS[1]
-        self.assertEqual(extract("Contact: %s" % address), address)
+        address = f"camilletest@{DEFAULT_PUBLIC_EMAIL_DOMAINS[1]}"
+        self.assertEqual(extract(f"Contact: {address}"), address)
         self.assertIsNone(extract("Contact: camilletest@jobboard.example.org"))
 
     def test_real_application_is_acknowledged(self):

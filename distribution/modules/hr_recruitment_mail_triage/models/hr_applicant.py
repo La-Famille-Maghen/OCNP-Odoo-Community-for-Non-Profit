@@ -350,5 +350,5 @@ class HrApplicant(models.Model):
         )
         if any(value in normalized or normalized in value for value in excluded):
             return False
-        haystack = re.sub(r"\s+", " ", "%s %s" % (subject or "", body or ""))
+        haystack = re.sub(r"\s+", " ", "{} {}".format(subject or "", body or ""))
         return normalized in haystack.casefold()

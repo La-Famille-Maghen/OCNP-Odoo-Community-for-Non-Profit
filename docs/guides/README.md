@@ -66,7 +66,8 @@ congé payé de la société** : choisissez **Congés payés**. OCNP le remplit 
 
 ## Libellés encore en anglais
 
-Quelques écrans ne sont pas traduits, par exemple « Invoice address » et « Delivery address »
+Quelques écrans ne sont pas traduits, par exemple la description des colonnes d'un relevé
+(« Statement Sheet Mappings »), « Invoice address » et « Delivery address »
 (abonnements), « Browse Wiki Content » et « Security » (documents), « Other Info »
 (rapprochement), « Default » (colonne des montants du bilan et du compte de résultat) ou « No »
 (droits d'accès, pour « aucun »). Certains messages d'erreur s'affichent aussi en anglais, par

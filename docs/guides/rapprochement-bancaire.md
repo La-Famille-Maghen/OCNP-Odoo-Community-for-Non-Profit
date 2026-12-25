@@ -20,25 +20,64 @@ Relier une ligne du relevé de banque à la facture qu'elle paie.
 
 ## Importer le relevé de la banque
 
-Au lieu de saisir les lignes une à une, vous pouvez importer un fichier de relevé au format CAMT.
+Au lieu de saisir les lignes une à une, importez le fichier de relevé de la banque, au format
+**CAMT**, **CSV** ou **TXT**. Le **XLSX n'est pas pris en charge**, même si la fenêtre d'import le
+mentionne : depuis un tableur, enregistrez la feuille en CSV, avec le point-virgule comme séparateur.
 
-Une fois pour toutes, avec le compte administrateur :
+### Une fois pour toutes, avec le compte administrateur
+
+**Pour un fichier CAMT :**
 
 1. **Facturation > Configuration > Journaux**, puis ouvrez **Banque**.
 2. Onglet **Pièces comptables** : remplissez **Numéro de compte bancaire**. Il doit être celui qui
    figure dans les relevés, sinon l'import est refusé (avec un message en anglais).
 
-Puis, à chaque relevé :
+**Pour un fichier CSV ou TXT**, décrivez les colonnes du fichier de votre banque :
+
+1. **Facturation > Configuration > Comptabilité > Statement Sheet Mappings > Nouveau** (ces écrans
+   sont en anglais).
+2. Pour un relevé français courant :
+
+   | Champ | Valeur |
+   |---|---|
+   | Name | un nom, par exemple « Ma banque » |
+   | Thousands Separator | none |
+   | Decimals Separator | comma (,) |
+   | Encoding | Western (Windows-1252), ou UTF-8 si les accents s'affichent mal |
+   | Delimiter | semicolon (;), ou tab pour un fichier à tabulations |
+   | Timestamp Format | `%d/%m/%Y` |
+   | Timestamp Column | le titre de la colonne des dates, par exemple `Date` |
+   | Description Column | le titre de la colonne des libellés, par exemple `Libellé` |
+   | Unique transaction ID column | le titre de la colonne qui numérote les opérations, s'il y en a une |
+
+3. Pour les montants, selon votre fichier :
+   - **une colonne**, négative pour les sorties : **Amount type** « Simple value », **Amount column**
+     `Montant` ;
+   - **deux colonnes** « Débit » et « Crédit » : **Amount type** « Distinct Credit/debit Column »,
+     **Debit amount column** `Débit`, **Credit amount column** `Crédit`, et **cochez Inverse sign of
+     amount**. Sans cette case, les sorties d'argent sont comptées comme des entrées.
+4. Pour que cette description soit proposée d'office : **Journaux > Banque**, onglet **Paramètres
+   avancés**, champ **Default Sheet Mapping**.
+
+Les titres de colonnes doivent être écrits exactement comme dans le fichier.
+
+### À chaque relevé
 
 1. **Facturation > Tableau de bord**, carte **Banque**, bouton **Import (OCA)**.
-2. Choisissez le fichier, puis **Importer et commencer le rapprochement**.
-3. Reprenez à l'étape 4 ci-dessus pour chaque ligne.
+2. Choisissez le fichier et, pour un CSV ou un TXT, sa description dans **TXT/CSV/XLSX mapping**.
+3. **Importer et commencer le rapprochement**, puis reprenez à l'étape 4 ci-dessus pour chaque ligne.
 
-Cet import a été essayé avec un fichier fabriqué pour l'occasion, pas avec le relevé d'une vraie
-banque. La personne qui payait, présente dans les contacts, a été reconnue d'après son nom.
+> **Attention aux périodes qui se chevauchent.** Si le fichier CSV ou TXT numérote les opérations et
+> que cette colonne est indiquée dans **Unique transaction ID column**, les lignes déjà importées
+> sont reconnues et ne sont pas ajoutées de nouveau. **Sinon elles sont doublées** : n'importez alors
+> jamais deux fois la même période.
+
+Ces imports ont été essayés avec des fichiers fabriqués pour l'occasion, pas avec le relevé d'une
+vraie banque. Avec le fichier CAMT, la personne qui payait, présente dans les contacts, a été
+reconnue d'après son nom.
 
 ## Ce que ce guide ne couvre pas
 
-- Les autres formats de fichier (TXT, CSV, XLSX) : non essayés.
+- Les fichiers XLSX et XLS, qui demanderaient un module complémentaire.
 
 [Retour aux guides](README.md)

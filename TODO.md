@@ -51,7 +51,10 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Faire valider le bilan et le compte de résultat par un expert-comptable
 - [ ] Décider si OCNP fournit le bilan et le compte de résultat tout préparés : aujourd'hui le
       trésorier les consulte, mais seul un administrateur de la comptabilité les crée
-- [ ] Essayer l'import avec le relevé d'une vraie banque, et les formats TXT, CSV et XLSX
+- [x] Import de relevés CSV et TXT essayé avec des fichiers fabriqués (25/12/2026)
+- [ ] Essayer l'import avec le relevé d'une vraie banque
+- [ ] Décider d'ajouter le XLSX : module OCA `account_statement_import_sheet_file_xlsx`, absent de la
+      sélection alors que la fenêtre d'import annonce ce format
 - [ ] Décider si les connecteurs de signature électronique de LFM entrent dans OCNP : ils relient à un
       service tiers propriétaire
 - [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels

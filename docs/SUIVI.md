@@ -101,3 +101,7 @@
   échouer (« has no attribute ») jusqu'au redémarrage du serveur.
 - Un paramètre système saisi à l'écran s'enregistre dès qu'on quitte la ligne : le ressaisir donne
   « La clé doit être unique ».
+- Import CSV d'un relevé à colonnes Débit et Crédit : sans la case « Inverse sign of amount », les
+  signes sont inversés, sans aucun message.
+- Un CSV ou un TXT sans colonne de numéro d'opération, importé deux fois, double les lignes. La
+  fenêtre d'import annonce le XLSX, que le module retenu ne lit pas (« Unsupported sheet type »).

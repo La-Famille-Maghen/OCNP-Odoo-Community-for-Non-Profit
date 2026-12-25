@@ -3,9 +3,8 @@
 Réunir les candidatures (bénévolat, stage, emploi), les rattacher au bon poste et en accuser
 réception.
 
-> Les courriels de ce guide ont été **fabriqués et remis directement à Odoo**. La réception réelle
-> (serveur de courrier entrant, adresse de recrutement) et l'envoi réel des accusés de réception se
-> règlent sur le serveur : ils n'ont pas été essayés.
+> Les courriels de ce guide sont **fabriqués**. La réception et l'envoi ont été essayés avec un
+> serveur de courrier d'essai installé sur la même machine, **pas avec un fournisseur de courrier**.
 
 ## Réglages de départ
 
@@ -37,6 +36,8 @@ Aucun accusé n'est envoyé par ces modules tant que vous ne l'avez pas demandé
 3. **Paramètres > Technique > Paramètres système > Nouveau** : clé
    `hr_recruitment_mail_triage.send_ack_enabled`, valeur `1`.
 
+Une réponse à cet accusé part vers l'adresse de courriel de la société : surveillez cette boîte.
+
 ### 4. Les candidatures envoyées à l'assistance
 
 Certaines personnes écrivent à l'adresse de l'assistance. Un ticket qui porte un PDF et des mots de
@@ -51,6 +52,22 @@ candidature, cv, curriculum vitae, stage, alternance, bénévolat, bénévole, p
 Pour qu'une équipe garde tous ses messages, cochez **Jamais transmis au recrutement** sur sa fiche
 (**Assistance > Configuration > Les équipes**). Les équipes dont l'adresse est `dpo` ou `privacy`
 ne sont jamais transmises.
+
+## Faire arriver et partir les courriels
+
+À faire une fois, par la personne qui s'occupe du serveur, avec le mode développeur activé.
+
+1. **Le domaine des adresses** : **Paramètres > Paramètres généraux**, rubrique **E-mails**, champ
+   **Domaine alias**, par exemple `votre-association.org`.
+2. **Le courrier sortant** : **Paramètres > Technique > Serveurs de messagerie sortants > Nouveau**,
+   avec les informations de votre fournisseur, puis **Test de connexion**. Ce test demande que votre
+   fiche d'utilisateur porte une adresse e-mail.
+3. **Le courrier entrant** : **Paramètres > Technique > Serveurs de messagerie entrants > Nouveau**
+   (IMAP ou POP), puis **Tester & confirmer**. Odoo relève ensuite la boîte toutes les cinq minutes ;
+   **Récupérer maintenant** le fait tout de suite.
+4. **L'adresse de recrutement** : **Paramètres > Technique > Alias > Nouveau** : nom `recrutement`,
+   **Modèle concerné** : **Candidat**. Chez votre fournisseur, les messages envoyés à cette adresse
+   doivent arriver dans la boîte relevée.
 
 ## Au quotidien
 
@@ -88,7 +105,8 @@ ses [réglages](../../distribution/modules/hr_recruitment_ai_screening/readme/CO
 
 ## Ce que ce guide ne couvre pas
 
-- La réception et l'envoi réels des courriels.
+- Les réglages propres à chaque fournisseur de courrier. Pour la réception, seul le type POP a été
+  essayé.
 - La publication des annonces sur le site.
 - Les droits d'une personne qui n'a pas le compte administrateur.
 

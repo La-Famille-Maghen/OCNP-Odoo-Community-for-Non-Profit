@@ -89,3 +89,5 @@
   du fichier, avec un message resté en anglais.
 - Les états `mis_builder` : leur menu demande les fonctions comptables complètes (rôle « Trésorier »),
   et leur création demande en plus le niveau « Administrateur » de la comptabilité.
+- `scripts/preuves_site.py` ne met à jour que les parcours du site : après des essais, relire aussi le
+  catalogue (`feature-catalog.ts`) et la liste « Pas encore essayé » (`etat-des-fonctions.tsx`).

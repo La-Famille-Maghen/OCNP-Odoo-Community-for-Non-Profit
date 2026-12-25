@@ -1,0 +1,95 @@
+# Candidatures
+
+Réunir les candidatures (bénévolat, stage, emploi), les rattacher au bon poste et en accuser
+réception.
+
+> Les courriels de ce guide ont été **fabriqués et remis directement à Odoo**. La réception réelle
+> (serveur de courrier entrant, adresse de recrutement) et l'envoi réel des accusés de réception se
+> règlent sur le serveur : ils n'ont pas été essayés.
+
+## Réglages de départ
+
+À faire une fois, avec le compte administrateur.
+
+### 1. Les postes et leur référence
+
+1. Ouvrez **Recrutement**, cliquez sur **Nouveau** et nommez le poste.
+2. Sur la carte du poste, cliquez sur **Configurer**. À droite du nom, un champ sans libellé (texte
+   grisé « ex. BENEVOLE-CLOUD-26 ») reçoit la référence, par exemple `BENEVOLE-SECRETARIAT-26`.
+3. Dans votre annonce, demandez de citer cette référence dans l'objet du courriel.
+
+### 2. Retirer le message automatique de la première étape
+
+Odoo envoie déjà un message à l'arrivée sur l'étape **Nouveau**. Si vous activez l'accusé de
+réception ci-dessous, retirez ce message pour ne pas en envoyer deux :
+
+1. Ouvrez les candidatures d'un poste.
+2. Sur la colonne **Nouveau**, cliquez sur la roue dentée, puis sur **Modifier**.
+3. Videz **Modèle d'e-mail** et enregistrez.
+
+### 3. Activer l'accusé de réception (facultatif)
+
+Aucun accusé n'est envoyé par ces modules tant que vous ne l'avez pas demandé.
+
+1. **Paramètres**, tout en bas : **Activer le mode développeur**.
+2. Relisez le texte dans **Paramètres > Technique > Modèles d'e-mail**, modèle
+   **Recrutement : accusé de réception**.
+3. **Paramètres > Technique > Paramètres système > Nouveau** : clé
+   `hr_recruitment_mail_triage.send_ack_enabled`, valeur `1`.
+
+### 4. Les candidatures envoyées à l'assistance
+
+Certaines personnes écrivent à l'adresse de l'assistance. Un ticket qui porte un PDF et des mots de
+candidature devient une candidature. Les mots prévus au départ sont **en anglais** : ajoutez, dans
+les paramètres système, la clé `hr_recruitment_helpdesk_mgmt.application_keywords` avec par exemple
+la valeur :
+
+```text
+candidature, cv, curriculum vitae, stage, alternance, bénévolat, bénévole, postuler
+```
+
+Pour qu'une équipe garde tous ses messages, cochez **Jamais transmis au recrutement** sur sa fiche
+(**Assistance > Configuration > Les équipes**). Les équipes dont l'adresse est `dpo` ou `privacy`
+ne sont jamais transmises.
+
+## Au quotidien
+
+1. **Recrutement > Candidatures > Toutes les candidatures**. Passez par cette liste : une
+   candidature sans poste n'apparaît dans les colonnes d'aucun poste.
+
+   ![Liste des candidatures avec leurs étiquettes](img/candidatures-liste.webp)
+
+2. Regardez les étiquettes (elles sont en anglais) :
+
+   | Étiquette | Ce que cela veut dire | Que faire |
+   |---|---|---|
+   | Job position to be confirmed | aucun poste reconnu | choisissez le **Poste** sur la fiche, puis retirez l'étiquette |
+   | Probably not an application | pas de PDF, message automatique ou retour de votre propre accusé | vérifiez, puis supprimez à la main si besoin : rien n'est supprimé d'office |
+   | Forwarded from helpdesk | arrivée par l'assistance, le ticket est archivé | traitez-la comme les autres |
+   | Sender hidden by a relay | un intermédiaire, par exemple un site d'annonces, masque l'expéditeur : pas d'accusé | cherchez l'adresse dans le message |
+   | Identity read in a relayed e-mail | nom et adresse lus dans le message relayé (option) | vérifiez-les |
+
+   Les deux dernières n'ont pas été essayées à l'écran. Vous pouvez renommer les étiquettes dans
+   **Recrutement > Configuration > Étiquettes**.
+
+3. Ouvrez une candidature. Sous la fiche, vous retrouvez le message reçu, le CV, une note sur le
+   rattachement au poste et l'accusé de réception.
+
+   ![Courriel reçu et accusé de réception sous la fiche](img/candidature-accuse.webp)
+
+4. Faites avancer la candidature dans la barre d'étapes, ou cliquez sur **Refuser**.
+
+## L'évaluation des CV par IA
+
+Un module d'évaluation des CV est installé, mais **désactivé**, et ce guide ne l'active pas.
+L'activer envoie le texte des CV à un service extérieur : informez d'abord les personnes qui
+postulent, vérifiez vos obligations sur les données personnelles et les conditions du service. Voir
+ses [réglages](../../distribution/modules/hr_recruitment_ai_screening/readme/CONFIGURE.md).
+
+## Ce que ce guide ne couvre pas
+
+- La réception et l'envoi réels des courriels.
+- La publication des annonces sur le site.
+- Les droits d'une personne qui n'a pas le compte administrateur.
+
+[Retour aux guides](README.md)

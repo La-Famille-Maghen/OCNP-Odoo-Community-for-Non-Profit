@@ -55,6 +55,9 @@ Le test laisse une base `ocnp_complet`, en français, avec tous les modules. Pou
 docker compose -f distribution/compose.yaml up -d
 ```
 
+Si le serveur tournait déjà pendant l'essai, redémarrez-le, sans quoi des tâches planifiées peuvent
+échouer : `docker compose -f distribution/compose.yaml restart odoo`.
+
 Puis <http://localhost:8169/web?db=ocnp_complet>. Le premier compte d'une base neuve est
 `admin` / `admin` : changez ce mot de passe si d'autres personnes accèdent à votre machine.
 Le port n'est ouvert qu'à la machine elle-même ; `OCNP_PORT` permet d'en choisir un autre.
@@ -77,7 +80,7 @@ tout, avec le compte administrateur, puis annulés : adhésion, don, don réguli
 aboutit depuis le code, **pas** que les écrans sont commodes ni que les droits de chaque rôle sont
 justes.
 
-Au 24/12/2026, tous aboutissent, un seul avec une réserve : pour le relevé bancaire, il faut d'abord
+Au 25/12/2026, tous aboutissent, un seul avec une réserve : pour le relevé bancaire, il faut d'abord
 donner à l'administrateur le rôle « Trésorier ».
 
 Sur GitHub, les **tests de tous les modules du dossier [`modules/`](modules/)** sont enfin joués sur

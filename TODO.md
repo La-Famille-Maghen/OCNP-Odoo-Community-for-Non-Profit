@@ -58,7 +58,12 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       quels, leurs tests joués sur base neuve (24/12/2026)
 - [x] Cinq modules de recrutement copiés de LFM : candidatures reçues par courriel et par
       l'assistance, évaluation des CV par IA désactivée par défaut (25/12/2026)
-- [ ] Essayer ces modules à l'écran et écrire le guide des candidatures
+- [x] Essayer ces modules à l'écran et écrire le
+      [guide des candidatures](docs/guides/candidatures.md) (25/12/2026)
+- [ ] Candidatures : essayer la réception et l'envoi réels des courriels, puis les deux étiquettes
+      liées aux intermédiaires
+- [ ] Candidatures, confort en français : étiquettes restées en anglais, mots de candidature par
+      défaut en anglais, champ de référence sans libellé sur la fiche du poste
 - [ ] Avant la première version stable : faire relire par un juriste l'évaluation des CV par IA
       (information des candidats, service d'IA choisi, règlement européen sur l'IA), et choisir si
       OCNP propose un service par défaut

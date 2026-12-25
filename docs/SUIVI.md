@@ -97,3 +97,7 @@
   « non testé », sans que l'essai échoue. Lire la ligne « non testés » à la fin.
 - `scripts/preuves_site.py` ne met à jour que les parcours du site : après des essais, relire aussi le
   catalogue (`feature-catalog.ts`) et la liste « Pas encore essayé » (`etat-des-fonctions.tsx`).
+- Un module installé par un processus à part, serveur en marche : ses tâches planifiées peuvent
+  échouer (« has no attribute ») jusqu'au redémarrage du serveur.
+- Un paramètre système saisi à l'écran s'enregistre dès qu'on quitte la ligne : le ressaisir donne
+  « La clé doit être unique ».

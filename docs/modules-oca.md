@@ -23,14 +23,28 @@ Relevées dans le [guide de contribution OCA](https://github.com/OCA/odoo-commun
 Passer vos modules de LGPL-3 à AGPL-3 réglerait aussi l'incohérence avec leurs dépendances AGPL.
 OCNP retient l'AGPL-3.0 ou ultérieure pour ses modules ([LICENSES.md](../LICENSES.md)).
 
-## État actuel
+## Déjà généralisés
 
-Aucun des six n'a de dossier `readme/` ni de fichier de traduction, et tous sont en LGPL-3.
+Cinq modules de recrutement, issus d'un module de LFM, sont dans
+[`distribution/modules/`](../distribution/modules/) depuis le 25/12/2026 : en AGPL-3.0 ou ultérieure,
+en anglais, avec leurs fragments `readme/`, leurs tests et, quand ils affichent du texte, leur
+traduction française.
+
+| Module | Dépôt pressenti (à confirmer) |
+|---|---|
+| `mail_gateway_no_echo` | `OCA/social` |
+| `hr_recruitment_mail_reference` | `OCA/hr` |
+| `hr_recruitment_mail_triage` | `OCA/hr` |
+| `hr_recruitment_ai_screening` | `OCA/hr` |
+| `hr_recruitment_helpdesk_mgmt` | `OCA/helpdesk` |
+
+## Restent à préparer
+
+Aucun des cinq n'a de dossier `readme/` ni de fichier de traduction, et tous sont en LGPL-3.
 
 | Module | Tests | Ce qui reste à faire | Nom et dépôt pressentis (à confirmer) |
 |---|---|---|---|
 | `maghen_donation_recurring` | 11 | Généraliser au-delà de l'usage LFM | `subscription_oca_…` dans `OCA/contract` |
-| `maghen_hr_recruitment_routing` | 36 | Découpler `helpdesk_mgmt` du recrutement | `hr_recruitment_…` |
 | `maghen_esignatures_light` | 35 | Rendre le relais configurable, découpler RH et CRM, évaluer l'accueil d'un connecteur à un service propriétaire | dépôt à déterminer |
 | `maghen_sentry_feedback` | 0 | Écrire les tests | `sentry_feedback`, à côté de `sentry` |
 | `maghen_hr_career_menu` | 0 | Module réduit à un menu : vérifier son intérêt pour d'autres | `OCA/hr` |
@@ -45,4 +59,5 @@ configure les siens.
 1. Signer le CLA.
 2. `maghen_donation_recurring` en premier : besoin très partagé par les associations et périmètre réduit.
 3. Ouvrir une discussion avec le dépôt visé avant de développer les généralisations.
-4. `maghen_sentry_feedback`, puis `maghen_hr_recruitment_routing`, puis la signature.
+4. Les modules de recrutement, `mail_gateway_no_echo` d'abord : les autres en dépendent ou s'en
+   servent. Puis `maghen_sentry_feedback`, puis la signature.

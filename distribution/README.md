@@ -21,6 +21,12 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
   [bilan et de compte de résultat associatifs](modules/l10n_fr_association_mis_report/) (**non validés
   par un expert-comptable**) ;
 - deux modules de messagerie écrits par La Famille Maghen ;
+- cinq modules de recrutement : une [référence sur chaque offre](modules/hr_recruitment_mail_reference/readme/DESCRIPTION.md),
+  le [tri des candidatures reçues par courriel](modules/hr_recruitment_mail_triage/readme/DESCRIPTION.md),
+  le [relais depuis l'assistance](modules/hr_recruitment_helpdesk_mgmt/readme/DESCRIPTION.md), l'[arrêt
+  des copies en écho](modules/mail_gateway_no_echo/readme/DESCRIPTION.md) et une
+  [évaluation des CV par IA](modules/hr_recruitment_ai_screening/readme/DESCRIPTION.md), **désactivée
+  par défaut** ;
 - sur demande, l'association d'exemple [`ocnp_demo`](modules/ocnp_demo/README.md) (dossier
   [`modules/`](modules/), où vivent les modules propres à OCNP).
 

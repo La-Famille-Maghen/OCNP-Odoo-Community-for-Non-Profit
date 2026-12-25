@@ -1,0 +1,107 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_recruitment_ai_screening
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 06:47+0000\n"
+"PO-Revision-Date: 2026-12-25 06:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: hr_recruitment_ai_screening
+#: model:ir.model.fields,help:hr_recruitment_ai_screening.field_hr_applicant__ai_screening_done
+msgid "A single attempt per application, whatever is posted on it later."
+msgstr "Une seule tentative par candidature, quoi qu'on y publie ensuite."
+
+#. module: hr_recruitment_ai_screening
+#: model:ir.model.fields,field_description:hr_recruitment_ai_screening.field_hr_applicant__ai_screening_done
+msgid "AI Screening Attempted"
+msgstr "Évaluation IA tentée"
+
+#. module: hr_recruitment_ai_screening
+#: model:ir.model.fields,field_description:hr_recruitment_ai_screening.field_hr_applicant__ai_screening_pending
+msgid "AI Screening Pending"
+msgstr "Évaluation IA en attente"
+
+#. module: hr_recruitment_ai_screening
+#. odoo-python
+#: code:addons/hr_recruitment_ai_screening/models/hr_applicant.py:0
+msgid "AI assessment (decision support, %s):"
+msgstr "Évaluation IA (aide à la décision, %s) :"
+
+#. module: hr_recruitment_ai_screening
+#. odoo-python
+#: code:addons/hr_recruitment_ai_screening/models/hr_applicant.py:0
+msgid "AI assessment unavailable (%s): handle this application by hand."
+msgstr "Évaluation IA indisponible (%s) : candidature à traiter manuellement."
+
+#. module: hr_recruitment_ai_screening
+#. odoo-python
+#: code:addons/hr_recruitment_ai_screening/models/hr_applicant.py:0
+msgid "AI is switched off"
+msgstr "IA désactivée (interrupteur général)"
+
+#. module: hr_recruitment_ai_screening
+#: model:ir.model,name:hr_recruitment_ai_screening.model_hr_applicant
+msgid "Applicant"
+msgstr ""
+
+#. module: hr_recruitment_ai_screening
+#: model:ir.model.fields,field_description:hr_recruitment_ai_screening.field_hr_applicant__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: hr_recruitment_ai_screening
+#: model:ir.model.fields,field_description:hr_recruitment_ai_screening.field_hr_applicant__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_recruitment_ai_screening
+#: model:ir.actions.server,name:hr_recruitment_ai_screening.ir_cron_ai_screening_ir_actions_server
+msgid "Recruitment: assess pending résumés with AI"
+msgstr "Candidatures : évaluation IA des CV en attente"
+
+#. module: hr_recruitment_ai_screening
+#: model:ir.model.fields,help:hr_recruitment_ai_screening.field_hr_applicant__ai_screening_pending
+msgid ""
+"Résumé waiting for the scheduled action. The service is never called while "
+"an e-mail or a web request is being handled."
+msgstr "CV en attente de la tâche planifiée. Le service n'est jamais appelé pendant la réception d'un e-mail ou d'une requête web."
+
+#. module: hr_recruitment_ai_screening
+#. odoo-python
+#: code:addons/hr_recruitment_ai_screening/models/hr_applicant.py:0
+msgid "empty résumé or no text in it"
+msgstr "CV vide ou texte non extrait"
+
+#. module: hr_recruitment_ai_screening
+#. odoo-python
+#: code:addons/hr_recruitment_ai_screening/models/hr_applicant.py:0
+msgid "no API key is configured"
+msgstr "aucune clé d'API n'est configurée"
+
+#. module: hr_recruitment_ai_screening
+#. odoo-python
+#: code:addons/hr_recruitment_ai_screening/models/hr_applicant.py:0
+msgid "the résumé text could not be read"
+msgstr "extraction du texte du CV impossible"
+
+#. module: hr_recruitment_ai_screening
+#. odoo-python
+#: code:addons/hr_recruitment_ai_screening/models/hr_applicant.py:0
+msgid "the service was too slow"
+msgstr "délai dépassé"
+
+#. module: hr_recruitment_ai_screening
+#. odoo-python
+#: code:addons/hr_recruitment_ai_screening/models/hr_applicant.py:0
+msgid "unexpected answer of the service"
+msgstr "réponse inattendue du service d'IA"

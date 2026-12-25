@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="hr_job_survey_inherit" model="ir.ui.view">
+        <field name="name">hr.job.form.inherit.mail.reference</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_job_survey" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="reference_code" placeholder="e.g. VOLUNTEER-CLOUD-26" />
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_job_view_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.job.list.inherit.mail.reference</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_job_view_tree_inherit" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="reference_code" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_job_search_view_inherit" model="ir.ui.view">
+        <field name="name">hr.job.search.inherit.mail.reference</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_job_search_view" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="reference_code" />
+            </field>
+        </field>
+    </record>
+</odoo>

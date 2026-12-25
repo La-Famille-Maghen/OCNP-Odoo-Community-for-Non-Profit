@@ -89,5 +89,11 @@
   du fichier, avec un message resté en anglais.
 - Les états `mis_builder` : leur menu demande les fonctions comptables complètes (rôle « Trésorier »),
   et leur création demande en plus le niveau « Administrateur » de la comptabilité.
+- La vérification joue les tests sur une base créée en français, où l'anglais est inactif. Un test
+  qui attend un texte anglais force `lang="en_US"` ; s'il modifie un champ traduit, il l'écrit aussi
+  dans chaque langue installée.
+- Une bibliothèque Python dont le nom d'import diffère (`pdfminer.six` s'importe `pdfminer`) doit
+  être déclarée dans `IMPORTS` de `distribution/tester_installation.py` : sinon le module est classé
+  « non testé », sans que l'essai échoue. Lire la ligne « non testés » à la fin.
 - `scripts/preuves_site.py` ne met à jour que les parcours du site : après des essais, relire aussi le
   catalogue (`feature-catalog.ts`) et la liste « Pas encore essayé » (`etat-des-fonctions.tsx`).

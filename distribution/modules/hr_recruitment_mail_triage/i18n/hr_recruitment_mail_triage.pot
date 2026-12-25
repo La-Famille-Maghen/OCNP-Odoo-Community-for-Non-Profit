@@ -1,0 +1,142 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_recruitment_mail_triage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 06:47+0000\n"
+"PO-Revision-Date: 2026-12-25 06:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_recruitment_mail_triage
+#: model:mail.template,body_html:hr_recruitment_mail_triage.mail_template_application_ack
+msgid ""
+"<div>\n"
+"    <p>Hello,</p>\n"
+"    <p>\n"
+"        We have received your application\n"
+"        <t t-if=\"object.job_id\">for the position <strong t-out=\"object.job_id.name\"/></t>\n"
+"        at <strong t-out=\"object.company_id.name or ''\"/>.\n"
+"    </p>\n"
+"    <p t-if=\"not object.job_id\">\n"
+"        If you applied for a specific position, please reply to this e-mail with\n"
+"        its title or reference.\n"
+"    </p>\n"
+"    <p>We will get back to you.</p>\n"
+"    <p>\n"
+"        Best regards,<br/>\n"
+"        <span t-out=\"object.company_id.name or ''\"/>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:ir.model.fields,field_description:hr_recruitment_mail_triage.field_hr_applicant__ack_sent
+msgid "Acknowledgement Handled"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid ""
+"Acknowledgement of receipt not sent: it is not enabled (system parameter "
+"%s)."
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid ""
+"Acknowledgement of receipt not sent: the sender shown (%(name)s, %(email)s) "
+"was rewritten by a relay such as a job board. Look for the applicant's "
+"address in the message."
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:ir.model,name:hr_recruitment_mail_triage.model_hr_applicant
+msgid "Applicant"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:ir.model.fields,field_description:hr_recruitment_mail_triage.field_hr_applicant__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:ir.model.fields,field_description:hr_recruitment_mail_triage.field_hr_applicant__id
+msgid "ID"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:ir.model.fields,field_description:hr_recruitment_mail_triage.field_hr_applicant__relay_identity_recovery_attempted
+msgid "Identity Recovery Attempted"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid ""
+"Identity read in the relayed e-mail: name “%(name)s” (was “%(old_name)s”), "
+"address “%(email)s” (was “%(old_email)s”)."
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid ""
+"Probably not an application: %s.<br/>No acknowledgement of receipt sent. "
+"Nothing is deleted: check, then delete by hand if needed."
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:mail.template,name:hr_recruitment_mail_triage.mail_template_application_ack
+msgid "Recruitment: acknowledgement of receipt"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:mail.template,description:hr_recruitment_mail_triage.mail_template_application_ack
+msgid "Sent once to applicants, when the sending is enabled"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:ir.model.fields,help:hr_recruitment_mail_triage.field_hr_applicant__ack_sent
+msgid ""
+"The decision about the acknowledgement of receipt is taken once per "
+"application: sent, refused with a reason, or disabled."
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:ir.model.fields,help:hr_recruitment_mail_triage.field_hr_applicant__relay_identity_recovery_attempted
+msgid "The name and e-mail hidden by a relay are searched only once."
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#: model:mail.template,subject:hr_recruitment_mail_triage.mail_template_application_ack
+msgid "We have received your application"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "no PDF attached"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "the sender is one of our own notification addresses (%s)"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "the subject is that of our acknowledgement of receipt"
+msgstr ""

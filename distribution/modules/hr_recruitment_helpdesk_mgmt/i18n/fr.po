@@ -1,0 +1,97 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_recruitment_helpdesk_mgmt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 06:47+0000\n"
+"PO-Revision-Date: 2026-12-25 06:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: hr_recruitment_helpdesk_mgmt
+#: model:ir.model.fields,field_description:hr_recruitment_helpdesk_mgmt.field_helpdesk_ticket__applicant_id
+msgid "Applicant"
+msgstr "Candidature"
+
+#. module: hr_recruitment_helpdesk_mgmt
+#: model:ir.model.fields,help:hr_recruitment_helpdesk_mgmt.field_helpdesk_ticket__applicant_id
+msgid "Application created from this ticket."
+msgstr "Candidature créée à partir de ce ticket."
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid ""
+"Application forwarded from helpdesk ticket #%(id)s (“%(name)s”): PDF "
+"attached and application words in the message. %(job)s<br/><br/><em>Original"
+" message:</em><br/>%(body)s"
+msgstr "Candidature redirigée depuis le ticket Helpdesk #%(id)s (« %(name)s ») : pièce jointe PDF et vocabulaire de candidature dans le message. %(job)s<br/><br/><em>Message d'origine :</em><br/>%(body)s"
+
+#. module: hr_recruitment_helpdesk_mgmt
+#: model:ir.model.fields,field_description:hr_recruitment_helpdesk_mgmt.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:hr_recruitment_helpdesk_mgmt.field_helpdesk_ticket_team__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: hr_recruitment_helpdesk_mgmt
+#: model:ir.model,name:hr_recruitment_helpdesk_mgmt.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr ""
+
+#. module: hr_recruitment_helpdesk_mgmt
+#: model:ir.model,name:hr_recruitment_helpdesk_mgmt.model_helpdesk_ticket_team
+msgid "Helpdesk Ticket Team"
+msgstr ""
+
+#. module: hr_recruitment_helpdesk_mgmt
+#: model:ir.model.fields,field_description:hr_recruitment_helpdesk_mgmt.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:hr_recruitment_helpdesk_mgmt.field_helpdesk_ticket_team__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid "Linked to the job position “%s”."
+msgstr "Rattachée à l'offre « %s »."
+
+#. module: hr_recruitment_helpdesk_mgmt
+#: model:ir.model.fields,field_description:hr_recruitment_helpdesk_mgmt.field_helpdesk_ticket_team__no_recruitment_forward
+msgid "Never Forward to Recruitment"
+msgstr "Jamais transmis au recrutement"
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid "New message received on helpdesk ticket #%s."
+msgstr "Nouveau message reçu sur le ticket Helpdesk #%s."
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid "Not linked to a job position."
+msgstr "Aucune offre rattachée automatiquement."
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid ""
+"This ticket looks like a job application (résumé attached): forwarded to "
+"recruitment as applicant #%s. Ticket archived."
+msgstr "Ce ticket ressemble à une candidature (CV joint) : redirigé vers le recrutement, voir la fiche candidat #%s. Ticket archivé."
+
+#. module: hr_recruitment_helpdesk_mgmt
+#: model:ir.model.fields,help:hr_recruitment_helpdesk_mgmt.field_helpdesk_ticket_team__no_recruitment_forward
+msgid ""
+"Tickets of this team stay here even when they look like job applications. "
+"Teams whose e-mail alias is dpo or privacy are never forwarded, ticked or "
+"not."
+msgstr "Les tickets de cette équipe restent ici même s'ils ressemblent à des candidatures. Les équipes dont l'alias est dpo ou privacy ne sont jamais transmises, cochées ou non."

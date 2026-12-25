@@ -44,7 +44,7 @@ FULL = "ocnp_complet"
 INIT = ('odoo db --db_host "$HOST" --db_user "$USER" --db_password "$PASSWORD" '
         'init --language fr_FR --country "$1" "$2"')
 # Nom d'import quand il diffère du nom de la bibliothèque.
-IMPORTS = {"python-stdnum": "stdnum"}
+IMPORTS = {"pdfminer.six": "pdfminer", "python-stdnum": "stdnum"}
 LOG = re.compile(r" \d+ (WARNING|ERROR|CRITICAL) \S+ (.*)")
 # Dernière ligne d'une trace Python : la cause, que le journal d'Odoo ne reprend pas.
 CAUSE = re.compile(r"^(?:[\w.]+(?:Error|Exception)|Exception): .*", re.M)

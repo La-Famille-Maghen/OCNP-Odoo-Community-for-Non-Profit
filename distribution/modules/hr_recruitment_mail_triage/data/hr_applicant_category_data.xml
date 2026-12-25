@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="hr_applicant_category_not_a_candidacy" model="hr.applicant.category">
+        <field name="name">Probably not an application</field>
+        <field name="color">1</field>
+    </record>
+
+    <record id="hr_applicant_category_relay_masked" model="hr.applicant.category">
+        <field name="name">Sender hidden by a relay</field>
+        <field name="color">3</field>
+    </record>
+
+    <record
+        id="hr_applicant_category_relay_identity_recovered"
+        model="hr.applicant.category"
+    >
+        <field name="name">Identity read in a relayed e-mail</field>
+        <field name="color">10</field>
+    </record>
+</odoo>

@@ -6,12 +6,13 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**48 modules** ajoutés à Odoo Community : 29 de l'OCA, 19 propres à OCNP.
+**49 modules** ajoutés à Odoo Community : 29 de l'OCA, 20 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
 | `account_group_treasurer` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `account_statement_import_xlsx_cells` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `base_user_role_association` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `fetchmail_verify_certificate` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `hr_recruitment_ai_screening` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `hr_recruitment_helpdesk_mgmt` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
@@ -49,7 +50,7 @@
 | `helpdesk_mgmt` | OCA | 19.0.1.1.1 | AGPL-3 | OCA/helpdesk | `076894a7df4a` | Installé le 25/12/2026 |
 | `l10n_fr_siret` | OCA | 19.0.1.1.0 | AGPL-3 | OCA/l10n-france | `063ea2bba834` | Installé le 25/12/2026 |
 | `mis_builder` | OCA | 19.0.1.2.0 | AGPL-3 | OCA/mis-builder | `58a237a5dc85` | Installé le 25/12/2026 |
-| `project_hr` | OCA | 19.0.1.0.0 | AGPL-3 | OCA/project | `7f451fedbd77` | Installé le 25/12/2026 |
+| `project_hr` | OCA | 19.0.1.0.3 | AGPL-3 | OCA/project | `0e018fbeaeab` | Installé le 25/12/2026 |
 | `project_task_description_template` | OCA | 19.0.1.0.2 | LGPL-3 | OCA/project | `7f451fedbd77` | Installé le 25/12/2026 |
 | `report_xlsx` | OCA | 19.0.1.0.2 | AGPL-3 | OCA/reporting-engine | `bfca132154c4` | Installé le 25/12/2026 |
 | `scheduler_error_mailer` | OCA | 19.0.1.0.0 | AGPL-3 | OCA/server-tools | `e0e4606ea2a7` | Installé le 25/12/2026 |

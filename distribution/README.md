@@ -17,7 +17,9 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
   français (**non validé par un expert-comptable**) ;
 - le [type de congé payé par défaut](modules/l10n_fr_hr_holidays_default_leave_type/README.md), sans
   lequel aucun réglage ne s'enregistre sur une base française neuve ;
-- le rôle [« Trésorier »](modules/account_group_treasurer/) et les modèles de
+- les rôles [« Secrétaire », « Bénévole » et « Trésorier »](../docs/roles.md), ce dernier avec ses
+  [droits de trésorerie](modules/account_group_treasurer/) ;
+- les modèles de
   [bilan et de compte de résultat associatifs](modules/l10n_fr_association_mis_report/) (**non validés
   par un expert-comptable**), [tout préparés](modules/l10n_fr_association_mis_report_instance/readme/DESCRIPTION.md)
   pour l'année en cours et la précédente ;
@@ -85,7 +87,8 @@ reprend le résultat de chaque installation.
 
 Des **scénarios d'usage** ([`scenarios.py`](scenarios.py)) sont ensuite joués sur la base qui réunit
 tout, avec le compte administrateur, puis annulés : adhésion, don, don régulier, relevé bancaire,
-événement, mission bénévole, subvention, demande d'aide et document. Ils prouvent qu'un enchaînement
+événement, mission bénévole (dont son ouverture depuis un compte portail), subvention, demande d'aide
+et document. Ils prouvent qu'un enchaînement
 aboutit depuis le code, **pas** que les écrans sont commodes ni que les droits de chaque rôle sont
 justes.
 

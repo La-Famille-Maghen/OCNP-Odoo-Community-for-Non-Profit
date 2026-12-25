@@ -48,7 +48,8 @@ JOURNEYS = {
     },
     "Mission bénévole": {
         "title": "Missions bénévoles",
-        "text": "Une mission passe d’une étape à l’autre, jusqu’à « terminée ».",
+        "text": "Une mission passe d’une étape à l’autre, jusqu’à « terminée » ; un bénévole sans compte "
+        "interne ouvre et modifie celle qu’on lui partage.",
     },
     "Subvention": {
         "title": "Subventions",

@@ -60,7 +60,12 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Signature : permettre de saisir le jeton dans la distribution (section du fichier de
       configuration d'Odoo), essayer avec un compte eSignatures.com et écrire le guide ; essayer aussi
       les écrans de la signature libre `sign_oca`
-- [ ] Valider la [proposition de rôles](docs/roles.md) « Secrétaire » et « Bénévole »
+- [x] [Rôles](docs/roles.md) « Secrétaire », « Bénévole » et « Trésorier » : proposition validée, module
+      `base_user_role_association`, compte portail pour les bénévoles essayé à l'écran (25/12/2026)
+- [x] `project_hr` mis à jour : la fiche d'une mission ne s'ouvrait pas depuis un compte portail
+      (25/12/2026)
+- [ ] Rejouer les guides à l'écran avec un compte « Secrétaire », et essayer l'invitation au portail
+      avec un serveur de courrier
 - [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels
       quels, leurs tests joués sur base neuve (24/12/2026)
 - [x] Cinq modules de recrutement copiés de LFM : candidatures reçues par courriel et par
@@ -87,7 +92,7 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou
 - [ ] Prélèvement des dons réguliers : suivre OCA/contract n° 1586 (`subscription_oca_payment`, ouverte),
       puis l'essayer sur base vierge avec un scénario
-- [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, droits par rôle, écrans
+- [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, écrans
 - [ ] Valider [distribution/applications.txt](distribution/applications.txt) : 21 applications Odoo
       Community et 3 fonctions, installées avec les modules OCA sans erreur ; connecteurs et paiement écartés
 - [ ] Inventorier le paramétrage fait en base (absent de git) : c'est le cœur d'OCNP
@@ -115,8 +120,10 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
 - [x] [Guides utilisateurs](docs/guides/README.md) des neuf parcours, joués à l'écran avec le compte
       administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)
-- [ ] Rejouer les guides avec un compte par rôle : fait pour le trésorier (banque et comptes), reste
-      les autres rôles, une fois définis
+- [ ] Rejouer les guides avec un compte par rôle : fait pour le trésorier (banque et comptes) et le
+      bénévole en compte portail (missions), reste le secrétaire et le bénévole interne
+- [ ] Workflows GitHub : passer `actions/checkout` et `actions/upload-artifact` à des versions qui
+      tournent sur Node.js 24 (avertissement de dépréciation sur chaque exécution)
 - [x] [Guide d'installation d'essai](docs/guides/installation.md) (25/12/2026)
 - [ ] Guide d'installation pour un usage réel : sauvegardes, restauration, mises à jour, chiffrement
 

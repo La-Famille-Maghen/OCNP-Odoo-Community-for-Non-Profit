@@ -179,6 +179,25 @@ def mission():
     assert task.stage_id == open_stage, f"étape de départ : {task.stage_id.name}"
     task.write({"stage_id": done_stage.id, "state": "1_done"})
     assert task.state == "1_done" and task.stage_id == done_stage
+    # Un bénévole sans compte interne ouvre et modifie la mission qu'on lui partage.
+    partner = member("Bénévole d'essai")
+    volunteer = env["res.users"].with_context(no_reset_password=True).create(
+        {
+            "login": "benevole.essai",
+            "partner_id": partner.id,
+            "group_ids": [Command.set(env.ref("base.group_portal").ids)],
+        }
+    )
+    project.write(
+        {
+            "privacy_visibility": "portal",
+            "collaborator_ids": [Command.create({"partner_id": partner.id, "limited_access": True})],
+        }
+    )
+    task.message_subscribe(partner_ids=partner.ids)
+    with Form(task.with_user(volunteer), view="project.project_sharing_project_task_view_form") as form:
+        form.name = "Mission reprise par le bénévole"
+    assert task.name == "Mission reprise par le bénévole", "le bénévole n'a pas pu modifier sa mission"
 
 
 @scenario("Subvention : un dossier passe à « gagné »")

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 La Famille Maghen
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- noupdate: an association adjusts the rights of its own roles. -->
+<odoo noupdate="1">
+    <record id="role_secretary" model="res.users.role">
+        <field name="name">Secretary</field>
+        <field
+            name="implied_ids"
+            eval="[
+                Command.link(ref('base.group_user')),
+                Command.link(ref('base.group_partner_manager')),
+                Command.link(ref('sales_team.group_sale_salesman_all_leads')),
+                Command.link(ref('account.group_account_invoice')),
+                Command.link(ref('project.group_project_user')),
+                Command.link(ref('event.group_event_user')),
+                Command.link(ref('helpdesk_mgmt.group_helpdesk_user')),
+                Command.link(ref('document_knowledge.group_document_user')),
+                Command.link(ref('document_page.group_document_editor')),
+                Command.link(ref('mass_mailing.group_mass_mailing_user')),
+            ]"
+        />
+    </record>
+    <record id="role_volunteer" model="res.users.role">
+        <field name="name">Volunteer</field>
+        <field
+            name="implied_ids"
+            eval="[
+                Command.link(ref('base.group_user')),
+                Command.link(ref('project.group_project_user')),
+                Command.link(ref('event.group_event_registration_desk')),
+                Command.link(ref('document_knowledge.group_document_user')),
+            ]"
+        />
+    </record>
+    <record id="role_treasurer" model="res.users.role">
+        <field name="name">Treasurer</field>
+        <field
+            name="implied_ids"
+            eval="[
+                Command.link(ref('base.group_user')),
+                Command.link(ref('account_group_treasurer.group_treasurer')),
+            ]"
+        />
+    </record>
+</odoo>

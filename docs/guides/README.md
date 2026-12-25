@@ -6,8 +6,9 @@ association, pas à pas.
 > **En préparation.** OCNP n'est pas encore publié. Ces étapes ont été jouées à l'écran le
 > 24 et le 25 décembre 2026, sur la base d'exemple, le plus souvent **avec le compte administrateur**.
 > Le rapprochement bancaire, l'import d'un relevé et la consultation du bilan et du compte de résultat
-> ont été joués avec un compte qui n'a que le rôle « Trésorier ». Les droits des autres rôles
-> (secrétaire, bénévole) n'ont pas été essayés.
+> ont été joués avec un compte qui n'a que le rôle « Trésorier ». Pour les rôles « Secrétaire » et
+> « Bénévole », les guides n'ont pas encore été rejoués à l'écran
+> ([ce qui a été essayé](../roles.md#ce-qui-a-été-essayé)).
 
 Les captures montrent l'association d'exemple : la fiche publique de La Famille Maghen, avec des
 personnes et des montants inventés.
@@ -56,9 +57,13 @@ Ce rôle ouvre la banque (saisie, import et rapprochement des relevés) et la co
 Personne ne le reçoit d'office, **pas même l'administrateur**.
 
 1. **Paramètres > Utilisateurs & Sociétés > Utilisateurs**, puis ouvrez la fiche de la personne.
-2. Onglet **Droits d'accès**, rubrique **Comptabilité**, ligne **Trésorerie** : choisissez
-   **Trésorier**.
+2. Onglet **User Roles** (non traduit) **> Ajouter une ligne** : choisissez **Trésorier**. Pour le
+   compte administrateur, prenez plutôt l'onglet **Droits d'accès**, rubrique **Comptabilité**, ligne
+   **Trésorerie** : **Trésorier**.
 3. Enregistrez (l'icône en forme de nuage, en haut).
+
+Les autres personnes reçoivent de la même façon le rôle « Secrétaire » ou « Bénévole ». Avant de
+donner un rôle, lisez [Rôles](../roles.md) : il remplace les droits cochés à la main.
 
 ### Si les paramètres refusent de s'enregistrer
 
@@ -71,8 +76,8 @@ congé payé de la société** : choisissez **Congés payés**. OCNP le remplit 
 Quelques écrans ne sont pas traduits, par exemple la description des colonnes d'un relevé
 (« Statement Sheet Mappings »), « Invoice address » et « Delivery address »
 (abonnements), « Browse Wiki Content » et « Security » (documents), « Other Info »
-(rapprochement), « Default » (colonne d'un état que vous préparez vous-même) ou « No »
-(droits d'accès, pour « aucun »). Certains messages d'erreur s'affichent aussi en anglais, par
+(rapprochement), « Default » (colonne d'un état que vous préparez vous-même), « User Roles »
+(rôles d'une personne) ou « No » (droits d'accès, pour « aucun »). Certains messages d'erreur s'affichent aussi en anglais, par
 exemple à l'import d'un relevé.
 
 ---

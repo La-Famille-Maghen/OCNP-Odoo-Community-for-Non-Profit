@@ -31,6 +31,7 @@
 | La base vierge était réglée sur les États-Unis : dollars, plan comptable générique | Aucun pays choisi à la création | Base créée avec `odoo db init --country FR` avant d’installer les applications (23/12/2026) |
 | `sentry` ne s’installait pas sur la base vierge (27 modules sur 28) | Bibliothèque `packaging` absente de l’image officielle | Ajoutée au `Dockerfile` ; 28 sur 28 en local le 23/12/2026 |
 | Les pages du site d’exemple gardaient les coordonnées de LFM après remplacement de la fiche de la société | Coordonnées écrites en dur dans les gabarits | Lues dans la fiche de la société et de son contact ; test `ocnp_demo` sur base neuve (24/12/2026) |
+| Depuis un compte portail, la fiche d’une mission partagée ne s’ouvrait pas, sans message | `project_hr` ajoutait aux vues un champ fermé au portail | Verrou mis à jour sur la version corrigée par l’OCA (OCA/project n° 1876), et contrôle ajouté au parcours « Mission bénévole » (25/12/2026) |
 
 ## Leçons apprises
 
@@ -103,8 +104,7 @@
   « La clé doit être unique ».
 - Import CSV d'un relevé à colonnes Débit et Crédit : sans la case « Inverse sign of amount », les
   signes sont inversés, sans aucun message.
-- Un CSV ou un TXT sans colonne de numéro d'opération, importé deux fois, double les lignes. La
-  fenêtre d'import annonce le XLSX, que le module retenu ne lit pas (« Unsupported sheet type »).
+- Un CSV, un TXT ou un XLSX sans colonne de numéro d'opération, importé deux fois, double les lignes.
 - Juste après `docker compose up`, Odoo n'écoute pas encore : la première requête échoue aussitôt.
   `installer_essai.py` attend donc que la page de connexion réponde avant d'annoncer la base prête.
 - Un ordinateur en veille suspend Docker : une page qui met plusieurs minutes à répondre, pour
@@ -116,3 +116,12 @@
 - Le module OCA de lecture XLSX transforme chaque cellule en texte à la notation Python : avec la
   virgule française, les montants sont multipliés par 10, sans message ; une cellule vide devient
   « None ». Essayer un nouveau format avec des montants à décimales et comparer les totaux.
+- Avec `base_user_role`, un rôle remplace les droits de la personne, et retirer son dernier rôle les
+  lui retire tous, accès ordinaire compris. Ne pas en donner à l'administrateur ni à un compte
+  portail.
+- Un compte portail ne peut pas être « assigné » à une mission : il la voit s'il en est abonné.
+  Ajouter un abonné à l'écran est refusé si l'auteur n'a pas d'adresse e-mail.
+- Essayer aussi les écrans du portail : un module qui ajoute un champ à une vue interne peut casser
+  la vue partagée, et aucun test des comptes internes ne le voit.
+- Avant d'écrire un correctif pour un module OCA, chercher s'il existe déjà en amont : il suffit
+  souvent de mettre à jour le commit verrouillé.

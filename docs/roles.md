@@ -1,56 +1,84 @@
-# Rôles « Secrétaire » et « Bénévole » : proposition
+# Rôles : Secrétaire, Bénévole, Trésorier
 
-> **À valider avant toute mise en place.** Rien de ce qui suit n'est encore créé dans OCNP.
+Pour la personne qui gère les comptes d'accès d'une association. Un bénévole ou un secrétaire n'a pas
+besoin du compte administrateur : on lui crée son compte et on lui donne un **rôle**, qui regroupe ses
+droits.
 
-Aujourd'hui, seul le rôle [« Trésorier »](../distribution/modules/account_group_treasurer/) existe.
-Les [guides](guides/README.md) ont été joués avec le compte administrateur : un bénévole ou un
-secrétaire ne doit pas avoir besoin de ce compte.
+> **En préparation.** OCNP n'est pas encore publié. Ces rôles viennent du module
+> [`base_user_role_association`](../distribution/modules/base_user_role_association/), essayé le
+> 25 décembre 2026 ([ce qui a été essayé](#ce-qui-a-été-essayé)).
 
-## Secrétaire
+## Les trois rôles
 
-Tient le registre des membres, organise les événements, suit les demandes et les documents.
-
-| Application | Droit proposé |
-|---|---|
-| Contacts | Création |
-| Ventes (adhésions) | Utilisateur : tous les documents |
-| Comptabilité | Facturation : pour émettre l'appel de cotisation |
-| Événements | Utilisateur |
-| Assistance | Utilisateur |
-| Connaissances et pages | Utilisateur de connaissances, Contributeur |
-| E-mail Marketing | Utilisateur |
-| Banque, Recrutement, Employés | aucun |
-
-## Bénévole
-
-Voit ses missions et les documents utiles, aide à l'accueil lors des événements.
-
-| Application | Droit proposé |
-|---|---|
-| Projet | Utilisateur |
-| Événements | Bureau d'inscription (pointer les arrivées) |
-| Connaissances | Utilisateur de connaissances |
-| Tout le reste | aucun |
-
-## Un point à trancher avant : les coordonnées
-
-Dans Odoo, **tout utilisateur interne peut lire l'ensemble des contacts**, donc les adresses et les
-numéros des donateurs et des adhérents (vérifié le 25 décembre 2026). Donner un compte interne à un
-bénévole lui ouvre ce fichier.
-
-| Option | Ce que voit le bénévole | Effort |
+| Rôle | Pour | N'ouvre pas |
 |---|---|---|
-| **Compte « portail »** (recommandé pour la plupart des bénévoles) | ses missions partagées avec lui, ni les contacts ni les menus internes | à essayer à l'écran |
-| Compte interne, comme ci-dessus | tous les contacts | simple |
-| Compte interne avec des contacts restreints | à définir | module à écrire, plus fragile |
+| **Secrétaire** | tenir le registre, les adhésions et les cotisations, les missions, les événements, les demandes, les documents, les envois de courriels | la banque, le recrutement |
+| **Bénévole** | suivre des missions, pointer les arrivées à un événement, lire les documents | les ventes, la comptabilité, l'assistance |
+| **Trésorier** | la banque (saisie, import, rapprochement) et la comptabilité complète | |
 
-## Mise en place envisagée
+Le détail des droits :
 
-Avec le module OCA `base_user_role`, déjà installé : chaque rôle est une fiche qui regroupe des droits,
-et que l'on attribue à une personne. Aucun module à écrire pour les deux tableaux ci-dessus.
+| Application | Secrétaire | Bénévole |
+|---|---|---|
+| Contacts | Création | lecture |
+| Ventes (adhésions) | Utilisateur : tous les documents | |
+| Comptabilité | Facturation | |
+| Projet | Utilisateur | Utilisateur |
+| Événements | Utilisateur | Bureau d'inscription |
+| Assistance | Utilisateur | |
+| Connaissances et pages | Utilisateur de connaissances, Contributeur | Utilisateur de connaissances |
+| E-mail Marketing | Utilisateur | |
 
-## Questions
+La création des articles, des niveaux de membre, des modèles d'abonnement et des tableaux de missions
+reste à l'administrateur.
 
-1. Les deux tableaux conviennent-ils ? Le secrétaire doit-il voir les candidatures ?
-2. Pour les bénévoles : compte portail ou compte interne ?
-3. Faut-il prévoir d'autres rôles (président, responsable de projet) ?
+## Quel compte pour un bénévole ?
+
+**Tout compte interne peut lire l'ensemble des contacts**, donc les adresses et les numéros des
+donateurs et des adhérents, quel que soit son rôle.
+
+- **Pour la plupart des bénévoles : un compte portail, sans rôle.** La personne voit les missions que
+  vous lui confiez, pas le fichier des contacts. Voir
+  [Confier une mission à un bénévole sans compte interne](guides/missions-benevoles.md#confier-une-mission-à-un-bénévole-sans-compte-interne).
+- **Le rôle « Bénévole »** est pour les personnes de confiance qui peuvent voir ce fichier.
+
+## Donner un rôle
+
+1. **Paramètres > Utilisateurs & Sociétés > Utilisateurs**, puis ouvrez la fiche de la personne ou
+   créez-la.
+2. Onglet **User Roles** (non traduit) **> Ajouter une ligne** : choisissez le rôle.
+3. Enregistrez (l'icône en forme de nuage, en haut).
+
+Plusieurs rôles s'ajoutent : une personne à la fois secrétaire et trésorière reçoit les deux.
+
+## À savoir avant
+
+- **Dès qu'une personne a un rôle, ses droits viennent de ses seuls rôles.** Ce que vous cochez dans
+  l'onglet **Droits d'accès** est remplacé ; Odoo l'annonce en anglais (« The access rights of this
+  user are managed by roles »).
+- **Retirer le dernier rôle d'une personne lui retire tous ses droits**, même l'accès ordinaire. Pour
+  quelqu'un qui part, archivez son compte ; pour lui rendre un accès, redonnez-lui un rôle.
+- Une date **Jusqu'au** dépassée retire aussi les droits du rôle (contrôle toutes les trois heures).
+- **Ne donnez pas de rôle au compte administrateur.** S'il tient aussi les comptes, passez par
+  **Droits d'accès > Comptabilité > Trésorerie : Trésorier**.
+- **Ne donnez pas de rôle à un compte portail** : il deviendrait un compte interne et lirait tous les
+  contacts.
+
+## Ajuster les rôles
+
+**Paramètres > Utilisateurs & Sociétés > User Roles** : chaque rôle est une fiche, que vous pouvez
+modifier, ou dont vous pouvez créer d'autres (président, responsable de projet…). Vos changements
+sont conservés quand le module est mis à jour.
+
+## Ce qui a été essayé
+
+| Compte | Essai |
+|---|---|
+| Secrétaire | adhésion, don, don régulier, événement, mission, subvention, demande d'aide et document aboutissent, **rejoués depuis le code** après préparation par l'administrateur ; le relevé bancaire est refusé, comme prévu ; à l'écran, seules la connexion et la liste des applications |
+| Bénévole (compte interne) | voit et fait avancer une mission, depuis le code |
+| Bénévole (compte portail) | à l'écran : voit ses seules missions, les ouvre et les fait avancer ; ne peut pas en créer |
+| Trésorier | la banque et les états [à l'écran](guides/README.md) ; l'attribution par le rôle est couverte par les tests du module |
+
+---
+
+Texte sous licence [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt) ([détail](../LICENSES.md)).

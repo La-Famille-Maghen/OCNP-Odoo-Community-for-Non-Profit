@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_hr_config_esignature"
+        name="Electronic signature"
+        parent="hr.menu_human_resources_configuration"
+        action="sign_esignatures_com.sign_esignatures_envelope_action"
+        groups="sign_esignatures_com.group_esignature_sender"
+        sequence="90"
+    />
+</odoo>

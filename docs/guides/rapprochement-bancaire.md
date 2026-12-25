@@ -21,8 +21,7 @@ Relier une ligne du relevé de banque à la facture qu'elle paie.
 ## Importer le relevé de la banque
 
 Au lieu de saisir les lignes une à une, importez le fichier de relevé de la banque, au format
-**CAMT**, **CSV** ou **TXT**. Le **XLSX n'est pas pris en charge**, même si la fenêtre d'import le
-mentionne : depuis un tableur, enregistrez la feuille en CSV, avec le point-virgule comme séparateur.
+**CAMT**, **CSV**, **TXT** ou **XLSX** (tableur).
 
 ### Une fois pour toutes, avec le compte administrateur
 
@@ -32,7 +31,7 @@ mentionne : depuis un tableur, enregistrez la feuille en CSV, avec le point-virg
 2. Onglet **Pièces comptables** : remplissez **Numéro de compte bancaire**. Il doit être celui qui
    figure dans les relevés, sinon l'import est refusé (avec un message en anglais).
 
-**Pour un fichier CSV ou TXT**, décrivez les colonnes du fichier de votre banque :
+**Pour un fichier CSV, TXT ou XLSX**, décrivez les colonnes du fichier de votre banque :
 
 1. **Facturation > Configuration > Comptabilité > Statement Sheet Mappings > Nouveau** (ces écrans
    sont en anglais).
@@ -61,14 +60,19 @@ mentionne : depuis un tableur, enregistrez la feuille en CSV, avec le point-virg
 
 Les titres de colonnes doivent être écrits exactement comme dans le fichier.
 
+Pour un **XLSX**, les champs **Encoding** et **Delimiter** ne servent pas. Si la première ligne de la
+feuille porte les titres, laissez **Header lines skip count** à 0 : la même description sert alors au
+CSV et au XLSX. Seule la feuille active du classeur est lue.
+
 ### À chaque relevé
 
 1. **Facturation > Tableau de bord**, carte **Banque**, bouton **Import (OCA)**.
-2. Choisissez le fichier et, pour un CSV ou un TXT, sa description dans **TXT/CSV/XLSX mapping**.
+2. Choisissez le fichier et, pour un CSV, un TXT ou un XLSX, sa description dans **TXT/CSV/XLSX
+   mapping**.
 3. **Importer et commencer le rapprochement**, puis reprenez à l'étape 4 ci-dessus pour chaque ligne.
 
-> **Attention aux périodes qui se chevauchent.** Si le fichier CSV ou TXT numérote les opérations et
-> que cette colonne est indiquée dans **Unique transaction ID column**, les lignes déjà importées
+> **Attention aux périodes qui se chevauchent.** Si le fichier CSV, TXT ou XLSX numérote les
+> opérations et que cette colonne est indiquée dans **Unique transaction ID column**, les lignes déjà importées
 > sont reconnues et ne sont pas ajoutées de nouveau. **Sinon elles sont doublées** : n'importez alors
 > jamais deux fois la même période.
 
@@ -78,6 +82,6 @@ reconnue d'après son nom.
 
 ## Ce que ce guide ne couvre pas
 
-- Les fichiers XLSX et XLS, qui demanderaient un module complémentaire.
+- Les anciens fichiers XLS : enregistrez-les en XLSX ou en CSV.
 
 [Retour aux guides](README.md)

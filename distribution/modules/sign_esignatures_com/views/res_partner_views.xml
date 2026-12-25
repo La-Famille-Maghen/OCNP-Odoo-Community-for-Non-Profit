@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_partner_view_form" model="ir.ui.view">
+        <field name="name">res.partner.form.sign.esignatures</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_esignature_send_wizard"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-pencil"
+                    string="Request signature"
+                    groups="sign_esignatures_com.group_esignature_sender"
+                    invisible="esignature_envelope_count != 0"
+                />
+                <button
+                    name="action_view_esignature_envelopes"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-pencil-square-o"
+                    groups="sign_esignatures_com.group_esignature_sender"
+                    invisible="esignature_envelope_count == 0"
+                >
+                    <field
+                        name="esignature_envelope_count"
+                        widget="statinfo"
+                        string="Signatures"
+                    />
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

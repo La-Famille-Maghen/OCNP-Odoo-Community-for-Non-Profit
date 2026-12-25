@@ -6,11 +6,12 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**40 modules** ajoutés à Odoo Community : 28 de l'OCA, 12 propres à OCNP.
+**48 modules** ajoutés à Odoo Community : 29 de l'OCA, 19 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
 | `account_group_treasurer` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `account_statement_import_xlsx_cells` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `fetchmail_verify_certificate` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `hr_recruitment_ai_screening` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `hr_recruitment_helpdesk_mgmt` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
@@ -18,10 +19,16 @@
 | `hr_recruitment_mail_triage` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `l10n_fr_association` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `l10n_fr_association_mis_report` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `l10n_fr_association_mis_report_instance` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `l10n_fr_hr_holidays_default_leave_type` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `mail_gateway_no_echo` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `mail_gateway_original_sender` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `ocnp_demo` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `sign_esignatures_com` | OCNP | 19.0.1.1.2 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `sign_esignatures_com_crm` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `sign_esignatures_com_hr` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `sign_esignatures_com_hr_recruitment` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 25/12/2026 |
+| `sign_esignatures_com_sharepoint` | OCNP | 19.0.1.0.1 | AGPL-3 | — | — | Installé le 25/12/2026 |
 | `account_budget_oca` | OCA | 19.0.1.1.0 | LGPL-3 | OCA/account-budgeting | `d811072d8e57` | Installé le 25/12/2026 |
 | `account_financial_report` | OCA | 19.0.0.0.19 | AGPL-3 | OCA/account-financial-reporting | `7e6f489df510` | Installé le 25/12/2026 |
 | `account_reconcile_oca` | OCA | 19.0.1.0.3 | AGPL-3 | OCA/account-reconcile | `a9bbab67e42f` | Installé le 25/12/2026 |
@@ -31,6 +38,7 @@
 | `account_statement_import_file` | OCA | 19.0.1.0.0 | LGPL-3 | OCA/bank-statement-import | `d1acad803cd5` | Installé le 25/12/2026 |
 | `account_statement_import_file_reconcile_oca` | OCA | 19.0.1.0.0 | AGPL-3 | OCA/bank-statement-import | `d1acad803cd5` | Installé le 25/12/2026 |
 | `account_statement_import_sheet_file` | OCA | 19.0.2.0.2 | AGPL-3 | OCA/bank-statement-import | `d1acad803cd5` | Installé le 25/12/2026 |
+| `account_statement_import_sheet_file_xlsx` | OCA | 19.0.2.0.0 | AGPL-3 | OCA/bank-statement-import | `d1acad803cd5` | Installé le 25/12/2026 |
 | `auditlog` | OCA | 19.0.2.0.0 | AGPL-3 | OCA/server-tools | `e0e4606ea2a7` | Installé le 25/12/2026 |
 | `base_user_role` | OCA | 19.0.1.0.2 | LGPL-3 | OCA/server-backend | `9513a363c128` | Installé le 25/12/2026 |
 | `date_range` | OCA | 19.0.1.0.0 | LGPL-3 | OCA/server-ux | `016369f7a112` | Installé le 25/12/2026 |

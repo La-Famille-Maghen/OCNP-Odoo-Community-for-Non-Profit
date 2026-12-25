@@ -10,6 +10,7 @@ production : voir docs/guides/installation.md.
 """
 import argparse
 import csv
+import http.cookiejar
 import sys
 import time
 import urllib.request
@@ -35,17 +36,24 @@ def base_existe() -> bool:
     return in_db("psql", "-U", "odoo", "-d", "postgres", "-tAc", requete).stdout.strip() == "1"
 
 
-def serveur_pret(adresse: str, delai: int = 300) -> bool:
-    """Attend que la page de connexion réponde : le serveur n'écoute pas dès son démarrage."""
-    ouvrir = urllib.request.build_opener(urllib.request.ProxyHandler({})).open
+def serveur_pret(adresse: str, delai: int = 300) -> str:
+    """Attend que la page de connexion réponde. Renvoie "" si oui, sinon la dernière erreur.
+
+    Le serveur n'écoute pas dès son démarrage. Les cookies sont gardés : quand il contient plusieurs
+    bases, Odoo redirige d'abord en posant celui qui désigne la base demandée.
+    """
+    cookies = urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+    ouvrir = urllib.request.build_opener(urllib.request.ProxyHandler({}), cookies).open
     fin = time.monotonic() + delai
+    erreur = "délai dépassé"
     while time.monotonic() < fin:
         try:
-            with ouvrir(adresse, timeout=delai) as reponse:
-                return reponse.status == 200
-        except OSError:
+            with ouvrir(adresse, timeout=delai):
+                return ""
+        except OSError as exception:
+            erreur = str(exception)
             time.sleep(2)
-    return False
+    return erreur
 
 
 def main() -> int:
@@ -77,8 +85,10 @@ def main() -> int:
     compose("up", "-d", "odoo")
     port = compose("port", "odoo", "8069").stdout.strip().rsplit(":", 1)[-1]
     print(f"Base créée en {rapport['secondes']} s. Démarrage du serveur…", flush=True)
-    if not serveur_pret(f"http://127.0.0.1:{port}/web/login?db={FULL}"):
-        print("Le serveur ne répond pas : docker compose -f distribution/compose.yaml logs odoo")
+    erreur = serveur_pret(f"http://127.0.0.1:{port}/web/login?db={FULL}")
+    if erreur:
+        print(f"Le serveur ne répond pas : {erreur}")
+        print("Détails : docker compose -f distribution/compose.yaml logs odoo")
         return 1
     print(f"Prêt. Ouvrez http://localhost:{port}/web?db={FULL} (identifiant admin, mot de passe admin).")
     return 0

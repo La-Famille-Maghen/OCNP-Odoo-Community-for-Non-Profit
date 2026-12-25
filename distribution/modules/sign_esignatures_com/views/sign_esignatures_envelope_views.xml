@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sign_esignatures_envelope_view_list" model="ir.ui.view">
+        <field name="name">sign.esignatures.envelope.list</field>
+        <field name="model">sign.esignatures.envelope</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="signer_name" />
+                <field name="signer_email" />
+                <field name="template_id" />
+                <field name="state" widget="badge" />
+                <field name="requested_by_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="sign_esignatures_envelope_view_form" model="ir.ui.view">
+        <field name="name">sign.esignatures.envelope.form</field>
+        <field name="model">sign.esignatures.envelope</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_send"
+                        type="object"
+                        string="Send"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_withdraw"
+                        type="object"
+                        string="Withdraw"
+                        invisible="state in ('signed', 'declined', 'withdrawn', 'expired')"
+                        confirm="The contract will be withdrawn at eSignatures.com and its signing link will stop working. This cannot be undone."
+                    />
+                    <button
+                        name="action_retry_archive"
+                        type="object"
+                        string="Retry archiving"
+                        invisible="state != 'signed' or signed_document_id"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,sent,partially_signed,signed"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_view_attempts"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-paper-plane"
+                        >
+                            <field name="attempt_count" widget="statinfo" string="Attempts" />
+                        </button>
+                        <button
+                            name="action_view_events"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                        >
+                            <field name="event_count" widget="statinfo" string="Events" />
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" /></h1>
+                    </div>
+                    <group>
+                        <group name="source">
+                            <field name="res_model" readonly="state != 'draft'" />
+                            <field name="res_id" readonly="state != 'draft'" />
+                            <field name="record_ref" />
+                            <field
+                                name="template_id"
+                                readonly="state != 'draft'"
+                                options="{'no_create': True}"
+                            />
+                        </group>
+                        <group name="signer">
+                            <field name="signer_name" readonly="state != 'draft'" />
+                            <field name="signer_email" readonly="state != 'draft'" />
+                            <field name="signer_address" readonly="state != 'draft'" />
+                            <field name="signer_phone" readonly="state != 'draft'" />
+                            <field name="send_by_sms" readonly="state != 'draft'" />
+                            <field name="sms_code_required" invisible="1" />
+                            <field
+                                name="sms_code"
+                                readonly="state != 'draft' or sms_code_required"
+                            />
+                            <field
+                                name="total_signers_expected"
+                                readonly="state != 'draft'"
+                            />
+                            <field name="signed_count" />
+                            <field name="requested_by_id" />
+                        </group>
+                    </group>
+                    <group name="company_side" string="Our side">
+                        <field name="association_signer_name" readonly="state != 'draft'" />
+                        <field name="association_signer_email" readonly="state != 'draft'" />
+                        <field name="signature_place" readonly="state != 'draft'" />
+                        <field
+                            name="company_id"
+                            readonly="state != 'draft'"
+                            groups="base.group_multi_company"
+                        />
+                    </group>
+                    <group
+                        name="archive"
+                        string="Signed document"
+                        invisible="state != 'signed'"
+                    >
+                        <field name="signed_document_id" />
+                        <field name="archive_error" invisible="not archive_error" />
+                    </group>
+                    <group name="technical" string="Technical trace">
+                        <field name="sign_page_url" widget="url" />
+                        <field name="last_viewed_at" />
+                        <field name="document_fingerprint" />
+                        <field name="last_error" invisible="state != 'error'" />
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="sign_esignatures_envelope_action" model="ir.actions.act_window">
+        <field name="name">Signature envelopes</field>
+        <field name="res_model">sign.esignatures.envelope</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -38,14 +38,25 @@ traduction française.
 | `hr_recruitment_ai_screening` | `OCA/hr` |
 | `hr_recruitment_helpdesk_mgmt` | `OCA/helpdesk` |
 
+Cinq connecteurs de signature eSignatures.com (`sign_esignatures_com` et ses extensions `crm`, `hr`,
+`hr_recruitment` et `sharepoint`), repris de LFM le 25/12/2026, remplacent l'ancien
+`maghen_esignatures_light` ; dépôt pressenti : `OCA/sign`, l'accueil d'un connecteur à un service
+propriétaire restant à évaluer.
+
+Deux modules écrits pour OCNP :
+
+| Module | Dépôt pressenti (à confirmer) |
+|---|---|
+| `account_statement_import_xlsx_cells` (correctif, à intégrer au module qu'il corrige) | `OCA/bank-statement-import` |
+| `l10n_fr_association_mis_report_instance` | `OCA/l10n-france`, avec les modèles d'états |
+
 ## Restent à préparer
 
-Aucun des cinq n'a de dossier `readme/` ni de fichier de traduction, et tous sont en LGPL-3.
+Aucun des quatre n'a de dossier `readme/` ni de fichier de traduction, et tous sont en LGPL-3.
 
 | Module | Tests | Ce qui reste à faire | Nom et dépôt pressentis (à confirmer) |
 |---|---|---|---|
 | `maghen_donation_recurring` | 11 | Généraliser au-delà de l'usage LFM | `subscription_oca_…` dans `OCA/contract` |
-| `maghen_esignatures_light` | 35 | Rendre le relais configurable, découpler RH et CRM, évaluer l'accueil d'un connecteur à un service propriétaire | dépôt à déterminer |
 | `maghen_sentry_feedback` | 0 | Écrire les tests | `sentry_feedback`, à côté de `sentry` |
 | `maghen_hr_career_menu` | 0 | Module réduit à un menu : vérifier son intérêt pour d'autres | `OCA/hr` |
 | `maghen_website_livret_accueil` | 0 | Contenu propre à LFM : **pas proposable en l'état** | plutôt dans `ocnp_demo` |

@@ -49,14 +49,18 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Essayer à l'écran le rôle « Trésorier », l'import d'un relevé CAMT, le bilan et le compte de
       résultat (25/12/2026)
 - [ ] Faire valider le bilan et le compte de résultat par un expert-comptable
-- [ ] Décider si OCNP fournit le bilan et le compte de résultat tout préparés : aujourd'hui le
-      trésorier les consulte, mais seul un administrateur de la comptabilité les crée
+- [x] Bilan et compte de résultat fournis tout préparés (année en cours et précédente), module
+      `l10n_fr_association_mis_report_instance` (25/12/2026)
 - [x] Import de relevés CSV et TXT essayé avec des fichiers fabriqués (25/12/2026)
 - [ ] Essayer l'import avec le relevé d'une vraie banque
-- [ ] Décider d'ajouter le XLSX : module OCA `account_statement_import_sheet_file_xlsx`, absent de la
-      sélection alors que la fenêtre d'import annonce ce format
-- [ ] Décider si les connecteurs de signature électronique de LFM entrent dans OCNP : ils relient à un
-      service tiers propriétaire
+- [x] Import des relevés XLSX : module OCA ajouté, et lecture corrigée par
+      `account_statement_import_xlsx_cells` (montants multipliés par 10 avec la virgule) (25/12/2026)
+- [ ] Proposer ce correctif à `OCA/bank-statement-import`
+- [x] Connecteurs de signature électronique eSignatures.com de LFM copiés : cinq modules (25/12/2026)
+- [ ] Signature : permettre de saisir le jeton dans la distribution (section du fichier de
+      configuration d'Odoo), essayer avec un compte eSignatures.com et écrire le guide ; essayer aussi
+      les écrans de la signature libre `sign_oca`
+- [ ] Valider la [proposition de rôles](docs/roles.md) « Secrétaire » et « Bénévole »
 - [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels
       quels, leurs tests joués sur base neuve (24/12/2026)
 - [x] Cinq modules de recrutement copiés de LFM : candidatures reçues par courriel et par

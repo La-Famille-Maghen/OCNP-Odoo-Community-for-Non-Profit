@@ -110,3 +110,9 @@
 - Un ordinateur en veille suspend Docker : une page qui met plusieurs minutes à répondre, pour
   quelques secondes de calcul, peut ne venir que de là.
 - `tester_installation.py` efface la base `ocnp_complet` à chaque essai, sans rien demander.
+- Avec plusieurs bases sur le serveur, `/web/login?db=…` redirige d'abord en posant un cookie : un
+  contrôle qui n'en garde pas tourne en rond. Essayé avec une seule base, le script d'installation
+  passait ; il a échoué sur GitHub, où il y en a plusieurs.
+- Le module OCA de lecture XLSX transforme chaque cellule en texte à la notation Python : avec la
+  virgule française, les montants sont multipliés par 10, sans message ; une cellule vide devient
+  « None ». Essayer un nouveau format avec des montants à décimales et comparer les totaux.

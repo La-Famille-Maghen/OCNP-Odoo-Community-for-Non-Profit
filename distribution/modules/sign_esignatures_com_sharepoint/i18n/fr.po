@@ -1,0 +1,92 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sign_esignatures_com_sharepoint
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: sign_esignatures_com_sharepoint
+#: model:ir.model.fields,field_description:sign_esignatures_com_sharepoint.field_sign_esignatures_envelope__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com_sharepoint.field_sign_esignatures_sharepoint_client__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: sign_esignatures_com_sharepoint
+#: model:ir.model,name:sign_esignatures_com_sharepoint.model_sign_esignatures_envelope
+msgid "Electronic signature envelope"
+msgstr "Enveloppe de signature électronique"
+
+#. module: sign_esignatures_com_sharepoint
+#: model:ir.model.fields,field_description:sign_esignatures_com_sharepoint.field_sign_esignatures_envelope__id
+#: model:ir.model.fields,field_description:sign_esignatures_com_sharepoint.field_sign_esignatures_sharepoint_client__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sign_esignatures_com_sharepoint
+#. odoo-python
+#: code:addons/sign_esignatures_com_sharepoint/models/sign_esignatures_sharepoint_client.py:0
+msgid "Microsoft Graph answered without an access token."
+msgstr "Microsoft Graph a répondu sans jeton d'accès."
+
+#. module: sign_esignatures_com_sharepoint
+#. odoo-python
+#: code:addons/sign_esignatures_com_sharepoint/models/sign_esignatures_sharepoint_client.py:0
+msgid "Microsoft Graph authentication: HTTP %(status)s: %(text)s"
+msgstr "Authentification Microsoft Graph : HTTP %(status)s : %(text)s"
+
+#. module: sign_esignatures_com_sharepoint
+#: model:ir.model,name:sign_esignatures_com_sharepoint.model_sign_esignatures_sharepoint_client
+msgid "Microsoft Graph client for signed documents"
+msgstr "Client Microsoft Graph des documents signés"
+
+#. module: sign_esignatures_com_sharepoint
+#: model:ir.model.fields,field_description:sign_esignatures_com_sharepoint.field_sign_esignatures_envelope__sharepoint_reference
+msgid "SharePoint copy"
+msgstr "Copie SharePoint"
+
+#. module: sign_esignatures_com_sharepoint
+#: model:ir.model.fields,field_description:sign_esignatures_com_sharepoint.field_sign_esignatures_envelope__sharepoint_sync_error
+msgid "SharePoint error"
+msgstr "Erreur SharePoint"
+
+#. module: sign_esignatures_com_sharepoint
+#. odoo-python
+#: code:addons/sign_esignatures_com_sharepoint/models/sign_esignatures_sharepoint_client.py:0
+msgid ""
+"SharePoint is not configured: %(keys)s missing from [%(section)s] in the "
+"Odoo configuration file."
+msgstr "SharePoint n'est pas configuré : %(keys)s manque dans [%(section)s] du fichier de configuration d'Odoo."
+
+#. module: sign_esignatures_com_sharepoint
+#. odoo-python
+#: code:addons/sign_esignatures_com_sharepoint/models/sign_esignatures_sharepoint_client.py:0
+msgid "Unexpected answer from SharePoint: %s"
+msgstr "Réponse inattendue de SharePoint : %s"
+
+#. module: sign_esignatures_com_sharepoint
+#. odoo-python
+#: code:addons/sign_esignatures_com_sharepoint/models/sign_esignatures_envelope.py:0
+msgid "Unknown error."
+msgstr "Erreur inconnue."
+
+#. module: sign_esignatures_com_sharepoint
+#. odoo-python
+#: code:addons/sign_esignatures_com_sharepoint/models/sign_esignatures_sharepoint_client.py:0
+msgid "Upload to SharePoint: HTTP %(status)s: %(text)s"
+msgstr "Dépôt sur SharePoint : HTTP %(status)s : %(text)s"
+
+#. module: sign_esignatures_com_sharepoint
+#: model:ir.model.fields,help:sign_esignatures_com_sharepoint.field_sign_esignatures_envelope__sharepoint_reference
+msgid "Web address of the copy. The archive in Odoo remains the reference."
+msgstr "Adresse web de la copie. L'archive dans Odoo reste la référence."

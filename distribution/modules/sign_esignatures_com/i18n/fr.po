@@ -1,0 +1,1183 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sign_esignatures_com
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "%s - signed document.pdf"
+msgstr "%s - document signé.pdf"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_needaction
+msgid "Action Needed"
+msgstr "Action requise"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__active
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Décoration d'exception d'activité"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_state
+msgid "Activity State"
+msgstr "État de l'activité"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône du type d'activité"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__send_by_sms
+msgid ""
+"Adds a text message to the e-mail sent to the signer. eSignatures.com may "
+"charge each SMS."
+msgstr "Ajoute un SMS à l'e-mail envoyé au signataire. eSignatures.com peut facturer chaque SMS."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__send_by_sms
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__send_by_sms
+msgid "Also send by SMS"
+msgstr "Envoyer aussi par SMS"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid "Answer without contract ID: %s"
+msgstr "Réponse sans identifiant de contrat : %s"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_event__processing_result__applied
+msgid "Applied"
+msgstr "Appliqué"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__archive_attempts
+msgid "Archive Attempts"
+msgstr "Tentatives d'archivage"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__archive_error
+msgid "Archive Error"
+msgstr "Erreur d'archivage"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_template_view_form
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Archiving the signed document failed"
+msgstr "L'archivage du document signé a échoué"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__attempt_ids
+msgid "Attempt"
+msgstr "Tentative"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__attempt_count
+msgid "Attempt Count"
+msgstr "Nombre de tentatives"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Attempts"
+msgstr "Tentatives"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_send_wizard_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__terminal
+msgid "Closes the envelope"
+msgstr "Clôt l'enveloppe"
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+#: model:ir.model,name:sign_esignatures_com.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__provider_document_id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__provider_document_id
+msgid "Contract ID"
+msgstr "Identifiant du contrat"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Contract withdrawn at eSignatures.com."
+msgstr "Contrat retiré chez eSignatures.com."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__correlation_token
+msgid "Correlation Token"
+msgstr "Jeton de corrélation"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_send_wizard_view_form
+msgid "Create the draft"
+msgstr "Créer le brouillon"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__create_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__create_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__create_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__create_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__create_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__create_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__create_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__create_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__create_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__create_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__send_date
+msgid "Date of sending"
+msgstr "Date d'envoi"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__declined
+msgid "Declined"
+msgstr "Refusée"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_company__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_partner__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_client__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_owner_mixin__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid "Download of the PDF: HTTP %s"
+msgstr "Téléchargement du PDF : HTTP %s"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_event__processing_result__duplicate
+msgid "Duplicate (ignored)"
+msgstr "Doublon (ignoré)"
+
+#. module: sign_esignatures_com
+#: model:ir.model.constraint,message:sign_esignatures_com.constraint_sign_esignatures_template_field_placeholder_uniq
+msgid "Each placeholder can only appear once in a template."
+msgstr "Chaque variable ne peut figurer qu'une fois dans un modèle."
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.res_company_view_form
+msgid "Electronic signature"
+msgstr "Signature électronique"
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_sign_esignatures_envelope
+msgid "Electronic signature envelope"
+msgstr "Enveloppe de signature électronique"
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_sign_esignatures_event
+msgid "Electronic signature event (append-only log)"
+msgstr "Évènement de signature électronique (journal en ajout seul)"
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_sign_esignatures_attempt
+msgid "Electronic signature send attempt"
+msgstr "Tentative d'envoi en signature électronique"
+
+#. module: sign_esignatures_com
+#: model:ir.actions.server,name:sign_esignatures_com.ir_cron_archive_signed_documents_ir_actions_server
+msgid "Electronic signature: archive signed documents"
+msgstr "Signature électronique : archiver les documents signés"
+
+#. module: sign_esignatures_com
+#: model:ir.actions.server,name:sign_esignatures_com.ir_cron_reconcile_envelopes_ir_actions_server
+msgid "Electronic signature: check open envelopes"
+msgstr "Signature électronique : vérifier les enveloppes en cours"
+
+#. module: sign_esignatures_com
+#: model:res.groups,name:sign_esignatures_com.group_esignature_manager
+msgid "Electronic signature: manage"
+msgstr "Signature électronique : gestion"
+
+#. module: sign_esignatures_com
+#: model:res.groups,name:sign_esignatures_com.group_esignature_sender
+msgid "Electronic signature: send"
+msgstr "Signature électronique : envoi"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__envelope_id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__envelope_id
+msgid "Envelope"
+msgstr "Enveloppe"
+
+#. module: sign_esignatures_com
+#: model:ir.ui.menu,name:sign_esignatures_com.menu_sign_esignatures_envelope
+msgid "Envelopes"
+msgstr "Enveloppes"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_attempt__result__error
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__error
+msgid "Error"
+msgstr "Erreur"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__error_message
+msgid "Error Message"
+msgstr "Message d'erreur"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_partner__esignature_envelope_count
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_users__esignature_envelope_count
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_owner_mixin__esignature_envelope_count
+msgid "Esignature Envelope Count"
+msgstr "Nombre d'enveloppes de signature"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__event_ids
+msgid "Event"
+msgstr "Évènement"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__event_count
+msgid "Event Count"
+msgstr "Nombre d'évènements"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__external_event_id
+msgid "Event ID"
+msgstr "Identifiant de l'évènement"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Event log"
+msgstr "Journal des évènements"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__external_event_type
+msgid "Event type"
+msgstr "Type d'évènement"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Events"
+msgstr "Évènements"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__total_signers_expected
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__total_signers_expected
+msgid "Expected signatures"
+msgstr "Signatures attendues"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__expired
+msgid "Expired"
+msgstr "Expirée"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__field_ids
+msgid "Fields to fill"
+msgstr "Variables à remplir"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__source
+msgid "Filled with"
+msgstr "Rempli avec"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__signed_document_id
+msgid ""
+"Final PDF, downloaded and kept in Odoo as soon as the contract is signed: "
+"the provider's download link is temporary."
+msgstr "PDF final, téléchargé et conservé dans Odoo dès la signature du contrat : le lien du prestataire est temporaire."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__fixed
+msgid "Fixed text"
+msgstr "Texte fixe"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône Font Awesome, par exemple fa-tasks"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__http_status_code
+msgid "HTTP status"
+msgstr "Code HTTP"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__document_fingerprint
+msgid "Hash of the creation request, not of the signed PDF."
+msgstr "Empreinte de la demande de création, et non du PDF signé."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_company__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_partner__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_client__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_owner_mixin__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône signalant une activité en exception."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_template__provider_template_id
+msgid "Identifier of the template at eSignatures.com."
+msgstr "Identifiant du modèle chez eSignatures.com."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages n'ont pas été remis."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_is_follower
+msgid "Is Follower"
+msgstr "Est abonné"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_template_field__placeholder_key
+msgid "Key of the placeholder in the eSignatures.com template."
+msgstr "Clé de la variable dans le modèle eSignatures.com."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__last_error
+msgid "Last Error"
+msgstr "Dernière erreur"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__write_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__write_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__write_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__write_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__write_uid
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__write_uid
+msgid "Last Updated by"
+msgstr "Dernière modification par"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__write_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__write_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__write_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__write_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__write_date
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__write_date
+msgid "Last Updated on"
+msgstr "Dernière modification le"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__last_viewed_at
+msgid "Last viewed"
+msgstr "Dernière consultation"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__sign_page_url
+msgid "Link of the external signer, to send it again by hand if needed."
+msgstr "Lien du signataire externe, à renvoyer à la main si besoin."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_event__processing_result__logged_only_terminal
+msgid "Logged only (envelope closed)"
+msgstr "Seulement journalisé (enveloppe close)"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur de remise du message"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Message received: %(text)s"
+msgstr "Message reçu : %(text)s"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid "Missing values for this template: %(fields)s"
+msgstr "Valeurs manquantes pour ce modèle : %(fields)s"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__signer_phone
+msgid "Mobile in international format for SMS."
+msgstr "Mobile au format international pour les SMS."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "New"
+msgstr "Nouveau"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__mapped_state
+msgid "New state"
+msgstr "Nouvel état"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Évènement d'agenda de la prochaine activité"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Échéance de la prochaine activité"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de la prochaine activité"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type de la prochaine activité"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "No contract ID is known for this envelope."
+msgstr "Aucun identifiant de contrat connu pour cette enveloppe."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid ""
+"No contract ID known: only marked here. Check at eSignatures.com that no "
+"contract can still be signed."
+msgstr "Aucun identifiant de contrat connu : enveloppe seulement marquée ici. Vérifiez chez eSignatures.com qu'aucun contrat ne peut encore être signé."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages demandant une action"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages non remis"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__occurred_at_provider
+msgid "Occurred"
+msgstr "Survenu le"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Only a draft envelope can be sent."
+msgstr "Seule une enveloppe en brouillon peut être envoyée."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Only a signed envelope can be archived."
+msgstr "Seule une enveloppe signée peut être archivée."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__signer_address
+msgid "Only needed by templates that show it."
+msgstr "Nécessaire seulement aux modèles qui l'affichent."
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Our side"
+msgstr "De notre côté"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__association_signer_name
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__association_signer_name
+msgid "Our signatory"
+msgstr "Notre signataire"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid ""
+"Our signatory is missing: fill it in here, or set it once on the company."
+msgstr "Notre signataire manque : renseignez-le ici, ou une fois pour toutes sur la société."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__association_signer_email
+msgid "Our signatory's e-mail"
+msgstr "E-mail de notre signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__partially_signed
+msgid "Partially signed"
+msgstr "Partiellement signée"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_res_company__esignature_signer_id
+msgid "Person who signs for the company. Proposed on new envelopes."
+msgstr "Personne qui signe pour la société. Proposée sur les nouvelles enveloppes."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_company__esignature_place
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__signature_place
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__signature_place
+msgid "Place of signature"
+msgstr "Lieu de signature"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__placeholder_key
+msgid "Placeholder"
+msgstr "Variable"
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_sign_esignatures_template_field
+msgid "Placeholder of an eSignatures.com template"
+msgstr "Variable d'un modèle eSignatures.com"
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_sign_esignatures_send_wizard
+msgid "Prepare an electronic signature envelope"
+msgstr "Préparer une enveloppe de signature électronique"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__processing_result
+msgid "Processing Result"
+msgstr "Résultat du traitement"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_res_company__esignature_place
+msgid "Proposed on new envelopes; the company's city if empty."
+msgstr "Proposé sur les nouvelles enveloppes ; à défaut, la ville de la société."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Provider error code: %(error_code)s"
+msgstr "Code d'erreur du prestataire : %(error_code)s"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__raw_payload
+msgid "Raw Payload"
+msgstr "Contenu brut"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__received_at
+msgid "Received At"
+msgstr "Reçu le"
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_sign_esignatures_owner_mixin
+msgid "Records sent for electronic signature"
+msgstr "Enregistrements envoyés en signature électronique"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_event__processing_result__rejected
+msgid "Rejected (wrong state)"
+msgstr "Rejeté (état incompatible)"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_owner_mixin.py:0
+msgid "Request an electronic signature"
+msgstr "Demander une signature électronique"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__document_fingerprint
+msgid "Request fingerprint"
+msgstr "Empreinte de la demande"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.res_partner_view_form
+msgid "Request signature"
+msgstr "Demander une signature"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__requested_at
+msgid "Requested At"
+msgstr "Demandé le"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__requested_by_id
+msgid "Requested by"
+msgstr "Demandé par"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Requested number: %(mobile)s"
+msgstr "Numéro demandé : %(mobile)s"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__required
+msgid "Required"
+msgstr "Obligatoire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__responded_at
+msgid "Responded At"
+msgstr "Réponse le"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__activity_user_id
+msgid "Responsible User"
+msgstr "Responsable"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__result
+msgid "Result"
+msgstr "Résultat"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Retry archiving"
+msgstr "Réessayer l'archivage"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__sms_code_required
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__sms_code_required
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__sms_code_required
+msgid "SMS code required"
+msgstr "Code SMS obligatoire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__sms_code
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__sms_code
+msgid "SMS verification code"
+msgstr "Code de vérification par SMS"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Send"
+msgstr "Envoyer"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Send attempts"
+msgstr "Tentatives d'envoi"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Sending for signature failed"
+msgstr "L'envoi en signature a échoué"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid ""
+"Sending or checking by SMS needs the signer's mobile in international format"
+" (+33…)."
+msgstr "Pour envoyer ou vérifier par SMS, le mobile du signataire doit être au format international (+33…)."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__sent
+msgid "Sent"
+msgstr "Envoyée"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_attempt__created_by_id
+msgid "Sent by"
+msgstr "Envoyé par"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_company__esignature_signer_id
+msgid "Signatory"
+msgstr "Signataire"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/wizards/sign_esignatures_send_wizard.py:0
+msgid "Signature envelope"
+msgstr "Enveloppe de signature"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Signature envelope: %(state)s"
+msgstr "Enveloppe de signature : %(state)s"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_owner_mixin.py:0
+#: model:ir.actions.act_window,name:sign_esignatures_com.sign_esignatures_envelope_action
+msgid "Signature envelopes"
+msgstr "Enveloppes de signature"
+
+#. module: sign_esignatures_com
+#: model:ir.actions.act_window,name:sign_esignatures_com.sign_esignatures_template_action
+msgid "Signature templates"
+msgstr "Modèles de signature"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Signature: the signer asks to change the mobile number"
+msgstr "Signature : le signataire demande à changer de numéro de mobile"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Signature: the signer did not receive the message"
+msgstr "Signature : le signataire n'a pas reçu le message"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Signature: the signer replied by SMS"
+msgstr "Signature : le signataire a répondu par SMS"
+
+#. module: sign_esignatures_com
+#: model:ir.ui.menu,name:sign_esignatures_com.menu_sign_esignatures_root
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.res_partner_view_form
+msgid "Signatures"
+msgstr "Signatures"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__signed_count
+msgid "Signatures received"
+msgstr "Signatures reçues"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__signed
+msgid "Signed"
+msgstr "Signée"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__signed_document_id
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Signed document"
+msgstr "Document signé"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Signed document downloaded and archived in Odoo."
+msgstr "Document signé téléchargé et archivé dans Odoo."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__signer_address
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__signer_address
+msgid "Signer Address"
+msgstr "Adresse du signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__signer_name
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__signer_name
+msgid "Signer Name"
+msgstr "Nom du signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__signer_phone
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__signer_phone
+msgid "Signer Phone"
+msgstr "Téléphone du signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__signer_address
+msgid "Signer address"
+msgstr "Adresse du signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__signer_email
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_event__signer_email
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__signer_email
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__signer_email
+msgid "Signer e-mail"
+msgstr "E-mail du signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__signer_name
+msgid "Signer name"
+msgstr "Nom du signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_template_field__source__signer_phone
+msgid "Signer phone"
+msgstr "Téléphone du signataire"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__sign_page_url
+msgid "Signing page"
+msgstr "Page de signature"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__res_id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__res_id
+msgid "Source ID"
+msgstr "ID de la source"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__res_model
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__res_model
+msgid "Source model"
+msgstr "Modèle source"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__record_ref
+msgid "Source record"
+msgstr "Enregistrement source"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__state
+msgid "State"
+msgstr "État"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Statut selon les activités\nEn retard : échéance dépassée\nAujourd'hui : activité à faire aujourd'hui\nPlanifiée : activités à venir."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__submitted
+msgid "Submitted"
+msgstr "Soumise"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_attempt__result__success
+msgid "Success"
+msgstr "Succès"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Technical trace"
+msgstr "Trace technique"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_envelope__template_id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_send_wizard__template_id
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__template_id
+msgid "Template"
+msgstr "Modèle"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template__provider_template_id
+msgid "Template ID"
+msgstr "Identifiant du modèle"
+
+#. module: sign_esignatures_com
+#: model:ir.ui.menu,name:sign_esignatures_com.menu_sign_esignatures_template
+msgid "Templates"
+msgstr "Modèles"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_sign_esignatures_template_field__fixed_value
+msgid "Text"
+msgstr "Texte"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid ""
+"The contract was not withdrawn at eSignatures.com: the signing link is still valid.\n"
+"\n"
+"%(error)s"
+msgstr "Le contrat n'a pas été retiré chez eSignatures.com : le lien de signature reste valide.\n\n%(error)s"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid ""
+"The contract will be withdrawn at eSignatures.com and its signing link will "
+"stop working. This cannot be undone."
+msgstr "Le contrat sera retiré chez eSignatures.com et son lien de signature cessera de fonctionner. Action définitive."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid "The eSignatures.com API token is missing."
+msgstr "Le jeton d'API eSignatures.com est absent."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_template_field__required
+msgid "The envelope is not sent if this value is empty."
+msgstr "L'enveloppe n'est pas envoyée si cette valeur est vide."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid "The signed PDF is not available yet."
+msgstr "Le PDF signé n'est pas encore disponible."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__sms_code_required
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_send_wizard__sms_code_required
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_template__sms_code_required
+msgid "The signer always has to type a code received by SMS before signing."
+msgstr "Le signataire doit toujours saisir un code reçu par SMS avant de signer."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__sms_code
+msgid ""
+"The signer receives the link by e-mail and has to type a code received by "
+"SMS. eSignatures.com may charge each SMS."
+msgstr "Le signataire reçoit le lien par e-mail et doit saisir un code reçu par SMS. eSignatures.com peut facturer chaque SMS."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "The signer's name and e-mail are required."
+msgstr "Le nom et l'e-mail du signataire sont obligatoires."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "This envelope is already closed."
+msgstr "Cette enveloppe est déjà close."
+
+#. module: sign_esignatures_com
+#: model:ir.model.constraint,message:sign_esignatures_com.constraint_sign_esignatures_event_envelope_external_event_uniq
+msgid "This event has already been received for this envelope."
+msgstr "Cet évènement a déjà été reçu pour cette enveloppe."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_sign_esignatures_envelope__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type de l'activité en exception sur l'enregistrement."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Type received: %(event_type)s. Nothing was changed."
+msgstr "Type reçu : %(event_type)s. Rien n'a été modifié."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "Unknown error."
+msgstr "Erreur inconnue."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_event__processing_result__unmapped_unknown
+msgid "Unknown event type"
+msgstr "Type d'évènement inconnu"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "Unknown signature event received"
+msgstr "Évènement de signature inconnu reçu"
+
+#. module: sign_esignatures_com
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com.sign_esignatures_envelope_view_form
+msgid "Withdraw"
+msgstr "Retirer"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid "Withdrawal not confirmed: %s"
+msgstr "Retrait non confirmé : %s"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields.selection,name:sign_esignatures_com.selection__sign_esignatures_envelope__state__withdrawn
+msgid "Withdrawn"
+msgstr "Retirée"
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_sign_esignatures_client
+msgid "eSignatures.com API client"
+msgstr "Client de l'API eSignatures.com"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid "eSignatures.com did not answer in JSON."
+msgstr "eSignatures.com n'a pas répondu en JSON."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_client.py:0
+msgid ""
+"eSignatures.com is not configured: api_token is missing from "
+"[sign_esignatures_com] in the Odoo configuration file."
+msgstr "eSignatures.com n'est pas configuré : api_token manque dans [sign_esignatures_com] du fichier de configuration d'Odoo."
+
+#. module: sign_esignatures_com
+#: model:ir.model,name:sign_esignatures_com.model_sign_esignatures_template
+msgid "eSignatures.com template"
+msgstr "Modèle eSignatures.com"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "envelope_id"
+msgstr ""
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_owner_mixin.py:0
+msgid "res_model"
+msgstr ""
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_event.py:0
+msgid "unknown"
+msgstr "inconnu"
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "A new envelope can only be a draft."
+msgstr "Une nouvelle enveloppe est toujours un brouillon."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "The progress of a signature is only recorded by the workflow."
+msgstr "L'avancement d'une signature n'est enregistré que par le module."
+
+#. module: sign_esignatures_com
+#. odoo-python
+#: code:addons/sign_esignatures_com/models/sign_esignatures_envelope.py:0
+msgid "What was sent for signature cannot be changed afterwards."
+msgstr "Ce qui a été envoyé à signer ne peut plus être modifié."
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,field_description:sign_esignatures_com.field_res_company__esignature_payload_retention_months
+msgid "Keep received messages (months)"
+msgstr "Conservation des messages reçus (mois)"
+
+#. module: sign_esignatures_com
+#: model:ir.model.fields,help:sign_esignatures_com.field_res_company__esignature_payload_retention_months
+msgid "Messages received from eSignatures.com are erased from the event log after this many months; the events themselves stay. 0 keeps the messages."
+msgstr "Les messages reçus d'eSignatures.com sont effacés du journal des évènements après ce nombre de mois ; les évènements restent. 0 conserve les messages."
+
+#. module: sign_esignatures_com
+#: model:ir.model.constraint,message:sign_esignatures_com.constraint_res_company_esignature_payload_retention_positive
+msgid "The retention of received messages cannot be negative."
+msgstr "La durée de conservation des messages reçus ne peut pas être négative."

@@ -65,6 +65,10 @@ ne sont jamais transmises.
 3. **Le courrier entrant** : **Paramètres > Technique > Serveurs de messagerie entrants > Nouveau**
    (IMAP ou POP), puis **Tester & confirmer**. Odoo relève ensuite la boîte toutes les cinq minutes ;
    **Récupérer maintenant** le fait tout de suite.
+
+   > **Préférez IMAP** (non essayé ici). Quand le traitement d'un courriel échoue, Odoo le marque
+   > comme lu en IMAP, mais le **supprime** de la boîte en POP : il est alors perdu.
+
 4. **L'adresse de recrutement** : **Paramètres > Technique > Alias > Nouveau** : nom `recrutement`,
    **Modèle concerné** : **Candidat**. Chez votre fournisseur, les messages envoyés à cette adresse
    doivent arriver dans la boîte relevée.

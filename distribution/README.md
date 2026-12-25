@@ -19,7 +19,11 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
   lequel aucun réglage ne s'enregistre sur une base française neuve ;
 - le rôle [« Trésorier »](modules/account_group_treasurer/) et les modèles de
   [bilan et de compte de résultat associatifs](modules/l10n_fr_association_mis_report/) (**non validés
-  par un expert-comptable**) ;
+  par un expert-comptable**), [tout préparés](modules/l10n_fr_association_mis_report_instance/readme/DESCRIPTION.md)
+  pour l'année en cours et la précédente ;
+- la [lecture des relevés XLSX corrigée](modules/account_statement_import_xlsx_cells/readme/DESCRIPTION.md) ;
+- la [signature électronique par eSignatures.com](modules/sign_esignatures_com/readme/DESCRIPTION.md),
+  service payant à configurer, en plus de la signature libre `sign_oca` ;
 - deux modules de messagerie écrits par La Famille Maghen ;
 - cinq modules de recrutement : une [référence sur chaque offre](modules/hr_recruitment_mail_reference/readme/DESCRIPTION.md),
   le [tri des candidatures reçues par courriel](modules/hr_recruitment_mail_triage/readme/DESCRIPTION.md),

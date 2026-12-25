@@ -1,0 +1,60 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sign_esignatures_com_hr_recruitment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: sign_esignatures_com_hr_recruitment
+#: model:ir.model,name:sign_esignatures_com_hr_recruitment.model_hr_applicant
+msgid "Applicant"
+msgstr ""
+
+#. module: sign_esignatures_com_hr_recruitment
+#. odoo-python
+#: code:addons/sign_esignatures_com_hr_recruitment/models/sign_esignatures_envelope.py:0
+msgid "Application"
+msgstr "Candidature"
+
+#. module: sign_esignatures_com_hr_recruitment
+#: model:ir.model.fields,field_description:sign_esignatures_com_hr_recruitment.field_hr_applicant__display_name
+#: model:ir.model.fields,field_description:sign_esignatures_com_hr_recruitment.field_sign_esignatures_envelope__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: sign_esignatures_com_hr_recruitment
+#: model:ir.model,name:sign_esignatures_com_hr_recruitment.model_sign_esignatures_envelope
+msgid "Electronic signature envelope"
+msgstr "Enveloppe de signature électronique"
+
+#. module: sign_esignatures_com_hr_recruitment
+#: model:ir.model.fields,field_description:sign_esignatures_com_hr_recruitment.field_hr_applicant__esignature_envelope_count
+msgid "Esignature Envelope Count"
+msgstr "Nombre d'enveloppes de signature"
+
+#. module: sign_esignatures_com_hr_recruitment
+#: model:ir.model.fields,field_description:sign_esignatures_com_hr_recruitment.field_hr_applicant__id
+#: model:ir.model.fields,field_description:sign_esignatures_com_hr_recruitment.field_sign_esignatures_envelope__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sign_esignatures_com_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com_hr_recruitment.hr_applicant_view_form
+msgid "Request signature"
+msgstr "Demander une signature"
+
+#. module: sign_esignatures_com_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:sign_esignatures_com_hr_recruitment.hr_applicant_view_form
+msgid "Signatures"
+msgstr "Signatures"

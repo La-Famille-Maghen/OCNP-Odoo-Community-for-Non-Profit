@@ -31,6 +31,9 @@ jobs:
           $C run --rm --no-deps -T odoo odoo -d tests_ocnp -i "$M" --test-enable --test-tags "/${M//,/,/}" --stop-after-init 2>&1 | tee tests.log
           # Exige au moins un test joué : une étiquette mal écrite n'en lancerait aucun sans erreur.
           grep -E "0 failed, 0 error\(s\) of [1-9][0-9]* tests" tests.log
+      - name: Script d'installation d'essai (celui du guide)
+        # Le script ne rend la main avec succès que si la page de connexion répond.
+        run: python3 distribution/installer_essai.py --demo --remplacer
       - if: always()
         uses: actions/upload-artifact@v4
         with:

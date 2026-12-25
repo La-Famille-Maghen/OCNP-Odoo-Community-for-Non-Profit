@@ -195,7 +195,9 @@ La première sortie est prévue au premier trimestre 2027, sous réserve des val
 
 ### Le projet n'est pas encore prêt à être installé
 
-À ce stade, le dépôt ne contient pas encore une distribution complète, stable et accompagnée d'une procédure d'installation. Les instructions d'installation seront ajoutées lorsque les composants, dépendances et procédures auront été vérifiés.
+À ce stade, le dépôt ne contient pas encore une distribution complète, stable et accompagnée d'une procédure d'installation pour un usage réel. Celle-ci sera ajoutée lorsque les composants, dépendances et procédures auront été vérifiés.
+
+**Pour l'essayer sur votre ordinateur**, avec des données d'exemple : [guide d'installation d'essai](./docs/guides/installation.md).
 
 Des [guides d'utilisation](./docs/guides/README.md) montrent déjà, à l'écran, onze tâches courantes
 d'une association.

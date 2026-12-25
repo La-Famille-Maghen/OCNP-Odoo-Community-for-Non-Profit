@@ -40,6 +40,10 @@ l'instant.
 
 ## Essayer
 
+Pour simplement découvrir OCNP, suivez le [guide d'installation d'essai](../docs/guides/installation.md) :
+[`installer_essai.py`](installer_essai.py) crée la base sans jouer les tests, et n'efface jamais une
+base existante sans qu'on le lui demande. Ce qui suit sert à **tester** les modules.
+
 Il faut Docker avec Compose, Git et Python 3.
 
 ```sh
@@ -49,7 +53,8 @@ python distribution/tester_installation.py    # un module à la fois, puis tous 
 
 Pour découvrir OCNP avec une base qui n'est pas vide, ajoutez `--demo` à la seconde commande.
 
-Le test laisse une base `ocnp_complet`, en français, avec tous les modules. Pour l'ouvrir :
+Le test laisse une base `ocnp_complet`, en français, avec tous les modules. **Le relancer efface
+cette base sans prévenir**, avec tout ce qui y a été saisi. Pour l'ouvrir :
 
 ```sh
 docker compose -f distribution/compose.yaml up -d

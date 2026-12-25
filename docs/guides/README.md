@@ -12,6 +12,8 @@ association, pas à pas.
 Les captures montrent l'association d'exemple : la fiche publique de La Famille Maghen, avec des
 personnes et des montants inventés.
 
+Pas encore installé ? [Essayer OCNP sur votre ordinateur](installation.md).
+
 ## Les guides
 
 | Je veux… | Guide | Menu |

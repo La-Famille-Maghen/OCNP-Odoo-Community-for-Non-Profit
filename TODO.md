@@ -113,7 +113,8 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)
 - [ ] Rejouer les guides avec un compte par rôle : fait pour le trésorier (banque et comptes), reste
       les autres rôles, une fois définis
-- [ ] Guide d'installation
+- [x] [Guide d'installation d'essai](docs/guides/installation.md) (25/12/2026)
+- [ ] Guide d'installation pour un usage réel : sauvegardes, restauration, mises à jour, chiffrement
 
 ## Idées proposées (à arbitrer)
 

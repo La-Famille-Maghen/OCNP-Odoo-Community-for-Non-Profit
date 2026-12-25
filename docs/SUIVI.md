@@ -105,3 +105,8 @@
   signes sont inversés, sans aucun message.
 - Un CSV ou un TXT sans colonne de numéro d'opération, importé deux fois, double les lignes. La
   fenêtre d'import annonce le XLSX, que le module retenu ne lit pas (« Unsupported sheet type »).
+- Juste après `docker compose up`, Odoo n'écoute pas encore : la première requête échoue aussitôt.
+  `installer_essai.py` attend donc que la page de connexion réponde avant d'annoncer la base prête.
+- Un ordinateur en veille suspend Docker : une page qui met plusieurs minutes à répondre, pour
+  quelques secondes de calcul, peut ne venir que de là.
+- `tester_installation.py` efface la base `ocnp_complet` à chaque essai, sans rien demander.

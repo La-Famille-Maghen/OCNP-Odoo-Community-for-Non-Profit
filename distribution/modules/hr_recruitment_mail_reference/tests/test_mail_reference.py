@@ -81,5 +81,23 @@ class TestMailReference(TransactionCase):
         self.assertFalse(applicant.job_id)
         self.assertIn(self.to_confirm, applicant.categ_ids)
 
+    def _french_company_applies(self):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.env.company.partner_id.lang = "fr_FR"
+        self.env["hr.applicant"].message_new(
+            {"from": "someone@example.org", "subject": "Application", "body": ""},
+            custom_values={},
+        )
+
+    def test_tag_takes_the_company_language(self):
+        self.to_confirm.name = "Job position to be confirmed"
+        self._french_company_applies()
+        self.assertEqual(self.to_confirm.name, "Poste à confirmer")
+
+    def test_renamed_tag_keeps_its_name(self):
+        self.to_confirm.name = "[TEST] To sort"
+        self._french_company_applies()
+        self.assertEqual(self.to_confirm.name, "[TEST] To sort")
+
     def test_reference_is_not_copied_with_the_job_position(self):
         self.assertFalse(self.job_volunteer.copy().reference_code)

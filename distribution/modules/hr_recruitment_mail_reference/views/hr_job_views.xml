@@ -5,9 +5,9 @@
         <field name="model">hr.job</field>
         <field name="inherit_id" ref="hr_recruitment.hr_job_survey" />
         <field name="arch" type="xml">
-            <field name="name" position="after">
+            <group name="job_posting" position="inside">
                 <field name="reference_code" placeholder="e.g. VOLUNTEER-CLOUD-26" />
-            </field>
+            </group>
         </field>
     </record>
 

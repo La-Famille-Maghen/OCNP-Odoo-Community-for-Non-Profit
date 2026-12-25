@@ -114,10 +114,30 @@ class HrApplicant(models.Model):
         value = self.env["ir.config_parameter"].sudo().get_param(key) or ""
         return [item.strip().lower() for item in value.split(",") if item.strip()]
 
-    def _add_triage_category(self, xmlid):
+    def _get_tag_env(self):
+        """Environment in the company's language, for names shared by all."""
+        return self.with_context(lang=self.env.company.partner_id.lang).env
+
+    def _add_triage_category(self, xmlid, original, translated):
+        """Add one of our tags to the application.
+
+        Tag names cannot be translated in Odoo: ours takes the company's
+        language the first time it is used. A tag renamed by hand keeps its
+        name.
+
+        :param original: the name the tag was created with.
+        :param translated: that name in the company's language.
+        """
         category = self.env.ref(xmlid, raise_if_not_found=False)
-        if category:
-            self.categ_ids = [(4, category.id)]
+        if not category:
+            return
+        if (
+            category.name == original
+            and translated != original
+            and not category.search_count([("name", "=", translated)])
+        ):
+            category.sudo().name = translated
+        self.categ_ids = [(4, category.id)]
 
     def _maybe_send_acknowledgement(self, message=None):
         """Send the acknowledgement of receipt, once, if the application is one.
@@ -206,7 +226,11 @@ class HrApplicant(models.Model):
     def _flag_not_an_application(self, reason):
         self.ensure_one()
         env = self._get_triage_env()
-        self._add_triage_category(NOT_AN_APPLICATION_XMLID)
+        self._add_triage_category(
+            NOT_AN_APPLICATION_XMLID,
+            "Probably not an application",
+            self._get_tag_env()._("Probably not an application"),
+        )
         self.message_post(
             body=Markup(
                 env._(
@@ -224,7 +248,11 @@ class HrApplicant(models.Model):
         alias: an acknowledgement would come back to us."""
         self.ensure_one()
         env = self._get_triage_env()
-        self._add_triage_category(RELAYED_XMLID)
+        self._add_triage_category(
+            RELAYED_XMLID,
+            "Sender hidden by a relay",
+            self._get_tag_env()._("Sender hidden by a relay"),
+        )
         self.message_post(
             body=Markup(
                 env._(
@@ -252,7 +280,11 @@ class HrApplicant(models.Model):
         old_name, old_email = self.partner_name, self.email_from
         self.write({"partner_name": name, "email_from": email})
         env = self._get_triage_env()
-        self._add_triage_category(RECOVERED_XMLID)
+        self._add_triage_category(
+            RECOVERED_XMLID,
+            "Identity read in a relayed e-mail",
+            self._get_tag_env()._("Identity read in a relayed e-mail"),
+        )
         self.message_post(
             body=Markup(
                 env._(

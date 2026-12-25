@@ -102,6 +102,16 @@ class TestMailTriage(TransactionCase):
         self.assertIn(self.not_an_application, applicant.categ_ids)
         self.assertIn("no PDF attached", self._last_note(applicant))
 
+    def test_tag_takes_the_company_language(self):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.env.company.partner_id.lang = "fr_FR"
+        self.not_an_application.name = "Probably not an application"
+        applicant = self._incoming("newsletter@example.org")
+        self._post_email(applicant, "Your weekly news", attachments=[])
+        self.assertEqual(
+            self.not_an_application.name, "Probablement pas une candidature"
+        )
+
     def test_our_own_notification_is_flagged(self):
         for domain in ("ours.example.com", "legacy.example.com"):
             with self.subTest(domain):

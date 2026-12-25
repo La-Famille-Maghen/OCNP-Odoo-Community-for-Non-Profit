@@ -141,3 +141,21 @@ msgstr "l'expéditeur est l'une de nos adresses d'envoi (%s)"
 #: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
 msgid "the subject is that of our acknowledgement of receipt"
 msgstr "le sujet est celui de notre accusé de réception"
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "Probably not an application"
+msgstr "Probablement pas une candidature"
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "Sender hidden by a relay"
+msgstr "Expéditeur masqué par un relais"
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "Identity read in a relayed e-mail"
+msgstr "Identité lue dans un courriel relayé"

@@ -95,3 +95,9 @@ msgstr "Ce code de référence est déjà utilisé par une autre offre."
 #: model_terms:ir.ui.view,arch_db:hr_recruitment_mail_reference.hr_job_survey_inherit
 msgid "e.g. VOLUNTEER-CLOUD-26"
 msgstr "ex. BENEVOLE-CLOUD-26"
+
+#. module: hr_recruitment_mail_reference
+#. odoo-python
+#: code:addons/hr_recruitment_mail_reference/models/hr_applicant.py:0
+msgid "Job position to be confirmed"
+msgstr "Poste à confirmer"

@@ -13,8 +13,8 @@ réception.
 ### 1. Les postes et leur référence
 
 1. Ouvrez **Recrutement**, cliquez sur **Nouveau** et nommez le poste.
-2. Sur la carte du poste, cliquez sur **Configurer**. À droite du nom, un champ sans libellé (texte
-   grisé « ex. BENEVOLE-CLOUD-26 ») reçoit la référence, par exemple `BENEVOLE-SECRETARIAT-26`.
+2. Sur la carte du poste, cliquez sur **Configurer**, puis saisissez la **Référence** dans l'onglet
+   **Détails**, par exemple `BENEVOLE-SECRETARIAT-26`.
 3. Dans votre annonce, demandez de citer cette référence dans l'objet du courriel.
 
 ### 2. Retirer le message automatique de la première étape
@@ -41,13 +41,13 @@ Une réponse à cet accusé part vers l'adresse de courriel de la société : su
 ### 4. Les candidatures envoyées à l'assistance
 
 Certaines personnes écrivent à l'adresse de l'assistance. Un ticket qui porte un PDF et des mots de
-candidature devient une candidature. Les mots prévus au départ sont **en anglais** : ajoutez, dans
-les paramètres système, la clé `hr_recruitment_helpdesk_mgmt.application_keywords` avec par exemple
-la valeur :
+candidature devient une candidature. La liste de ces mots suit la langue de la société. En
+français : « candidature », « postuler », « CV », « lettre de motivation », « demande de stage »,
+« alternance », « offre d'emploi », « devenir bénévole », « mission de bénévolat », entre autres.
 
-```text
-candidature, cv, curriculum vitae, stage, alternance, bénévolat, bénévole, postuler
-```
+Pour la changer, ajoutez dans les paramètres système la clé
+`hr_recruitment_helpdesk_mgmt.application_keywords`, avec vos mots séparés par des virgules : ils
+remplacent alors la liste prévue.
 
 Pour qu'une équipe garde tous ses messages, cochez **Jamais transmis au recrutement** sur sa fiche
 (**Assistance > Configuration > Les équipes**). Les équipes dont l'adresse est `dpo` ou `privacy`
@@ -76,15 +76,15 @@ ne sont jamais transmises.
 
    ![Liste des candidatures avec leurs étiquettes](img/candidatures-liste.webp)
 
-2. Regardez les étiquettes (elles sont en anglais) :
+2. Regardez les étiquettes :
 
    | Étiquette | Ce que cela veut dire | Que faire |
    |---|---|---|
-   | Job position to be confirmed | aucun poste reconnu | choisissez le **Poste** sur la fiche, puis retirez l'étiquette |
-   | Probably not an application | pas de PDF, message automatique ou retour de votre propre accusé | vérifiez, puis supprimez à la main si besoin : rien n'est supprimé d'office |
-   | Forwarded from helpdesk | arrivée par l'assistance, le ticket est archivé | traitez-la comme les autres |
-   | Sender hidden by a relay | un intermédiaire, par exemple un site d'annonces, masque l'expéditeur : pas d'accusé | cherchez l'adresse dans le message |
-   | Identity read in a relayed e-mail | nom et adresse lus dans le message relayé (option) | vérifiez-les |
+   | Poste à confirmer | aucun poste reconnu | choisissez le **Poste** sur la fiche, puis retirez l'étiquette |
+   | Probablement pas une candidature | pas de PDF, message automatique ou retour de votre propre accusé | vérifiez, puis supprimez à la main si besoin : rien n'est supprimé d'office |
+   | Venue de l'assistance | arrivée par l'assistance, le ticket est archivé | traitez-la comme les autres |
+   | Expéditeur masqué par un relais | un intermédiaire, par exemple un site d'annonces, masque l'expéditeur : pas d'accusé | cherchez l'adresse dans le message |
+   | Identité lue dans un courriel relayé | nom et adresse lus dans le message relayé (option) | vérifiez-les |
 
    Les deux dernières n'ont pas été essayées à l'écran. Vous pouvez renommer les étiquettes dans
    **Recrutement > Configuration > Étiquettes**.

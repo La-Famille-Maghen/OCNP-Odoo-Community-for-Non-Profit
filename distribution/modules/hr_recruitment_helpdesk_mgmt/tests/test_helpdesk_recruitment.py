@@ -206,3 +206,27 @@ class TestHelpdeskRecruitment(TransactionCase):
             "Documents", _BODY, email='"Us" <notifications@ours.example.com>'
         )
         self._assert_stays(ticket)
+
+    def _french_company_receives(self, body):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.env.company.partner_id.lang = "fr_FR"
+        ticket = self._new_ticket("Bonjour", body)
+        self._post(ticket, body, "Bonjour")
+        return ticket
+
+    def test_default_words_follow_the_company_language(self):
+        self._french_company_receives("Je voudrais devenir bénévole, voir mon CV.")
+        self.assertTrue(self._applicants())
+
+    def test_french_summary_is_not_taken_for_a_resume(self):
+        ticket = self._french_company_receives("Voici le résumé de la réunion.")
+        self.assertFalse(self._applicants())
+        self.assertTrue(ticket.active)
+
+    def test_only_the_address_is_kept(self):
+        ticket = self._new_ticket(
+            "Job application", _BODY, email='"Alex" <%s>' % _EMAIL
+        )
+        self._post(ticket)
+        # The search is on the bare address: a formatted one would find nothing.
+        self.assertEqual(self._applicants().email_from, _EMAIL)

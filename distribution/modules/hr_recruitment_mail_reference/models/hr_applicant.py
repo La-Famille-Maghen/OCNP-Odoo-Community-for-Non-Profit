@@ -27,6 +27,18 @@ class HrApplicant(models.Model):
             applicant._log_reference_match(match)
         return applicant
 
+    def _name_tag_in_company_language(self, category):
+        """Tag names cannot be translated in Odoo: give ours the company's
+        language the first time it is used. A tag renamed by hand keeps its
+        name."""
+        original = "Job position to be confirmed"
+        env = self.with_context(lang=self.env.company.partner_id.lang).env
+        name = env._("Job position to be confirmed")
+        if category.name != original or name == original:
+            return
+        if not category.search_count([("name", "=", name)]):
+            category.sudo().name = name
+
     def _log_reference_match(self, match):
         """Leave a note telling why the application was linked, or not."""
         self.ensure_one()
@@ -71,6 +83,7 @@ class HrApplicant(models.Model):
                 TO_CONFIRM_CATEGORY_XMLID, raise_if_not_found=False
             )
             if category:
+                self._name_tag_in_company_language(category)
                 self.categ_ids = [(4, category.id)]
         if match["scores"]:
             scores = Markup(", ").join(

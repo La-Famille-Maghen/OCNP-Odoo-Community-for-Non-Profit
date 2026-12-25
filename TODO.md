@@ -64,9 +64,8 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       (25/12/2026)
 - [ ] Candidatures : essayer avec un vrai fournisseur de courrier, puis les deux étiquettes liées
       aux intermédiaires
-- [ ] Candidatures, confort : étiquettes restées en anglais, mots de candidature par défaut en
-      anglais, champ de référence sans libellé sur la fiche du poste, champ « E-mail » qui garde le
-      nom avec l'adresse pour une candidature venue de l'assistance
+- [x] Candidatures, confort : étiquettes et mots de candidature dans la langue de la société,
+      libellé du champ de référence, adresse seule dans le champ « E-mail » (25/12/2026)
 - [ ] Avant la première version stable : faire relire par un juriste l'évaluation des CV par IA
       (information des candidats, service d'IA choisi, règlement européen sur l'IA), et choisir si
       OCNP propose un service par défaut

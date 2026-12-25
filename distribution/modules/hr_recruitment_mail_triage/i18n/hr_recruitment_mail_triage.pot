@@ -140,3 +140,21 @@ msgstr ""
 #: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
 msgid "the subject is that of our acknowledgement of receipt"
 msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "Probably not an application"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "Sender hidden by a relay"
+msgstr ""
+
+#. module: hr_recruitment_mail_triage
+#. odoo-python
+#: code:addons/hr_recruitment_mail_triage/models/hr_applicant.py:0
+msgid "Identity read in a relayed e-mail"
+msgstr ""

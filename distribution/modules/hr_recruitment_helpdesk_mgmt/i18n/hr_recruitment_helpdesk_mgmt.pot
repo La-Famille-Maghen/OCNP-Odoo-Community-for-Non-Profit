@@ -94,3 +94,15 @@ msgid ""
 "Teams whose e-mail alias is dpo or privacy are never forwarded, ticked or "
 "not."
 msgstr ""
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid "Forwarded from helpdesk"
+msgstr ""
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid "job application, applying for, cv, curriculum vitae, resume, internship, apprenticeship, job offer, recruitment, volunteering"
+msgstr ""

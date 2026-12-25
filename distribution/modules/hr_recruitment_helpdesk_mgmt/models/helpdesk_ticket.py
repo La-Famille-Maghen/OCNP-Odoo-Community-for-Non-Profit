@@ -6,7 +6,7 @@ import unicodedata
 from markupsafe import Markup
 
 from odoo import api, fields, models
-from odoo.tools import html2plaintext
+from odoo.tools import email_normalize, html2plaintext
 
 from odoo.addons.hr_recruitment_mail_triage.models.hr_applicant import (
     GATEWAY_CONTEXT_KEY,
@@ -16,15 +16,11 @@ KEYWORDS_PARAM = "hr_recruitment_helpdesk_mgmt.application_keywords"
 FORWARDED_XMLID = (
     "hr_recruitment_helpdesk_mgmt.hr_applicant_category_redirected_from_helpdesk"
 )
-DEFAULT_KEYWORDS = (
-    "job application, applying for, cv, curriculum vitae, resume, internship, "
-    "apprenticeship, job offer, recruitment, volunteering"
-)
 
 
 def _fold(text):
     """Lower case without accents, to compare words."""
-    text = unicodedata.normalize("NFKD", text or "")
+    text = unicodedata.normalize("NFKD", text or "").replace("\u2019", "'")
     return "".join(c for c in text if not unicodedata.combining(c)).casefold()
 
 
@@ -91,10 +87,20 @@ class HelpdeskTicket(models.Model):
         )
 
     @api.model
+    def _get_default_application_keywords(self):
+        """The words of the company's language, English when the module is not
+        translated into it."""
+        env = self.with_context(lang=self.env.company.partner_id.lang).env
+        return env._(
+            "job application, applying for, cv, curriculum vitae, resume, "
+            "internship, apprenticeship, job offer, recruitment, volunteering"
+        )
+
+    @api.model
     def _get_application_keywords_regex(self):
         words = (
             self.env["ir.config_parameter"].sudo().get_param(KEYWORDS_PARAM)
-            or DEFAULT_KEYWORDS
+            or self._get_default_application_keywords()
         )
         patterns = [
             r"\s+".join(re.escape(part) for part in _fold(word).split())
@@ -148,9 +154,10 @@ class HelpdeskTicket(models.Model):
         name = (self.partner_name or "").strip()
         if not name and message.email_from:
             name = message.email_from.split("<")[0].strip(' "') or message.email_from
+        email = self.partner_email or message.email_from
         values = {
             "partner_name": name,
-            "email_from": self.partner_email or message.email_from,
+            "email_from": email_normalize(email) or email,
         }
         if job:
             values.update(job._get_applicant_values())
@@ -160,7 +167,11 @@ class HelpdeskTicket(models.Model):
         )
         for attachment in self._get_ticket_pdfs():
             attachment.copy({"res_model": "hr.applicant", "res_id": applicant.id})
-        applicant._add_triage_category(FORWARDED_XMLID)
+        applicant._add_triage_category(
+            FORWARDED_XMLID,
+            "Forwarded from helpdesk",
+            applicant._get_tag_env()._("Forwarded from helpdesk"),
+        )
 
         env = self._get_recruitment_env()
         if job:

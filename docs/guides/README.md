@@ -69,9 +69,8 @@ congé payé de la société** : choisissez **Congés payés**. OCNP le remplit 
 Quelques écrans ne sont pas traduits, par exemple « Invoice address » et « Delivery address »
 (abonnements), « Browse Wiki Content » et « Security » (documents), « Other Info »
 (rapprochement), « Default » (colonne des montants du bilan et du compte de résultat) ou « No »
-(droits d'accès, pour « aucun »). Les étiquettes posées automatiquement sur les
-[candidatures](candidatures.md) sont aussi en anglais. Certains messages d'erreur s'affichent de
-même en anglais, par exemple à l'import d'un relevé.
+(droits d'accès, pour « aucun »). Certains messages d'erreur s'affichent aussi en anglais, par
+exemple à l'import d'un relevé.
 
 ---
 

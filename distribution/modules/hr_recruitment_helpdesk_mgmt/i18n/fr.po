@@ -95,3 +95,15 @@ msgid ""
 "Teams whose e-mail alias is dpo or privacy are never forwarded, ticked or "
 "not."
 msgstr "Les tickets de cette équipe restent ici même s'ils ressemblent à des candidatures. Les équipes dont l'alias est dpo ou privacy ne sont jamais transmises, cochées ou non."
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid "Forwarded from helpdesk"
+msgstr "Venue de l'assistance"
+
+#. module: hr_recruitment_helpdesk_mgmt
+#. odoo-python
+#: code:addons/hr_recruitment_helpdesk_mgmt/models/helpdesk_ticket.py:0
+msgid "job application, applying for, cv, curriculum vitae, resume, internship, apprenticeship, job offer, recruitment, volunteering"
+msgstr "candidature, postuler, cv, curriculum vitae, lettre de motivation, demande de stage, recherche de stage, convention de stage, alternance, contrat d'apprentissage, offre d'emploi, devenir bénévole, mission de bénévolat, job application, internship"

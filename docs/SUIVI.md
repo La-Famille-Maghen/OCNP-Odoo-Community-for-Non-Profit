@@ -83,3 +83,9 @@
   en cause peut appartenir à un autre onglet des paramètres que celui qu'on modifie.
 - Des scénarios joués depuis le code ne passent pas par les écrans : ils n'avaient vu aucun des
   blocages que les guides ont révélés.
+- Un rôle donné depuis `odoo shell` n'est pas signalé au serveur en marche : les menus ne changent
+  qu'après son redémarrage. Donné depuis l'écran, il agit tout de suite.
+- L'import d'un relevé est refusé tant que le numéro de compte du journal de banque n'est pas celui
+  du fichier, avec un message resté en anglais.
+- Les états `mis_builder` : leur menu demande les fonctions comptables complètes (rôle « Trésorier »),
+  et leur création demande en plus le niveau « Administrateur » de la comptabilité.

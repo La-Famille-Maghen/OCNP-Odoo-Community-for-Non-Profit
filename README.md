@@ -197,7 +197,7 @@ La première sortie est prévue au premier trimestre 2027, sous réserve des val
 
 À ce stade, le dépôt ne contient pas encore une distribution complète, stable et accompagnée d'une procédure d'installation. Les instructions d'installation seront ajoutées lorsque les composants, dépendances et procédures auront été vérifiés.
 
-Des [guides d'utilisation](./docs/guides/README.md) montrent déjà, à l'écran, neuf tâches courantes
+Des [guides d'utilisation](./docs/guides/README.md) montrent déjà, à l'écran, dix tâches courantes
 d'une association.
 
 **Pour les contributeurs :** le dossier [`distribution/`](./distribution/README.md) installe, avec Docker, les modules OCA retenus sur une base Odoo 19 vierge. C'est un outil de test, pas une installation à utiliser pour votre association.

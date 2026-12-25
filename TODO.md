@@ -1,6 +1,6 @@
 # TODO — OCNP
 
-Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
+Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
 
 ## À faire par Rostant (débloque le reste)
 
@@ -46,7 +46,12 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Faire valider ce plan par la trésorerie et un expert-comptable
 - [x] Bilan et compte de résultat associatifs (`mis_builder`) et rôle « Trésorier » : copiés depuis
       l'instance de LFM, tests joués sur base neuve (24/12/2026)
-- [ ] Faire valider le bilan et le compte de résultat par un expert-comptable, et les essayer à l'écran
+- [x] Essayer à l'écran le rôle « Trésorier », l'import d'un relevé CAMT, le bilan et le compte de
+      résultat (25/12/2026)
+- [ ] Faire valider le bilan et le compte de résultat par un expert-comptable
+- [ ] Décider si OCNP fournit le bilan et le compte de résultat tout préparés : aujourd'hui le
+      trésorier les consulte, mais seul un administrateur de la comptabilité les crée
+- [ ] Essayer l'import avec le relevé d'une vraie banque, et les formats TXT, CSV et XLSX
 - [ ] Décider si les connecteurs de signature électronique de LFM entrent dans OCNP : ils relient à un
       service tiers propriétaire
 - [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels
@@ -89,8 +94,9 @@ Dernière mise à jour : 24/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 ### 3. Ouverture
 - [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
 - [x] [Guides utilisateurs](docs/guides/README.md) des neuf parcours, joués à l'écran avec le compte
-      administrateur (24/12/2026)
-- [ ] Rejouer les guides avec un compte par rôle, une fois les rôles définis
+      administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)
+- [ ] Rejouer les guides avec un compte par rôle : fait pour le trésorier (banque et comptes), reste
+      les autres rôles, une fois définis
 - [ ] Guide d'installation
 
 ## Idées proposées (à arbitrer)

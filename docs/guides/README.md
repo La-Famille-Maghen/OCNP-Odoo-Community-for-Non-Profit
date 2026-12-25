@@ -1,11 +1,13 @@
 # Guides d'utilisation
 
-Pour les bénévoles et les membres du bureau qui découvrent OCNP : neuf tâches courantes d'une
+Pour les bénévoles et les membres du bureau qui découvrent OCNP : dix tâches courantes d'une
 association, pas à pas.
 
 > **En préparation.** OCNP n'est pas encore publié. Ces étapes ont été jouées à l'écran le
-> 24 décembre 2026, sur la base d'exemple, **avec le compte administrateur**. Les droits des autres
-> rôles (trésorier, secrétaire, bénévole) n'ont pas été essayés.
+> 24 et le 25 décembre 2026, sur la base d'exemple, le plus souvent **avec le compte administrateur**.
+> Le rapprochement bancaire, l'import d'un relevé et la consultation du bilan et du compte de résultat
+> ont été joués avec un compte qui n'a que le rôle « Trésorier ». Les droits des autres rôles
+> (secrétaire, bénévole) n'ont pas été essayés.
 
 Les captures montrent l'association d'exemple : la fiche publique de La Famille Maghen, avec des
 personnes et des montants inventés.
@@ -18,6 +20,7 @@ personnes et des montants inventés.
 | enregistrer un don | [Don](don.md) | Facturation |
 | suivre un don qui revient chaque mois | [Don régulier](don-regulier.md) | Abonnements |
 | pointer une ligne du relevé bancaire | [Rapprochement bancaire](rapprochement-bancaire.md) | Facturation |
+| sortir le bilan et le compte de résultat | [Bilan et compte de résultat](bilan-compte-de-resultat.md) | Facturation |
 | organiser une assemblée ou un atelier | [Événement](evenement.md) | Événements |
 | répartir des missions entre bénévoles | [Missions bénévoles](missions-benevoles.md) | Projet |
 | suivre un dossier de subvention | [Subvention](subvention.md) | CRM |
@@ -44,14 +47,15 @@ votre situation, demandez à la personne qui suit vos comptes.
 **Paramètres > Ventes** : cochez **Listes de prix**. Sans liste de prix, un abonnement ne peut pas
 être enregistré.
 
-### 3. Le droit « Basique », pour la personne qui tient les comptes
+### 3. Le rôle « Trésorier », pour la personne qui tient les comptes
 
-Ce droit est nécessaire pour le rapprochement bancaire. Odoo ne le donne à personne, **pas même à
-l'administrateur**.
+Ce rôle ouvre la banque (saisie, import et rapprochement des relevés) et la comptabilité complète.
+Personne ne le reçoit d'office, **pas même l'administrateur**.
 
-1. En bas de la page **Paramètres**, cliquez sur **Activer le mode développeur**.
-2. **Paramètres > Utilisateurs & Sociétés > Groupes**, puis ouvrez le groupe **Basique**.
-3. Onglet **Utilisateurs**, **Ajouter une ligne**, choisissez la personne, puis enregistrez.
+1. **Paramètres > Utilisateurs & Sociétés > Utilisateurs**, puis ouvrez la fiche de la personne.
+2. Onglet **Droits d'accès**, rubrique **Comptabilité**, ligne **Trésorerie** : choisissez
+   **Trésorier**.
+3. Enregistrez (l'icône en forme de nuage, en haut).
 
 ### Si les paramètres refusent de s'enregistrer
 
@@ -62,7 +66,11 @@ congé payé de la société** : choisissez **Congés payés**. OCNP le remplit 
 ## Libellés encore en anglais
 
 Quelques écrans ne sont pas traduits, par exemple « Invoice address » et « Delivery address »
-(abonnements), « Browse Wiki Content » et « Security » (documents) ou « Other Info »
-(rapprochement).
+(abonnements), « Browse Wiki Content » et « Security » (documents), « Other Info »
+(rapprochement), « Default » (colonne des montants du bilan et du compte de résultat) ou « No »
+(droits d'accès, pour « aucun »). Certains messages d'erreur s'affichent aussi en anglais, par
+exemple à l'import d'un relevé.
+
+---
 
 Les textes de ces guides sont sous licence [CC BY-SA 4.0](../../LICENSES/CC-BY-SA-4.0.txt) ; les captures d'écran n'en font pas partie ([détail](../../LICENSES.md)).

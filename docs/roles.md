@@ -70,6 +70,26 @@ Plusieurs rôles s'ajoutent : une personne à la fois secrétaire et trésorièr
 modifier, ou dont vous pouvez créer d'autres (président, responsable de projet…). Vos changements
 sont conservés quand le module est mis à jour.
 
+## Savoir qui a fait quoi
+
+OCNP garde une trace :
+
+- des connexions réussies, des changements de mot de passe et de la double authentification, sans
+  jamais aucune valeur secrète ;
+- des comptes, groupes et droits d'accès créés, modifiés ou supprimés ;
+- des rôles donnés, retirés ou modifiés, avec leurs dates, depuis la fiche du compte comme depuis
+  celle du rôle.
+
+Seul l'administrateur la consulte, dans **Paramètres > Technique > Audit > Logs**. Le menu
+**Technique** apparaît après **Paramètres > Paramètres généraux > Activer le mode développeur**, tout
+en bas de la page.
+
+Les connexions refusées n'y sont pas, et un rôle arrivé à sa date **Jusqu'au** n'y ajoute pas de
+ligne (la date est tracée quand on la saisit). Les entrées sont purgées après 180 jours.
+
+Ce journal contient des données personnelles : prévenez les personnes qui ont un compte, et
+mentionnez-le dans le registre des traitements de l'association.
+
 ## Ce qui a été essayé
 
 | Compte | Essai |
@@ -78,6 +98,7 @@ sont conservés quand le module est mis à jour.
 | Bénévole (compte interne) | voit et fait avancer une mission, depuis le code |
 | Bénévole (compte portail) | à l'écran : voit ses seules missions, les ouvre et les fait avancer ; ne peut pas en créer |
 | Trésorier | la banque et les états [à l'écran](guides/README.md) ; l'attribution par le rôle est couverte par les tests du module |
+| Journal (26 décembre 2026) | à l'écran : la liste des connexions et des changements ; rôle donné, daté puis retiré depuis sa fiche : **vérifié depuis le code** |
 
 ---
 

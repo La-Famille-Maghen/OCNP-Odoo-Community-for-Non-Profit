@@ -26,6 +26,8 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
 - la [lecture des relevés XLSX corrigée](modules/account_statement_import_xlsx_cells/readme/DESCRIPTION.md) ;
 - la [signature électronique par eSignatures.com](modules/sign_esignatures_com/readme/DESCRIPTION.md),
   service payant à configurer, en plus de la signature libre `sign_oca` ;
+- un [journal des connexions et des changements de droits](modules/auditlog_security_rules/readme/DESCRIPTION.md),
+  [rôles compris](modules/base_user_role_auditlog/readme/DESCRIPTION.md), purgé après 180 jours ;
 - trois modules de messagerie écrits par La Famille Maghen, dont la
   [conservation des courriels que le traitement rejette](modules/fetchmail_keep_failed/readme/DESCRIPTION.md) ;
 - cinq modules de recrutement : une [référence sur chaque offre](modules/hr_recruitment_mail_reference/readme/DESCRIPTION.md),

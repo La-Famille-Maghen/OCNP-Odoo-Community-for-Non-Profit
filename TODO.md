@@ -70,6 +70,9 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       une relève POP sur le serveur d'essai (25/12/2026)
 - [x] Modules repris de LFM mis à niveau : mise en forme conforme aux contrôles de l'OCA, CV illisible
       sans alerte, troisième signataire et contrats « démo » pour la signature (25/12/2026)
+- [x] Journal des connexions, des droits et des rôles : `auditlog_security_rules` (repris de LFM) et
+      `base_user_role_auditlog` (écrit ici), liste vue à l'écran (26/12/2026)
+- [ ] Proposer `base_user_role_auditlog` à l'OCA, après le module de règles dont il dépend
 - [ ] Passer les contrôles de style de l'OCA (`pre-commit`) sur les modules écrits dans OCNP ; ceux repris
       de LFM les passent déjà
 - [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels

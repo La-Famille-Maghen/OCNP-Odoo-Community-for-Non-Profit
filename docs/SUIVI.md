@@ -33,9 +33,12 @@
 | Les pages du site d’exemple gardaient les coordonnées de LFM après remplacement de la fiche de la société | Coordonnées écrites en dur dans les gabarits | Lues dans la fiche de la société et de son contact ; test `ocnp_demo` sur base neuve (24/12/2026) |
 | Un courriel rejeté au traitement disparaissait : lu (IMAP) ou supprimé (POP), avec une seule ligne de journal | Comportement de la relève d’Odoo | Module `fetchmail_keep_failed` : le message est conservé et rejouable (25/12/2026) |
 | Depuis un compte portail, la fiche d’une mission partagée ne s’ouvrait pas, sans message | `project_hr` ajoutait aux vues un champ fermé au portail | Verrou mis à jour sur la version corrigée par l’OCA (OCA/project n° 1876), et contrôle ajouté au parcours « Mission bénévole » (25/12/2026) |
+| Un rôle donné ou retiré depuis la fiche du rôle ne laissait aucune trace dans le journal d’audit | `base_user_role` applique les groupes sans repasser par la méthode que le journal surveille | Module `base_user_role_auditlog` : les rôles et leurs attributions sont tracés (26/12/2026) |
 
 ## Leçons apprises
 
+- Un module qui en surveille un autre se vérifie avec lui : les tests de chacun passaient, et le rôle
+  donné depuis sa fiche n’était pas tracé.
 - Avant de chercher ailleurs ou d'inventer, regarder comment l'instance de LFM a réglé le problème :
   le plan comptable des associations y existait déjà.
 - Odoo sert à toute catégorie d'articles le compte de produit par défaut de la société : un champ

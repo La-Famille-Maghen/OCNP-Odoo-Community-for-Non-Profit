@@ -6,14 +6,14 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**52 modules** ajoutés à Odoo Community : 29 de l'OCA, 23 propres à OCNP.
+**53 modules** ajoutés à Odoo Community : 29 de l'OCA, 24 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
 | `account_group_treasurer` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
 | `account_statement_import_xlsx_cells` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
 | `auditlog_security_rules` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
-| `base_user_role_association` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
+| `base_user_role_association` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
 | `base_user_role_auditlog` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
 | `fetchmail_keep_failed` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
 | `fetchmail_verify_certificate` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
@@ -33,6 +33,7 @@
 | `sign_esignatures_com_hr` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
 | `sign_esignatures_com_hr_recruitment` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
 | `sign_esignatures_com_sharepoint` | OCNP | 19.0.1.0.1 | AGPL-3 | — | — | Installé le 26/12/2026 |
+| `subscription_oca_partner_access` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 26/12/2026 |
 | `account_budget_oca` | OCA | 19.0.1.1.0 | LGPL-3 | OCA/account-budgeting | `d811072d8e57` | Installé le 26/12/2026 |
 | `account_financial_report` | OCA | 19.0.0.0.19 | AGPL-3 | OCA/account-financial-reporting | `7e6f489df510` | Installé le 26/12/2026 |
 | `account_reconcile_oca` | OCA | 19.0.1.0.3 | AGPL-3 | OCA/account-reconcile | `a9bbab67e42f` | Installé le 26/12/2026 |

@@ -9,7 +9,8 @@ taper des commandes. Aucune connaissance d'Odoo n'est nécessaire.
 > l'[installation d'essai](installation.md).
 
 Vous obtiendrez : OCNP joignable en HTTPS, une seule base, le gestionnaire de bases fermé,
-l'inscription libre désactivée, des sauvegardes chiffrées, et une commande de mise à jour.
+l'inscription libre désactivée, des sauvegardes chiffrées et copiées ailleurs, une alerte en cas de
+problème, et une commande de mise à jour.
 
 ## Avant de commencer
 
@@ -92,12 +93,49 @@ Chaque nuit, avec `crontab -e` :
 0 3 * * * cd /chemin/vers/OCNP-Odoo-Community-for-Non-Profit && python3 distribution/exploiter.py sauvegarder >> "$HOME/ocnp-sauvegardes.log" 2>&1
 ```
 
-**Copiez ces fichiers ailleurs** que sur le serveur (autre machine, espace de stockage) : une
-sauvegarde restée sur le serveur disparaît avec lui. Cette copie n'est pas faite par OCNP. Vérifiez de
-temps en temps le journal et la date du dernier fichier (`python3 distribution/exploiter.py etat`) :
-rien ne vous prévient d'un échec.
+### Copier chaque sauvegarde ailleurs
 
-## 5. Vérifier une sauvegarde (chaque mois)
+Une sauvegarde restée sur le serveur disparaît avec lui. Dans `distribution/production.env`, retirez le
+`#` devant `OCNP_COPIE` et indiquez la commande qui envoie un fichier ailleurs (`{fichier}` reçoit son
+chemin), par exemple :
+
+```
+OCNP_COPIE=rsync -a {fichier} compte@autre-serveur:sauvegardes-ocnp/
+```
+
+La commande doit marcher sans rien demander : préparez l'accès à l'autre machine (clé SSH), puis
+lancez `sauvegarder` une fois. Choisissez une destination qui garde les anciens fichiers même si le
+serveur est compromis, par exemple un espace qui conserve les versions.
+
+## 5. Être prévenu en cas de problème
+
+```sh
+python3 distribution/exploiter.py verifier
+```
+
+La commande contrôle les trois services, la page de connexion et son certificat, l'âge de la dernière
+sauvegarde, sa copie et la place sur le disque. Elle dit ce qui ne va pas.
+
+Pour être averti, il faut un **témoin** hors du serveur : un service qui attend un appel régulier et
+vous écrit quand il ne vient plus (par exemple Healthchecks, logiciel libre, proposé en ligne ou à
+installer soi-même). Créez-y un contrôle attendu toutes les heures, puis indiquez son adresse dans
+`production.env` :
+
+```
+OCNP_TEMOIN=https://adresse-donnee-par-le-temoin
+```
+
+`verifier` appelle cette adresse seulement quand tout va bien. Ajoutez-le à `crontab -e`, à la
+demie de chaque heure :
+
+```
+30 * * * * cd /chemin/vers/OCNP-Odoo-Community-for-Non-Profit && python3 distribution/exploiter.py verifier >> "$HOME/ocnp-verifications.log" 2>&1
+```
+
+Un serveur éteint, un service arrêté ou une sauvegarde manquante font donc cesser les appels. Essayez-le
+une fois : `arreter`, attendez l'alerte, puis `demarrer`.
+
+## 6. Vérifier une sauvegarde (chaque mois)
 
 Sur votre ordinateur, déchiffrez le dernier fichier, puis copiez le résultat sur le serveur :
 
@@ -117,7 +155,7 @@ La première commande charge la sauvegarde **à côté** de la base en service e
 fiches, de comptes et de pièces jointes. La copie est neutralisée : aucun courriel n'en part. Elle
 n'est pas visible dans le navigateur.
 
-## 6. Revenir à une sauvegarde
+## 7. Revenir à une sauvegarde
 
 Déchiffrez comme ci-dessus, puis :
 
@@ -132,7 +170,7 @@ coupés ; supprimez-la (`supprimer`) une fois tout vérifié, et effacez `sauveg
 l'étape 2, puis `restaurer … --remplacer`. Terminez par `mettre-a-jour`, qui met la base au niveau du
 code installé.
 
-## 7. Mettre à jour
+## 8. Mettre à jour
 
 Essayez d'abord la nouvelle version sur votre ordinateur, puis, sur le serveur :
 
@@ -159,6 +197,7 @@ Tenez également le serveur à jour (`sudo apt update && sudo apt upgrade`).
 | voir les services et la dernière sauvegarde | `etat` |
 | arrêter, redémarrer | `arreter`, `demarrer` |
 | sauvegarder, recharger | `sauvegarder`, `restaurer FICHIER` |
+| contrôler que tout va bien | `verifier` |
 | effacer une base d'essai ou l'ancienne base | `supprimer NOM` |
 | mettre à jour | `mettre-a-jour` |
 
@@ -170,8 +209,8 @@ docker compose --env-file distribution/production.env -f distribution/compose.pr
 
 ## Ce que ce guide ne couvre pas
 
-- La surveillance et les alertes (serveur arrêté, disque plein, sauvegarde en échec).
-- La copie des sauvegardes hors du serveur.
+- La préparation de la machine ou de l'espace qui reçoit les copies, et le choix du témoin.
+- La surveillance fine : lenteurs, journaux, mises à jour du système.
 - L'hébergement du courrier : il vous faut un fournisseur.
 - Le passage des données d'une installation d'essai ou d'un autre logiciel.
 - La haute disponibilité.
@@ -185,11 +224,14 @@ Le 26 décembre 2026, sur un poste Windows avec Docker, adresse `localhost` :
   sa pièce jointe ;
 - mise à jour d'une base à laquelle il manquait un module, **sans** nouveau téléchargement ;
 - mise à jour mise en échec exprès : base et pièces jointes retrouvées à l'identique ;
-- une copie restée sur le serveur n'exécute aucune tâche planifiée.
+- une copie restée sur le serveur n'exécute aucune tâche planifiée ;
+- copie de la sauvegarde dans un autre dossier, et `verifier` avec un témoin factice : copie ratée,
+  sauvegarde trop vieille, disque plein, témoin injoignable, services arrêtés.
 
 **Non essayé** : un serveur Linux sur internet, un certificat délivré pour un vrai domaine, un vrai
-fournisseur de courrier, la sauvegarde planifiée, une mise à jour entre deux versions d'OCNP, la
-reconstruction d'un serveur perdu, une base volumineuse.
+fournisseur de courrier, la sauvegarde et la vérification planifiées, une copie vers une autre machine,
+un vrai service témoin, une mise à jour entre deux versions d'OCNP, la reconstruction d'un serveur
+perdu, une base volumineuse.
 
 ---
 

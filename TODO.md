@@ -1,6 +1,6 @@
 # TODO — OCNP
 
-Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
+Dernière mise à jour : 26/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
 
 ## À faire par Rostant (débloque le reste)
 
@@ -131,14 +131,15 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)
 - [ ] Rejouer les guides avec un compte par rôle : fait pour le trésorier (banque et comptes), le
       secrétaire et le bénévole en compte portail (missions), reste le bénévole interne
-- [ ] Workflows GitHub : passer `actions/checkout` et `actions/upload-artifact` à des versions qui
-      tournent sur Node.js 24 (avertissement de dépréciation sur chaque exécution)
+- [ ] Workflows GitHub : actions passées à des versions sur Node.js 24 (26/12/2026), à confirmer sur
+      GitHub au prochain envoi, ainsi que `security.txt` sur le site publié
 - [x] [Guide d'installation d'essai](docs/guides/installation.md) (25/12/2026)
 - [x] [Guide d'installation pour un usage réel](docs/guides/installation-reelle.md) : HTTPS, une seule
       base, sauvegardes chiffrées, restauration et mise à jour, essayés sur un poste (26/12/2026)
 - [ ] Éprouver ce guide sur un serveur Linux en ligne : certificat d'un vrai domaine, courrier,
       sauvegarde planifiée, mise à jour entre deux versions
-- [ ] Installation réelle : surveillance et alerte en cas de sauvegarde en échec, copie hors du serveur
+- [x] Installation réelle : copie des sauvegardes hors du serveur et commande `verifier` avec témoin
+      extérieur, essayées sur un poste (26/12/2026)
 
 ## Idées proposées (à arbitrer)
 

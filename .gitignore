@@ -9,5 +9,6 @@ __pycache__/
 # Réglages d'une installation réelle (mot de passe de la base) et copies déchiffrées
 /distribution/production.env
 /distribution/production.version
+/distribution/production.copie
 /distribution/addons.partiel/
 /sauvegarde.zip

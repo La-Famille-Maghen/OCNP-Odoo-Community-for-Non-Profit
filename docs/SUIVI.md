@@ -48,6 +48,8 @@
   il faut `--database` pour qu'une copie restée à côté ne fasse rien.
 - `odoo db duplicate` réinitialise l'identifiant de la base et son adresse publique : pour une copie de
   secours, copier la base et les pièces jointes telles quelles.
+- `actions/upload-pages-artifact` écarte les fichiers cachés depuis la version 4 : sans
+  `include-hidden-files`, `.well-known/security.txt` disparaîtrait du site.
 - Une commande de retour arrière doit être essayée sur un échec : la première ne pouvait pas marcher,
   la clé qui ouvre les sauvegardes n'étant pas sur le serveur.
 - Avant de chercher ailleurs ou d'inventer, regarder comment l'instance de LFM a réglé le problème :

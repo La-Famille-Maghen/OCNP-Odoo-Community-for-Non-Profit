@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Télécharger les modules aux commits verrouillés
         run: python3 distribution/recuperer_modules.py
       - name: Installer chaque module, puis l'ensemble
@@ -35,7 +35,7 @@ jobs:
         # Le script ne rend la main avec succès que si la page de connexion répond.
         run: python3 distribution/installer_essai.py --demo --remplacer
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rapport-installation
           path: rapport.json

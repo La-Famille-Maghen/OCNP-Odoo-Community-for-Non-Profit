@@ -64,8 +64,8 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       `base_user_role_association`, compte portail pour les bénévoles essayé à l'écran (25/12/2026)
 - [x] `project_hr` mis à jour : la fiche d'une mission ne s'ouvrait pas depuis un compte portail
       (25/12/2026)
-- [ ] Rejouer les guides à l'écran avec un compte « Secrétaire », et essayer l'invitation au portail
-      avec un serveur de courrier
+- [x] Guides rejoués à l'écran avec un compte « Secrétaire », et invitation au portail essayée avec
+      un serveur de courrier d'essai (26/12/2026)
 - [x] Courriels rejetés au traitement : conservés et rejouables (`fetchmail_keep_failed`), essayé avec
       une relève POP sur le serveur d'essai (25/12/2026)
 - [x] Modules repris de LFM mis à niveau : mise en forme conforme aux contrôles de l'OCA, CV illisible
@@ -129,12 +129,14 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
 - [x] [Guides utilisateurs](docs/guides/README.md) des neuf parcours, joués à l'écran avec le compte
       administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)
-- [ ] Rejouer les guides avec un compte par rôle : fait pour le trésorier (banque et comptes) et le
-      bénévole en compte portail (missions), reste le secrétaire et le bénévole interne
+- [ ] Rejouer les guides avec un compte par rôle : fait pour le trésorier (banque et comptes), le
+      secrétaire et le bénévole en compte portail (missions), reste le bénévole interne
 - [ ] Workflows GitHub : passer `actions/checkout` et `actions/upload-artifact` à des versions qui
       tournent sur Node.js 24 (avertissement de dépréciation sur chaque exécution)
 - [x] [Guide d'installation d'essai](docs/guides/installation.md) (25/12/2026)
-- [ ] Guide d'installation pour un usage réel : sauvegardes, restauration, mises à jour, chiffrement
+- [ ] Guide d'installation pour un usage réel : sauvegardes, restauration, mises à jour, chiffrement,
+      et filtre de base (`dbfilter`), sans lequel les liens envoyés par courriel cassent dès qu'il y a
+      plusieurs bases
 
 ## Idées proposées (à arbitrer)
 

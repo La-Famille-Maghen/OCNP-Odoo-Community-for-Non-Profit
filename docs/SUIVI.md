@@ -39,6 +39,8 @@
 
 - Un module qui en surveille un autre se vérifie avec lui : les tests de chacun passaient, et le rôle
   donné depuis sa fiche n’était pas tracé.
+- Avec plusieurs bases sur un même serveur, les liens envoyés par courriel (invitation, mot de passe)
+  répondent « Not Found » : essayer ces liens sur un serveur limité à une base.
 - Avant de chercher ailleurs ou d'inventer, regarder comment l'instance de LFM a réglé le problème :
   le plan comptable des associations y existait déjà.
 - Odoo sert à toute catégorie d'articles le compte de produit par défaut de la société : un champ

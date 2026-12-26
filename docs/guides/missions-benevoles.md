@@ -4,6 +4,8 @@ Un tableau où chaque mission avance de « À pourvoir » à « Terminée ».
 
 ## Préparer le tableau (une seule fois)
 
+Avec le compte administrateur :
+
 1. **Projet**, puis **Nouveau**.
 2. Donnez un **Nom** (« Missions bénévoles »), puis **Créer un projet**.
 3. Dans la case **Étape…**, tapez « À pourvoir » puis Entrée, « Pourvue » puis Entrée,
@@ -34,10 +36,16 @@ contact de ce compte : sans elle, Odoo refuse d'ajouter un abonné.
 
 1. **Créer son accès** : **Contacts**, ouvrez la fiche de la personne (avec son adresse e-mail), roue
    dentée **Actions > Donner accès au portail**, puis **Donner l'accès**.
-2. **Lui donner un mot de passe** : avec un serveur de courrier, Odoo lui envoie une invitation (non
-   essayé ici). Sans serveur de courrier : **Paramètres > Utilisateurs & Sociétés > Utilisateurs**,
-   retirez le filtre « Utilisateurs internes », ouvrez sa fiche, onglet **Sécurité > Modifier le mot
-   de passe**.
+2. **Son mot de passe** :
+   - avec un serveur de courrier, Odoo lui envoie une invitation : la personne clique sur **Activer
+     le compte**, choisit son mot de passe, clique sur **S'inscrire** et arrive sur **Mon compte**.
+     Essayé avec un serveur de courrier d'essai sur la même machine, pas avec un fournisseur ;
+   - sans serveur de courrier : **Paramètres > Utilisateurs & Sociétés > Utilisateurs**, retirez le
+     filtre « Utilisateurs internes », ouvrez sa fiche, onglet **Sécurité > Modifier le mot de
+     passe**.
+
+   Si le serveur héberge plusieurs bases, le lien de l'invitation répond « Not Found ». Une
+   installation d'essai n'en a qu'une.
 3. **Partager le tableau** : **Projet**, menu **⋮** de la carte « Missions bénévoles » **> Partager >
    Ajouter une ligne** : la personne, mode d'accès **Modifier avec un accès limité**, puis **Partager
    le projet**.

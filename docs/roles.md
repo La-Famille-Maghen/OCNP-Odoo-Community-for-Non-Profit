@@ -6,7 +6,7 @@ droits.
 
 > **En préparation.** OCNP n'est pas encore publié. Ces rôles viennent du module
 > [`base_user_role_association`](../distribution/modules/base_user_role_association/), essayé le
-> 25 décembre 2026 ([ce qui a été essayé](#ce-qui-a-été-essayé)).
+> 25 et le 26 décembre 2026 ([ce qui a été essayé](#ce-qui-a-été-essayé)).
 
 ## Les trois rôles
 
@@ -29,8 +29,9 @@ Le détail des droits :
 | Connaissances et pages | Utilisateur de connaissances, Contributeur | Utilisateur de connaissances |
 | E-mail Marketing | Utilisateur | |
 
-La création des articles, des niveaux de membre, des modèles d'abonnement et des tableaux de missions
-reste à l'administrateur.
+La création des articles, des listes de prix et des tableaux de missions reste à l'administrateur. Le
+secrétaire peut en revanche créer les niveaux de membre et les modèles d'abonnement, et **modifier
+ceux qui existent**.
 
 ## Quel compte pour un bénévole ?
 
@@ -94,7 +95,7 @@ mentionnez-le dans le registre des traitements de l'association.
 
 | Compte | Essai |
 |---|---|
-| Secrétaire | adhésion, don, don régulier, événement, mission, subvention, demande d'aide et document aboutissent, **rejoués depuis le code** après préparation par l'administrateur ; le relevé bancaire est refusé, comme prévu ; à l'écran, seules la connexion et la liste des applications |
+| Secrétaire | adhésion, don, don régulier, événement, mission, subvention, demande d'aide et document aboutissent **à l'écran** (26 décembre 2026), après préparation par l'administrateur ; le relevé bancaire est refusé (vérifié depuis le code) |
 | Bénévole (compte interne) | voit et fait avancer une mission, depuis le code |
 | Bénévole (compte portail) | à l'écran : voit ses seules missions, les ouvre et les fait avancer ; ne peut pas en créer |
 | Trésorier | la banque et les états [à l'écran](guides/README.md) ; l'attribution par le rôle est couverte par les tests du module |

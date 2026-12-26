@@ -4,6 +4,8 @@ La commande d'une cotisation fait de la personne un membre ; la facture garde la
 
 ## Préparer l'article « Cotisation » (une seule fois)
 
+Avec le compte administrateur :
+
 1. **Ventes > Produits > Produits**, puis **Nouveau**.
 2. Donnez un nom, par exemple « Cotisation annuelle ».
 3. **Type de produit** : « Service ».

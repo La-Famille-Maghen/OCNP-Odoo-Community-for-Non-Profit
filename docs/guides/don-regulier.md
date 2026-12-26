@@ -5,7 +5,8 @@ Un abonnement prépare à chaque échéance la facture d'un don. **Il ne prélè
 ## Avant de commencer
 
 - [Activez les listes de prix](README.md#2-les-listes-de-prix-pour-les-dons-réguliers).
-- Prévoyez un article « Don » de la catégorie « Dons » ([voir Don](don.md)). Sans catégorie ni compte
+- Prévoyez un article « Don » de la catégorie « Dons », créé par l'administrateur
+  ([voir Don](don.md)). Sans catégorie ni compte
   sur l'article, la facture d'un abonnement échoue.
 
 ## Créer le modèle « Don mensuel » (une seule fois)

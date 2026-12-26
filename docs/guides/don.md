@@ -4,7 +4,7 @@ Un don s'enregistre comme une facture, puis son paiement.
 
 ## Préparer l'article « Don » (une seule fois)
 
-Créez un article de type « Service », rangé dans la **Catégorie** « Dons » (la recette ira au compte
+Avec le compte administrateur, créez un article de type « Service », rangé dans la **Catégorie** « Dons » (la recette ira au compte
 754100), sans taxe si votre association n'est pas assujettie à la TVA.
 
 ## Enregistrer un don

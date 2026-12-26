@@ -3,11 +3,17 @@
 Pour les bénévoles et les membres du bureau qui découvrent OCNP : onze tâches courantes d'une
 association, pas à pas.
 
-> **En préparation.** OCNP n'est pas encore publié. Ces étapes ont été jouées à l'écran le
-> 24 et le 25 décembre 2026, sur la base d'exemple, le plus souvent **avec le compte administrateur**.
-> Le rapprochement bancaire, l'import d'un relevé et la consultation du bilan et du compte de résultat
-> ont été joués avec un compte qui n'a que le rôle « Trésorier ». Pour les rôles « Secrétaire » et
-> « Bénévole », les guides n'ont pas encore été rejoués à l'écran
+> **En préparation.** OCNP n'est pas encore publié. Ces étapes ont été jouées à l'écran du 24 au
+> 26 décembre 2026, sur la base d'exemple :
+>
+> - avec un compte qui n'a que le rôle « Secrétaire » : adhésion, don, don régulier, événement,
+>   missions, subvention, demande d'aide et document, une fois les réglages de départ faits ;
+> - avec un compte qui n'a que le rôle « Trésorier » : rapprochement bancaire, import d'un relevé,
+>   bilan et compte de résultat ;
+> - les candidatures, avec le compte administrateur.
+>
+> Les parties « une seule fois » (articles, tableau de missions) demandent l'administrateur. Pour un
+> « Bénévole » en compte interne, les guides n'ont pas été rejoués
 > ([ce qui a été essayé](../roles.md#ce-qui-a-été-essayé)).
 
 Les captures montrent l'association d'exemple : la fiche publique de La Famille Maghen, avec des

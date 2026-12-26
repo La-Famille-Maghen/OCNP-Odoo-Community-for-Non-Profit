@@ -19,6 +19,8 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
   lequel aucun réglage ne s'enregistre sur une base française neuve ;
 - les rôles [« Secrétaire », « Bénévole » et « Trésorier »](../docs/roles.md), ce dernier avec ses
   [droits de trésorerie](modules/account_group_treasurer/) ;
+- la [fiche d'un contact ouverte à tous les comptes internes](modules/subscription_oca_partner_access/readme/DESCRIPTION.md),
+  que le bouton des abonnements bloquait à qui n'a pas de droit de vente ;
 - les modèles de
   [bilan et de compte de résultat associatifs](modules/l10n_fr_association_mis_report/) (**non validés
   par un expert-comptable**), [tout préparés](modules/l10n_fr_association_mis_report_instance/readme/DESCRIPTION.md)

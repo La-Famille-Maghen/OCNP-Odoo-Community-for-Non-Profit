@@ -48,6 +48,10 @@
   il faut `--database` pour qu'une copie restée à côté ne fasse rien.
 - `odoo db duplicate` réinitialise l'identifiant de la base et son adresse publique : pour une copie de
   secours, copier la base et les pièces jointes telles quelles.
+- Un menu masqué ne ferme pas les données : un droit d'accès se vérifie en allant à l'adresse directe.
+  `sale_project` donne à tout utilisateur de Projet la lecture de tous les bons de vente.
+- Essayer chaque rôle en ouvrant vraiment les fiches : le bouton « Abonnements » de `subscription_oca`,
+  sans groupe, empêchait d'ouvrir un contact sans droit de vente.
 - `actions/upload-pages-artifact` écarte les fichiers cachés depuis la version 4 : sans
   `include-hidden-files`, `.well-known/security.txt` disparaîtrait du site.
 - Une commande de retour arrière doit être essayée sur un échec : la première ne pouvait pas marcher,

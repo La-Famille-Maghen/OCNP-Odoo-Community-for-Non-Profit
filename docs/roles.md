@@ -33,6 +33,11 @@ La création des articles, des listes de prix et des tableaux de missions reste 
 secrétaire peut en revanche créer les niveaux de membre et les modèles d'abonnement, et **modifier
 ceux qui existent**.
 
+Odoo laisse par défaut tout utilisateur de **Projet** lire **tous les bons de vente**, donc les
+adhésions et leurs montants, même sans le menu Ventes. OCNP retire cette lecture au rôle « Bénévole » ;
+elle revient dès qu'un autre droit ouvre les ventes (rôle « Secrétaire » ou « Trésorier », par
+exemple). Si vous créez vos propres rôles avec **Projet**, ce droit d'Odoo s'y applique.
+
 ## Quel compte pour un bénévole ?
 
 **Tout compte interne peut lire l'ensemble des contacts**, donc les adresses et les numéros des
@@ -96,7 +101,7 @@ mentionnez-le dans le registre des traitements de l'association.
 | Compte | Essai |
 |---|---|
 | Secrétaire | adhésion, don, don régulier, événement, mission, subvention, demande d'aide et document aboutissent **à l'écran** (26 décembre 2026), après préparation par l'administrateur ; le relevé bancaire est refusé (vérifié depuis le code) |
-| Bénévole (compte interne) | voit et fait avancer une mission, depuis le code |
+| Bénévole (compte interne) | à l'écran (26 décembre 2026) : mission ouverte et passée à « Terminée », arrivées pointées à un événement (billet payant compris), document lu, fiches de contact consultées sans pouvoir en créer, aucun bon de vente visible |
 | Bénévole (compte portail) | à l'écran : voit ses seules missions, les ouvre et les fait avancer ; ne peut pas en créer |
 | Trésorier | la banque et les états [à l'écran](guides/README.md) ; l'attribution par le rôle est couverte par les tests du module |
 | Journal (26 décembre 2026) | à l'écran : la liste des connexions et des changements ; rôle donné, daté puis retiré depuis sa fiche : **vérifié depuis le code** |

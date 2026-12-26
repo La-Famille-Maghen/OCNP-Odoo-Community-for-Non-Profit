@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 La Famille Maghen
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- Odoo lets every project user read all sales orders. Volunteers only need the
+     missions: sales documents stay hidden unless another right grants them. -->
+<odoo>
+    <record id="sale_order_volunteer_rule" model="ir.rule">
+        <field name="name">Sales orders: hidden from volunteers</field>
+        <field name="model_id" ref="sale.model_sale_order" />
+        <field name="domain_force">
+            ([(1, "=", 1)]
+            if not user.has_group("base_user_role_association.role_volunteer_res_groups")
+            or user.has_group("sales_team.group_sale_salesman")
+            or user.has_group("account.group_account_invoice")
+            or user.has_group("account.group_account_readonly")
+            or user.has_group("project.group_project_manager")
+            else [(0, "=", 1)])
+        </field>
+    </record>
+    <record id="sale_order_line_volunteer_rule" model="ir.rule">
+        <field name="name">Sales order lines: hidden from volunteers</field>
+        <field name="model_id" ref="sale.model_sale_order_line" />
+        <field name="domain_force">
+            ([(1, "=", 1)]
+            if not user.has_group("base_user_role_association.role_volunteer_res_groups")
+            or user.has_group("sales_team.group_sale_salesman")
+            or user.has_group("account.group_account_invoice")
+            or user.has_group("account.group_account_readonly")
+            or user.has_group("project.group_project_manager")
+            else [(0, "=", 1)])
+        </field>
+    </record>
+</odoo>

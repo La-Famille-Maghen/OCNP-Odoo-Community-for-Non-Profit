@@ -129,10 +129,12 @@ Dernière mise à jour : 26/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
 - [x] [Guides utilisateurs](docs/guides/README.md) des neuf parcours, joués à l'écran avec le compte
       administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)
-- [ ] Rejouer les guides avec un compte par rôle : fait pour le trésorier (banque et comptes), le
-      secrétaire et le bénévole en compte portail (missions), reste le bénévole interne
-- [ ] Workflows GitHub : actions passées à des versions sur Node.js 24 (26/12/2026), à confirmer sur
-      GitHub au prochain envoi, ainsi que `security.txt` sur le site publié
+- [x] Rejouer les guides avec un compte par rôle : trésorier (banque et comptes), secrétaire, bénévole
+      en compte portail (missions) et bénévole interne (26/12/2026)
+- [ ] Proposer à `OCA/contract` le correctif du bouton « Abonnements » de la fiche contact
+      (`subscription_oca_partner_access`), puis retirer ce module
+- [x] Workflows GitHub : actions passées à des versions sur Node.js 24, sans avertissement, et
+      `security.txt` toujours publié (26/12/2026)
 - [x] [Guide d'installation d'essai](docs/guides/installation.md) (25/12/2026)
 - [x] [Guide d'installation pour un usage réel](docs/guides/installation-reelle.md) : HTTPS, une seule
       base, sauvegardes chiffrées, restauration et mise à jour, essayés sur un poste (26/12/2026)

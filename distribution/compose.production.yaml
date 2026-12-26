@@ -1,0 +1,76 @@
+# OCNP pour un usage réel : HTTPS assuré par Caddy, une seule base servie, mots de passe à fournir.
+# Se pilote avec exploiter.py, qui lit distribution/production.env.
+# Voir docs/guides/installation-reelle.md.
+name: ocnp-production
+
+x-journaux: &journaux
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    logging: *journaux
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${OCNP_DB_MOT_DE_PASSE:?à fournir dans production.env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      retries: 40
+
+  odoo:
+    build: .
+    image: ocnp-odoo:19.0
+    restart: unless-stopped
+    logging: *journaux
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${OCNP_DB_MOT_DE_PASSE}
+    # Aucun port ouvert : Odoo n'est joint que par Caddy.
+    # --database limite les tâches planifiées à la base en service : sans lui, Odoo exécuterait aussi
+    # celles des copies gardées à côté.
+    command:
+      - odoo
+      - --database=${OCNP_BASE}
+      - --db-filter=^${OCNP_BASE:?à fournir dans production.env}$$
+      - --no-database-list
+      - --proxy-mode
+      - --workers=${OCNP_PROCESSUS:-2}
+      - --max-cron-threads=1
+    volumes:
+      - ./addons:/mnt/extra-addons:ro
+      - ./modules:/mnt/ocnp-addons:ro
+      - data:/var/lib/odoo
+
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    logging: *journaux
+    depends_on:
+      - odoo
+    ports:
+      - "${OCNP_PORT_HTTP:-80}:80"
+      - "${OCNP_PORT_HTTPS:-443}:443"
+    environment:
+      OCNP_DOMAINE: ${OCNP_DOMAINE:?à fournir dans production.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  db:
+  data:
+  caddy_data:
+  caddy_config:

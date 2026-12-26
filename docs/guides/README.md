@@ -19,7 +19,8 @@ association, pas à pas.
 Les captures montrent l'association d'exemple : la fiche publique de La Famille Maghen, avec des
 personnes et des montants inventés.
 
-Pas encore installé ? [Essayer OCNP sur votre ordinateur](installation.md).
+Pas encore installé ? [Essayer OCNP sur votre ordinateur](installation.md). Pour l'héberger pour de bon :
+[installation pour un usage réel](installation-reelle.md).
 
 ## Les guides
 

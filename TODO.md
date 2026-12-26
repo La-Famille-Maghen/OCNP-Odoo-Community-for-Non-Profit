@@ -134,9 +134,11 @@ Dernière mise à jour : 25/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Workflows GitHub : passer `actions/checkout` et `actions/upload-artifact` à des versions qui
       tournent sur Node.js 24 (avertissement de dépréciation sur chaque exécution)
 - [x] [Guide d'installation d'essai](docs/guides/installation.md) (25/12/2026)
-- [ ] Guide d'installation pour un usage réel : sauvegardes, restauration, mises à jour, chiffrement,
-      et filtre de base (`dbfilter`), sans lequel les liens envoyés par courriel cassent dès qu'il y a
-      plusieurs bases
+- [x] [Guide d'installation pour un usage réel](docs/guides/installation-reelle.md) : HTTPS, une seule
+      base, sauvegardes chiffrées, restauration et mise à jour, essayés sur un poste (26/12/2026)
+- [ ] Éprouver ce guide sur un serveur Linux en ligne : certificat d'un vrai domaine, courrier,
+      sauvegarde planifiée, mise à jour entre deux versions
+- [ ] Installation réelle : surveillance et alerte en cas de sauvegarde en échec, copie hors du serveur
 
 ## Idées proposées (à arbitrer)
 

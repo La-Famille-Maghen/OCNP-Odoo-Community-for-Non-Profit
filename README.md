@@ -195,7 +195,7 @@ La première sortie est prévue au premier trimestre 2027, sous réserve des val
 
 ### Le projet n'est pas encore prêt à être installé
 
-À ce stade, le dépôt ne contient pas encore une distribution complète, stable et accompagnée d'une procédure d'installation pour un usage réel. Celle-ci sera ajoutée lorsque les composants, dépendances et procédures auront été vérifiés.
+À ce stade, le dépôt ne contient pas encore de distribution complète et stable. Une [procédure d'installation pour un usage réel](./docs/guides/installation-reelle.md) est écrite, mais n'a été essayée que sur un seul poste : elle reste à éprouver sur un serveur.
 
 **Pour l'essayer sur votre ordinateur**, avec des données d'exemple : [guide d'installation d'essai](./docs/guides/installation.md).
 

@@ -5,7 +5,8 @@ connaissance d'Odoo n'est nécessaire.
 
 > **C'est un essai, pas une installation à utiliser.** OCNP n'est pas encore publié. Les mots de passe
 > sont ceux par défaut, il n'y a ni sauvegarde, ni chiffrement, ni procédure de mise à jour. N'y
-> saisissez aucune donnée réelle sur vos adhérents, vos bénévoles ou vos donateurs.
+> saisissez aucune donnée réelle sur vos adhérents, vos bénévoles ou vos donateurs. Pour un
+> usage réel : [installation pour un usage réel](installation-reelle.md).
 
 ## Ce qu'il faut
 

@@ -1,0 +1,22 @@
+# HTTPS devant Odoo. Caddy demande et renouvelle seul le certificat du domaine (Let's Encrypt) ;
+# pour « localhost », il en fabrique un lui-même, que le navigateur signale comme inconnu.
+{$OCNP_DOMAINE} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		# Ne pas annoncer les logiciels et leurs versions.
+		-Server
+	}
+
+	# Le gestionnaire de bases est déjà fermé dans Odoo ; il ne passe pas non plus ici.
+	handle /web/database/* {
+		respond 404
+	}
+	# La liaison en direct (messagerie) est servie par un processus à part.
+	handle /websocket* {
+		reverse_proxy odoo:8072
+	}
+	handle {
+		reverse_proxy odoo:8069
+	}
+}

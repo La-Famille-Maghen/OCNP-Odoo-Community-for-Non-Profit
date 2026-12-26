@@ -53,6 +53,10 @@ Pour simplement découvrir OCNP, suivez le [guide d'installation d'essai](../doc
 [`installer_essai.py`](installer_essai.py) crée la base sans jouer les tests, et n'efface jamais une
 base existante sans qu'on le lui demande. Ce qui suit sert à **tester** les modules.
 
+Pour un usage réel (HTTPS, sauvegardes chiffrées, mises à jour), [`exploiter.py`](exploiter.py) pilote
+[`compose.production.yaml`](compose.production.yaml) : voir le
+[guide d'installation réelle](../docs/guides/installation-reelle.md).
+
 Il faut Docker avec Compose, Git et Python 3.
 
 ```sh

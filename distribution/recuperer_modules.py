@@ -46,9 +46,11 @@ def main() -> None:
     for row in rows:
         groups[(row["repository"], row["commit"])].append(row["module"])
 
-    if ADDONS.exists():
-        shutil.rmtree(ADDONS)
-    ADDONS.mkdir()
+    # Préparé à côté puis mis en place d'un coup : un téléchargement interrompu laisse l'ancien intact.
+    nouveaux = ADDONS.with_name(ADDONS.name + ".partiel")
+    if nouveaux.exists():
+        shutil.rmtree(nouveaux)
+    nouveaux.mkdir()
     for (repository, commit), modules in sorted(groups.items()):
         source = CACHE / f"{repository.replace('/', '_')}_{commit[:12]}"
         if not (source / ".git").is_dir():
@@ -63,13 +65,16 @@ def main() -> None:
         for module in modules:
             if not (source / module / "__manifest__.py").is_file():
                 sys.exit(f"{repository}@{commit[:12]} : module {module} introuvable")
-            shutil.copytree(source / module, ADDONS / module)
+            shutil.copytree(source / module, nouveaux / module)
         print(f"{repository}@{commit[:12]} : {', '.join(modules)}")
 
     # Marque lue par tester_installation.py : ces fichiers viennent bien des commits verrouillés.
-    (ADDONS / ".sources.json").write_text(
+    (nouveaux / ".sources.json").write_text(
         json.dumps({row["module"]: row["commit"] for row in rows}, indent=1), encoding="utf-8"
     )
+    if ADDONS.exists():
+        shutil.rmtree(ADDONS)
+    nouveaux.rename(ADDONS)
     print(f"{len(rows)} modules dans {ADDONS}")
 
 

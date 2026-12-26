@@ -41,6 +41,15 @@
   donné depuis sa fiche n’était pas tracé.
 - Avec plusieurs bases sur un même serveur, les liens envoyés par courriel (invitation, mot de passe)
   répondent « Not Found » : essayer ces liens sur un serveur limité à une base.
+- Une base neuve avec le site web laisse n'importe qui créer un compte : le réglage du site l'emporte
+  sur le réglage général, il faut fermer les deux (`distribution/exploiter.py`).
+- Caddy applique les blocs `handle` avant `respond` : un chemin à refuser va dans son propre `handle`.
+- Odoo exécute les tâches planifiées de toutes les bases du serveur, `--db-filter` n'y change rien :
+  il faut `--database` pour qu'une copie restée à côté ne fasse rien.
+- `odoo db duplicate` réinitialise l'identifiant de la base et son adresse publique : pour une copie de
+  secours, copier la base et les pièces jointes telles quelles.
+- Une commande de retour arrière doit être essayée sur un échec : la première ne pouvait pas marcher,
+  la clé qui ouvre les sauvegardes n'étant pas sur le serveur.
 - Avant de chercher ailleurs ou d'inventer, regarder comment l'instance de LFM a réglé le problème :
   le plan comptable des associations y existait déjà.
 - Odoo sert à toute catégorie d'articles le compte de produit par défaut de la société : un champ

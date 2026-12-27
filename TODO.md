@@ -1,6 +1,6 @@
 # TODO — OCNP
 
-Dernière mise à jour : 26/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
+Dernière mise à jour : 27/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
 
 ## À faire par Rostant (débloque le reste)
 
@@ -57,9 +57,10 @@ Dernière mise à jour : 26/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       `account_statement_import_xlsx_cells` (montants multipliés par 10 avec la virgule) (25/12/2026)
 - [ ] Proposer ce correctif à `OCA/bank-statement-import`
 - [x] Connecteurs de signature électronique eSignatures.com de LFM copiés : cinq modules (25/12/2026)
-- [ ] Signature : permettre de saisir le jeton dans la distribution (section du fichier de
-      configuration d'Odoo), essayer avec un compte eSignatures.com et écrire le guide ; essayer aussi
-      les écrans de la signature libre `sign_oca`
+- [x] Signature : le jeton se saisit dans l'installation réelle (`production.services.conf`), avec la
+      marche à suivre dans le guide ; essayé avec un jeton factice (27/12/2026)
+- [ ] Signature : essayer avec un compte eSignatures.com ; essayer les écrans de la signature libre
+      `sign_oca`
 - [x] [Rôles](docs/roles.md) « Secrétaire », « Bénévole » et « Trésorier » : proposition validée, module
       `base_user_role_association`, compte portail pour les bénévoles essayé à l'écran (25/12/2026)
 - [x] `project_hr` mis à jour : la fiche d'une mission ne s'ouvrait pas depuis un compte portail

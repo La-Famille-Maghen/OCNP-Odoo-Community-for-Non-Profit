@@ -52,6 +52,8 @@
   `sale_project` donne à tout utilisateur de Projet la lecture de tous les bons de vente.
 - Essayer chaque rôle en ouvrant vraiment les fiches : le bouton « Abonnements » de `subscription_oca`,
   sans groupe, empêchait d'ouvrir un contact sans droit de vente.
+- Un module qui lit ses réglages dans le fichier de configuration d'Odoo n'est utilisable que si
+  l'installation livrée permet de le compléter.
 - `actions/upload-pages-artifact` écarte les fichiers cachés depuis la version 4 : sans
   `include-hidden-files`, `.well-known/security.txt` disparaîtrait du site.
 - Une commande de retour arrière doit être essayée sur un échec : la première ne pouvait pas marcher,

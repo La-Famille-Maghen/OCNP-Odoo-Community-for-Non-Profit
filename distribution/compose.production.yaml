@@ -37,6 +37,17 @@ services:
       HOST: db
       USER: odoo
       PASSWORD: ${OCNP_DB_MOT_DE_PASSE}
+      # Sections des services extérieurs (jetons), transmises par exploiter.py.
+      OCNP_CONFIGURATION: ${OCNP_CONFIGURATION:-}
+    # Elles sont ajoutées à la configuration d'Odoo au démarrage, dans le conteneur seulement.
+    entrypoint:
+      - bash
+      - -c
+      - >-
+        umask 077 && cp /etc/odoo/odoo.conf /tmp/odoo.conf
+        && printf '\n%s\n' "$$OCNP_CONFIGURATION" >> /tmp/odoo.conf
+        && ODOO_RC=/tmp/odoo.conf exec /entrypoint.sh "$$@"
+      - entrypoint
     # Aucun port ouvert : Odoo n'est joint que par Caddy.
     # --database limite les tâches planifiées à la base en service : sans lui, Odoo exécuterait aussi
     # celles des copies gardées à côté.

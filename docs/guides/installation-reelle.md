@@ -62,7 +62,9 @@ python3 distribution/exploiter.py installer
 ```
 
 `preparer` écrit les réglages dans `distribution/production.env`, avec un mot de passe de base de
-données tiré au hasard. **Gardez une copie de ce fichier** dans un gestionnaire de mots de passe.
+données tiré au hasard. **Gardez une copie de ce fichier** dans un gestionnaire de mots de passe. Il
+crée aussi `distribution/production.services.conf`, pour les services extérieurs
+([étape 9](#9-brancher-la-signature-électronique-facultatif)).
 
 `installer` demande le mot de passe de l'administrateur (12 caractères au moins), crée la base en
 quelques minutes, puis démarre. Ouvrez ensuite `https://ocnp.votre-association.org` : le certificat
@@ -190,6 +192,34 @@ sur la branche principale (`git switch main`) avant le prochain `git pull`.
 
 Tenez également le serveur à jour (`sudo apt update && sudo apt upgrade`).
 
+## 9. Brancher la signature électronique (facultatif)
+
+OCNP contient la signature libre `sign_oca`, sans rien à brancher (ses écrans n'ont pas encore été
+essayés), et des connecteurs vers eSignatures.com, un service **payant** et extérieur : les documents
+et les coordonnées des signataires lui sont transmis. Informez les personnes concernées et inscrivez-le
+au registre des traitements.
+
+1. Créez un compte sur eSignatures.com et relevez votre jeton d'API.
+2. Dans `distribution/production.services.conf`, retirez les `#` de la section et collez le jeton :
+
+   ```ini
+   [sign_esignatures_com]
+   api_token = votre-jeton
+   webhook_url = https://ocnp.votre-association.org/esignatures/webhook
+   test_mode = 1
+   ```
+
+3. Lancez `python3 distribution/exploiter.py demarrer`.
+4. Dans Odoo, suivez les
+   [réglages du module](../../distribution/modules/sign_esignatures_com/readme/CONFIGURE.md) (en
+   anglais) : droits, signataire de la société, modèles.
+5. Après un essai réussi, mettez `test_mode = 0` et relancez `demarrer`.
+
+Le jeton reste dans ce fichier et dans le serveur en marche, pas dans la base : gardez une copie du
+fichier avec celle de `production.env`. Appliquez tout changement avec `demarrer` ; une commande
+`docker compose up` lancée à la main retirerait les jetons. Le même fichier accepte la section du
+[connecteur SharePoint](../../distribution/modules/sign_esignatures_com_sharepoint/readme/CONFIGURE.md).
+
 ## Les commandes
 
 | Pour | `python3 distribution/exploiter.py …` |
@@ -217,7 +247,7 @@ docker compose --env-file distribution/production.env -f distribution/compose.pr
 
 ## Ce qui a été essayé
 
-Le 26 décembre 2026, sur un poste Windows avec Docker, adresse `localhost` :
+Les 26 et 27 décembre 2026, sur un poste Windows avec Docker, adresse `localhost` :
 
 - installation, HTTPS, messagerie en direct, gestionnaire de bases refusé ;
 - sauvegarde chiffrée, chargement dans une base d'essai, retour en arrière d'une fiche supprimée avec
@@ -226,11 +256,13 @@ Le 26 décembre 2026, sur un poste Windows avec Docker, adresse `localhost` :
 - mise à jour mise en échec exprès : base et pièces jointes retrouvées à l'identique ;
 - une copie restée sur le serveur n'exécute aucune tâche planifiée ;
 - copie de la sauvegarde dans un autre dossier, et `verifier` avec un témoin factice : copie ratée,
-  sauvegarde trop vieille, disque plein, témoin injoignable, services arrêtés.
+  sauvegarde trop vieille, disque plein, témoin injoignable, services arrêtés ;
+- fichier des services, avec un jeton factice : notification signée acceptée, fausse signature
+  refusée, tout refusé sans jeton.
 
 **Non essayé** : un serveur Linux sur internet, un certificat délivré pour un vrai domaine, un vrai
 fournisseur de courrier, la sauvegarde et la vérification planifiées, une copie vers une autre machine,
-un vrai service témoin, une mise à jour entre deux versions d'OCNP, la reconstruction d'un serveur
+un vrai service témoin, un compte eSignatures.com, une mise à jour entre deux versions d'OCNP, la reconstruction d'un serveur
 perdu, une base volumineuse.
 
 ---

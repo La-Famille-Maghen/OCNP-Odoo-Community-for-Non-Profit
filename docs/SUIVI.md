@@ -10,6 +10,7 @@
 | B12 | `subscription_oca` ne produit pas la facture d'un don régulier quand ni l'article ni sa catégorie n'ont de compte de produit (24/12/2026) | Don régulier bloqué si l'article est hors des catégories « Dons » et « Cotisations » | Correction proposée en amont (OCA/contract n° 1511) ; ranger l'article dans l'une de ces catégories évite le défaut |
 | B13 | `sign_oca` annonce au signataire un courriel avec le document final, envoyé seulement si l'option de la société est cochée ; la pièce jointe s'appelle « data », sans extension (28/12/2026) | Signataire qui attend un courriel ou reçoit un fichier qu'il ne sait pas ouvrir | Cocher l'option ([guide](guides/signature.md)) ; proposer un correctif à OCA/sign |
 | B14 | Plusieurs libellés de `sign_oca` restent en anglais, dont ceux que voit le signataire (28/12/2026) | Écrans moins clairs pour les signataires | Proposer les traductions à l'OCA |
+| B15 | La version récente de `project_task_description_template` (19.0.1.1.0) empêche un compte portail à accès limité d'ouvrir sa mission (28/12/2026) | Partage des missions avec les bénévoles bloqué | Module gardé à la version 19.0.1.0.2 ; proposer à OCA/project de calculer le champ avec les droits du système |
 
 ## Bugs corrigés
 

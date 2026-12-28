@@ -65,8 +65,9 @@ Dernière mise à jour : 28/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Signature libre : proposer à OCA/sign les traductions manquantes et le courriel du document
       signé (B13 et B14 du [suivi](docs/SUIVI.md))
 - [ ] Signature libre : décider quel rôle la prépare (aucun ne l'a aujourd'hui)
-- [ ] Relire les nouveautés de l'OCA sur les autres modules du verrou
-      (`python scripts/veille_verrou.py`), puis avancer ceux qui le justifient
+- [x] Verrou : dix-neuf autres modules OCA avancés à leurs versions du 28/12/2026
+- [ ] Proposer à `OCA/project` la correction de `project_task_description_template` (B15 du
+      [suivi](docs/SUIVI.md)), puis l'avancer à son tour
 - [x] [Rôles](docs/roles.md) « Secrétaire », « Bénévole » et « Trésorier » : proposition validée, module
       `base_user_role_association`, compte portail pour les bénévoles essayé à l'écran (25/12/2026)
 - [x] `project_hr` mis à jour : la fiche d'une mission ne s'ouvrait pas depuis un compte portail

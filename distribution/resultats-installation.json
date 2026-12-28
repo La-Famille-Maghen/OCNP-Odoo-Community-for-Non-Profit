@@ -5,273 +5,273 @@
   "modules": {
     "account_budget_oca": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 74,
       "avertissements": 0
     },
     "account_financial_report": {
       "installe": true,
-      "secondes": 45,
+      "secondes": 77,
       "avertissements": 0
     },
     "account_group_treasurer": {
       "installe": true,
-      "secondes": 38,
+      "secondes": 49,
       "avertissements": 0
     },
     "account_reconcile_oca": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 75,
       "avertissements": 0
     },
     "account_statement_base": {
       "installe": true,
-      "secondes": 40,
+      "secondes": 58,
       "avertissements": 0
     },
     "account_statement_import_base": {
       "installe": true,
-      "secondes": 40,
+      "secondes": 58,
       "avertissements": 0
     },
     "account_statement_import_camt": {
       "installe": true,
-      "secondes": 41,
+      "secondes": 58,
       "avertissements": 0
     },
     "account_statement_import_file": {
       "installe": true,
-      "secondes": 38,
+      "secondes": 59,
       "avertissements": 0
     },
     "account_statement_import_file_reconcile_oca": {
       "installe": true,
-      "secondes": 39,
+      "secondes": 61,
       "avertissements": 0
     },
     "account_statement_import_sheet_file": {
       "installe": true,
-      "secondes": 38,
+      "secondes": 60,
       "avertissements": 0
     },
     "account_statement_import_sheet_file_xlsx": {
       "installe": true,
-      "secondes": 39,
+      "secondes": 60,
       "avertissements": 0
     },
     "account_statement_import_xlsx_cells": {
       "installe": true,
-      "secondes": 40,
+      "secondes": 50,
       "avertissements": 0
     },
     "auditlog": {
       "installe": true,
-      "secondes": 16,
+      "secondes": 26,
       "avertissements": 0
     },
     "auditlog_security_rules": {
       "installe": true,
-      "secondes": 18,
+      "secondes": 21,
       "avertissements": 0
     },
     "base_user_role": {
       "installe": true,
-      "secondes": 16,
+      "secondes": 26,
       "avertissements": 0
     },
     "base_user_role_association": {
       "installe": true,
-      "secondes": 53,
+      "secondes": 80,
       "avertissements": 0
     },
     "base_user_role_auditlog": {
       "installe": true,
-      "secondes": 17,
+      "secondes": 27,
       "avertissements": 0
     },
     "date_range": {
       "installe": true,
-      "secondes": 17,
+      "secondes": 25,
       "avertissements": 0
     },
     "document_knowledge": {
       "installe": true,
-      "secondes": 17,
+      "secondes": 24,
       "avertissements": 0
     },
     "document_page": {
       "installe": true,
-      "secondes": 24,
+      "secondes": 40,
       "avertissements": 0
     },
     "document_page_access_group": {
       "installe": true,
-      "secondes": 24,
+      "secondes": 41,
       "avertissements": 0
     },
     "document_url": {
       "installe": true,
-      "secondes": 23,
+      "secondes": 37,
       "avertissements": 0
     },
     "fetchmail_keep_failed": {
       "installe": true,
-      "secondes": 23,
+      "secondes": 36,
       "avertissements": 0
     },
     "fetchmail_verify_certificate": {
       "installe": true,
-      "secondes": 22,
+      "secondes": 34,
       "avertissements": 0
     },
     "helpdesk_mgmt": {
       "installe": true,
-      "secondes": 25,
+      "secondes": 39,
       "avertissements": 0
     },
     "hr_recruitment_ai_screening": {
       "installe": true,
-      "secondes": 31,
+      "secondes": 48,
       "avertissements": 0
     },
     "hr_recruitment_helpdesk_mgmt": {
       "installe": true,
-      "secondes": 33,
+      "secondes": 53,
       "avertissements": 0
     },
     "hr_recruitment_mail_reference": {
       "installe": true,
-      "secondes": 31,
+      "secondes": 50,
       "avertissements": 0
     },
     "hr_recruitment_mail_triage": {
       "installe": true,
-      "secondes": 31,
+      "secondes": 53,
       "avertissements": 0
     },
     "l10n_fr_association": {
       "installe": true,
-      "secondes": 40,
+      "secondes": 66,
       "avertissements": 0
     },
     "l10n_fr_association_mis_report": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 65,
       "avertissements": 0
     },
     "l10n_fr_association_mis_report_instance": {
       "installe": true,
-      "secondes": 43,
+      "secondes": 58,
       "avertissements": 0
     },
     "l10n_fr_hr_holidays_default_leave_type": {
       "installe": true,
-      "secondes": 31,
+      "secondes": 46,
       "avertissements": 0
     },
     "l10n_fr_siret": {
       "installe": true,
-      "secondes": 23,
+      "secondes": 35,
       "avertissements": 0
     },
     "mail_gateway_no_echo": {
       "installe": true,
-      "secondes": 23,
+      "secondes": 32,
       "avertissements": 0
     },
     "mail_gateway_original_sender": {
       "installe": true,
-      "secondes": 23,
+      "secondes": 34,
       "avertissements": 0
     },
     "mis_builder": {
       "installe": true,
-      "secondes": 40,
+      "secondes": 60,
       "avertissements": 0
     },
     "ocnp_demo": {
       "installe": true,
-      "secondes": 1351,
+      "secondes": 95,
       "avertissements": 0
     },
     "project_hr": {
       "installe": true,
-      "secondes": 33,
+      "secondes": 50,
       "avertissements": 0
     },
     "project_task_description_template": {
       "installe": true,
-      "secondes": 29,
+      "secondes": 43,
       "avertissements": 0
     },
     "report_xlsx": {
       "installe": true,
-      "secondes": 16,
+      "secondes": 24,
       "avertissements": 0
     },
     "scheduler_error_mailer": {
       "installe": true,
-      "secondes": 23,
+      "secondes": 32,
       "avertissements": 0
     },
     "sentry": {
       "installe": true,
-      "secondes": 16,
+      "secondes": 19,
       "avertissements": 0
     },
     "server_environment": {
       "installe": true,
-      "secondes": 16,
+      "secondes": 21,
       "avertissements": 0
     },
     "server_environment_ir_config_parameter": {
       "installe": true,
-      "secondes": 16,
+      "secondes": 21,
       "avertissements": 0
     },
     "sign_esignatures_com": {
       "installe": true,
-      "secondes": 23,
+      "secondes": 41,
       "avertissements": 0
     },
     "sign_esignatures_com_crm": {
       "installe": true,
-      "secondes": 29,
+      "secondes": 50,
       "avertissements": 0
     },
     "sign_esignatures_com_hr": {
       "installe": true,
-      "secondes": 1306,
+      "secondes": 35,
       "avertissements": 0
     },
     "sign_esignatures_com_hr_recruitment": {
       "installe": true,
-      "secondes": 1315,
+      "secondes": 39,
       "avertissements": 0
     },
     "sign_esignatures_com_sharepoint": {
       "installe": true,
-      "secondes": 27,
+      "secondes": 24,
       "avertissements": 0
     },
     "sign_oca": {
       "installe": true,
-      "secondes": 24,
+      "secondes": 31,
       "avertissements": 0
     },
     "subscription_oca": {
       "installe": true,
-      "secondes": 42,
+      "secondes": 53,
       "avertissements": 0
     },
     "subscription_oca_partner_access": {
       "installe": true,
-      "secondes": 44,
+      "secondes": 40,
       "avertissements": 0
     }
   },
   "ensemble": {
     "installe": true,
-    "secondes": 197,
+    "secondes": 147,
     "avertissements": 0,
     "pays": "FR",
     "modules_odoo_ajoutes": 24,
@@ -301,7 +301,8 @@
     },
     {
       "scenario": "Mission bénévole : suivie d'une étape à l'autre",
-      "reussi": true
+      "reussi": false,
+      "erreur": "AccessError: Oups ! On dirait que vous êtes tombé sur des enregistrements top secrets.  Désolé, Bénévole d'essai (id=5) n'a pas d'accès 'lire' à : - Projet (project.project)  Si vous avez vraiment besoin d'un accès, vous pouvez peut-être convaincre votre sympathique administrateur en lui offrant des (check_access, ligne 4121)"
     },
     {
       "scenario": "Subvention : un dossier passe à « gagné »",

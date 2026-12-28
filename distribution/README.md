@@ -115,5 +115,9 @@ les catégories « Dons » ou « Cotisations ». Sans cela, ou sans compte sur l
 échoue (défaut de `subscription_oca`, correction proposée chez l'OCA : contract n° 1511).
 
 Les commits du verrou se reprennent depuis un dépôt Odoo avec
-`python scripts/inventaire_modules.py --verrou CHEMIN`. Après un essai,
+`python scripts/inventaire_modules.py --verrou CHEMIN` : cette reprise remplace **tous** les commits,
+y compris ceux qui ont été avancés ici. Après un essai,
 `python scripts/inventaire_modules.py` régénère la matrice.
+
+Un commit verrouillé ne reçoit aucun correctif. `python scripts/veille_verrou.py` liste les modules
+dont le code a changé chez l'OCA depuis leur verrouillage, sans rien télécharger ni modifier.

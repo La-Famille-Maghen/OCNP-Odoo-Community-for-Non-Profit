@@ -1,6 +1,6 @@
 # Guides d'utilisation
 
-Pour les bénévoles et les membres du bureau qui découvrent OCNP : onze tâches courantes d'une
+Pour les bénévoles et les membres du bureau qui découvrent OCNP : douze tâches courantes d'une
 association, pas à pas.
 
 > **En préparation.** OCNP n'est pas encore publié. Ces étapes ont été jouées à l'écran du 24 au
@@ -10,7 +10,9 @@ association, pas à pas.
 >   missions, subvention, demande d'aide et document, une fois les réglages de départ faits ;
 > - avec un compte qui n'a que le rôle « Trésorier » : rapprochement bancaire, import d'un relevé,
 >   bilan et compte de résultat ;
-> - les candidatures, avec le compte administrateur.
+> - les candidatures, avec le compte administrateur ;
+> - la signature d'un document, avec l'administrateur et un compte portail (28 décembre 2026, sur une
+>   base sans l'exemple).
 >
 > Les parties « une seule fois » (articles, tableau de missions) demandent l'administrateur. Pour un
 > « Bénévole » en compte interne, les guides n'ont pas été rejoués
@@ -37,6 +39,7 @@ Pas encore installé ? [Essayer OCNP sur votre ordinateur](installation.md). Pou
 | suivre les demandes reçues | [Demande d'aide](demande-aide.md) | Assistance |
 | tenir un document à jour | [Document](document.md) | Connaissances |
 | recevoir et trier des candidatures | [Candidatures](candidatures.md) | Recrutement |
+| faire signer un document | [Signature](signature.md) | Signature |
 
 ## Avant de commencer : les réglages de départ
 
@@ -84,7 +87,8 @@ Quelques écrans ne sont pas traduits, par exemple la description des colonnes d
 (« Statement Sheet Mappings »), « Invoice address » et « Delivery address »
 (abonnements), « Browse Wiki Content » et « Security » (documents), « Other Info »
 (rapprochement), « Default » (colonne d'un état que vous préparez vous-même), « User Roles »
-(rôles d'une personne) ou « No » (droits d'accès, pour « aucun »). Certains messages d'erreur s'affichent aussi en anglais, par
+(rôles d'une personne), « No » (droits d'accès, pour « aucun ») ou « Signature Requests »
+(signature, côté signataire). Certains messages d'erreur s'affichent aussi en anglais, par
 exemple à l'import d'un relevé.
 
 ---

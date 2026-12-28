@@ -8,11 +8,14 @@
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B5 | La présentation annonce des modules « à identifier » alors que l'instance interne en utilise | Documentation en retard | Réaligner le § 5.1 après validation des états |
 | B12 | `subscription_oca` ne produit pas la facture d'un don régulier quand ni l'article ni sa catégorie n'ont de compte de produit (24/12/2026) | Don régulier bloqué si l'article est hors des catégories « Dons » et « Cotisations » | Correction proposée en amont (OCA/contract n° 1511) ; ranger l'article dans l'une de ces catégories évite le défaut |
+| B13 | `sign_oca` annonce au signataire un courriel avec le document final, envoyé seulement si l'option de la société est cochée ; la pièce jointe s'appelle « data », sans extension (28/12/2026) | Signataire qui attend un courriel ou reçoit un fichier qu'il ne sait pas ouvrir | Cocher l'option ([guide](guides/signature.md)) ; proposer un correctif à OCA/sign |
+| B14 | Plusieurs libellés de `sign_oca` restent en anglais, dont ceux que voit le signataire (28/12/2026) | Écrans moins clairs pour les signataires | Proposer les traductions à l'OCA |
 
 ## Bugs corrigés
 
 | Constat | Cause | Correction |
 |---|---|---|
+| La signature libre distribuée précédait des correctifs publiés par l'OCA | Commit verrouillé jamais comparé à l'amont | Verrou de `sign_oca` avancé et écrans rejoués ; `scripts/veille_verrou.py` pour les suivants (28/12/2026) |
 | Licence du dépôt (GPL-3.0) sans lien clair avec les modules en AGPL-3 (B4) | Une seule licence affichée pour des composants qui en ont plusieurs | Une licence par partie du projet, décrite dans [LICENSES.md](../LICENSES.md) (24/12/2026) |
 | Même l'administrateur ne pouvait pas saisir de ligne de relevé bancaire (B11) | La fiche d'un utilisateur ne propose pas les droits comptables nécessaires | Module `account_group_treasurer` : un rôle « Trésorier », attribué à personne, qui comprend toutes les fonctions comptables (24/12/2026) |
 | Sur une base française neuve, aucun paramètre ne s'enregistrait, avec le seul message « Champs obligatoires manquants » | `l10n_fr_hr_holidays` rend le « Type de congé payé de la société » obligatoire mais le laisse vide | Module `l10n_fr_hr_holidays_default_leave_type`, avec un test qui reproduit le blocage (24/12/2026) |
@@ -148,3 +151,6 @@
   la vue partagée, et aucun test des comptes internes ne le voit.
 - Avant d'écrire un correctif pour un module OCA, chercher s'il existe déjà en amont : il suffit
   souvent de mettre à jour le commit verrouillé.
+- Un commit verrouillé ne reçoit aucun correctif. Lancer `python scripts/veille_verrou.py`
+  régulièrement, et lire d'abord les nouveautés des modules qui touchent aux droits, au portail ou à
+  la signature. Ensuite rejouer les écrans concernés : les tests seuls ne suffisent pas.

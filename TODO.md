@@ -1,6 +1,6 @@
 # TODO — OCNP
 
-Dernière mise à jour : 27/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
+Dernière mise à jour : 28/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
 
 ## À faire par Rostant (débloque le reste)
 
@@ -59,8 +59,14 @@ Dernière mise à jour : 27/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Connecteurs de signature électronique eSignatures.com de LFM copiés : cinq modules (25/12/2026)
 - [x] Signature : le jeton se saisit dans l'installation réelle (`production.services.conf`), avec la
       marche à suivre dans le guide ; essayé avec un jeton factice (27/12/2026)
-- [ ] Signature : essayer avec un compte eSignatures.com ; essayer les écrans de la signature libre
-      `sign_oca`
+- [ ] Signature : essayer avec un compte eSignatures.com
+- [x] Signature libre `sign_oca` : verrou avancé à la version OCA du 26/12, écrans essayés du modèle
+      au document signé, [guide](docs/guides/signature.md) (28/12/2026)
+- [ ] Signature libre : proposer à OCA/sign les traductions manquantes et le courriel du document
+      signé (B13 et B14 du [suivi](docs/SUIVI.md))
+- [ ] Signature libre : décider quel rôle la prépare (aucun ne l'a aujourd'hui)
+- [ ] Relire les nouveautés de l'OCA sur les autres modules du verrou
+      (`python scripts/veille_verrou.py`), puis avancer ceux qui le justifient
 - [x] [Rôles](docs/roles.md) « Secrétaire », « Bénévole » et « Trésorier » : proposition validée, module
       `base_user_role_association`, compte portail pour les bénévoles essayé à l'écran (25/12/2026)
 - [x] `project_hr` mis à jour : la fiche d'une mission ne s'ouvrait pas depuis un compte portail

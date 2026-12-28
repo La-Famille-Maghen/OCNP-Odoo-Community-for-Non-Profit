@@ -194,10 +194,10 @@ Tenez également le serveur à jour (`sudo apt update && sudo apt upgrade`).
 
 ## 9. Brancher la signature électronique (facultatif)
 
-OCNP contient la signature libre `sign_oca`, sans rien à brancher (ses écrans n'ont pas encore été
-essayés), et des connecteurs vers eSignatures.com, un service **payant** et extérieur : les documents
-et les coordonnées des signataires lui sont transmis. Informez les personnes concernées et inscrivez-le
-au registre des traitements.
+OCNP contient la [signature libre](signature.md) `sign_oca`, sans rien à brancher, et des
+connecteurs vers eSignatures.com, un service **payant** et extérieur : les documents et les
+coordonnées des signataires lui sont transmis. Informez les personnes concernées et inscrivez-le au
+registre des traitements.
 
 1. Créez un compte sur eSignatures.com et relevez votre jeton d'API.
 2. Dans `distribution/production.services.conf`, retirez les `#` de la section et collez le jeton :

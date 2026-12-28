@@ -30,7 +30,10 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
   service payant à [brancher](../docs/guides/installation-reelle.md#9-brancher-la-signature-électronique-facultatif),
   en plus de la signature libre `sign_oca` ;
 - un [journal des connexions et des changements de droits](modules/auditlog_security_rules/readme/DESCRIPTION.md),
-  [rôles compris](modules/base_user_role_auditlog/readme/DESCRIPTION.md), purgé après 180 jours ;
+  [rôles compris](modules/base_user_role_auditlog/readme/DESCRIPTION.md), purgé après 180 jours. Si
+  l'association installe les règles d'automatisation d'Odoo, un
+  [correctif](modules/auditlog_base_automation/readme/DESCRIPTION.md) s'ajoute seul pour que le journal
+  continue d'écrire ;
 - trois modules de messagerie écrits par La Famille Maghen, dont la
   [conservation des courriels que le traitement rejette](modules/fetchmail_keep_failed/readme/DESCRIPTION.md) ;
 - cinq modules de recrutement : une [référence sur chaque offre](modules/hr_recruitment_mail_reference/readme/DESCRIPTION.md),

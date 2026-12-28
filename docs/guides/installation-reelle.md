@@ -80,6 +80,10 @@ est obtenu et renouvelé tout seul. Votre identifiant est l'adresse de courriel 
    à chacun son [rôle](../roles.md).
 4. Regardez le **site public** : il est en ligne dès l'installation (accueil, événements, boutique,
    postes…), avec des pages par défaut. Personnalisez-les ou dépubliez celles que vous n'utilisez pas.
+5. Quand une tâche automatique échoue, l'alerte (en anglais, « Scheduler … FAILED ») part à
+   l'adresse donnée à l'installation. Pour en changer, ou sur une installation antérieure au
+   28/12/2026 : en mode développeur, **Paramètres > Technique > Modèles d'e-mail > Scheduler Error**,
+   champs de l'expéditeur et du destinataire.
 
 ## 4. Sauvegarder
 

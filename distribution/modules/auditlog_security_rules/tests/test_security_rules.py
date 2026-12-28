@@ -67,7 +67,15 @@ class TestSecurityRules(TransactionCase):
         rule.set_to_draft()
         rule.log_type = "fast"
         rule.set_to_confirmed()
-        self.addCleanup(rule.set_to_draft)
+
+        def restore():
+            # The rollback does not bring the patches back: the tests that
+            # follow would run without the rule on users.
+            rule.set_to_draft()
+            rule.log_type = "full"
+            rule.set_to_confirmed()
+
+        self.addCleanup(restore)
         user = self.env["res.users"].create(
             {"name": "Fast", "login": "fast", "password": SECRET + "3"}
         )

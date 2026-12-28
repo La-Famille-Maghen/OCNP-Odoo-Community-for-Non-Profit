@@ -32,8 +32,9 @@ Pour arrêter : **Annuler l'abonnement**.
 
 ## Ce que ce guide ne couvre pas
 
-- La facturation automatique à la date prévue : elle existe dans le module, mais n'a pas été
-  attendue ni vérifiée à l'écran.
+- La facturation automatique à la date prévue : le traitement planifié, lancé à la main sur une
+  base d'essai, produit bien la facture. Une échéance réelle n'a pas été attendue, et rien n'a
+  été vérifié à l'écran.
 - Le prélèvement bancaire automatique.
 
 [Retour aux guides](README.md)

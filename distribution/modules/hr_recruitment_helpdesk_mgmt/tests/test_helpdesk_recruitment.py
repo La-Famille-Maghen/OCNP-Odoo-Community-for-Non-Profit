@@ -1,6 +1,7 @@
 # Copyright 2026 La Famille Maghen
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 import base64
+from email.message import EmailMessage
 
 from odoo.tests import TransactionCase, tagged
 
@@ -31,8 +32,11 @@ class TestHelpdeskRecruitment(TransactionCase):
         cls.env["ir.config_parameter"].sudo().set_param(KEYWORDS_PARAM, False)
 
     def _new_ticket(self, subject, body, email=_EMAIL):
+        # Odoo's parser fills both keys with the sender; helpdesk_mgmt reads
+        # one or the other depending on its version.
         return self.env["helpdesk.ticket"].message_new(
-            {"from": email, "subject": subject, "body": body}, custom_values={}
+            {"from": email, "email_from": email, "subject": subject, "body": body},
+            custom_values={},
         )
 
     def _post(self, ticket, body=_BODY, subject="Job application", **kwargs):
@@ -220,6 +224,24 @@ class TestHelpdeskRecruitment(TransactionCase):
         ticket = self._french_company_receives("Voici le résumé de la réunion.")
         self.assertFalse(self._applicants())
         self.assertTrue(ticket.active)
+
+    def test_email_through_the_gateway(self):
+        # No shortcut: the raw message goes through Odoo's parser and routing,
+        # as a fetched one does.
+        team = self._team("gateway-test")
+        message = EmailMessage()
+        message["From"] = f'"Alex" <{_EMAIL}>'
+        message["To"] = team.alias_id.alias_full_name
+        message["Subject"] = "Job application"
+        message["Message-Id"] = "<gateway@client.example.org>"
+        message.set_content(_BODY)
+        message.add_attachment(
+            _PDF_CONTENT, maintype="application", subtype="pdf", filename="cv.pdf"
+        )
+        self.env["mail.thread"].message_process(False, message.as_bytes())
+        applicant = self._applicants()
+        self.assertEqual(len(applicant), 1)
+        self.assertEqual(self._pdf_count(applicant), 1)
 
     def test_only_the_address_is_kept(self):
         ticket = self._new_ticket("Job application", _BODY, email=f'"Alex" <{_EMAIL}>')

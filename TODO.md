@@ -68,6 +68,8 @@ Dernière mise à jour : 28/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Verrou : dix-neuf autres modules OCA avancés à leurs versions du 28/12/2026
 - [ ] Proposer à `OCA/project` la correction de `project_task_description_template` (B15 du
       [suivi](docs/SUIVI.md)), puis l'avancer à son tour
+- [x] Journal d'audit et règles d'automatisation : module de liaison `auditlog_base_automation` repris de
+      LFM, ajouté seul quand l'association installe ces règles (28/12/2026)
 - [x] [Rôles](docs/roles.md) « Secrétaire », « Bénévole » et « Trésorier » : proposition validée, module
       `base_user_role_association`, compte portail pour les bénévoles essayé à l'écran (25/12/2026)
 - [x] `project_hr` mis à jour : la fiche d'une mission ne s'ouvrait pas depuis un compte portail

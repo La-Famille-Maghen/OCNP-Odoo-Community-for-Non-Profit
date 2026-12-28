@@ -7,7 +7,7 @@
 | B7 | Numéro de téléphone différent entre maghen.org et le site OCNP | Contact erroné | Corriger maghen.org et maghen.fr |
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B5 | La présentation annonce des modules « à identifier » alors que l'instance interne en utilise | Documentation en retard | Réaligner le § 5.1 après validation des états |
-| B12 | `subscription_oca` ne produit pas la facture d'un don régulier quand ni l'article ni sa catégorie n'ont de compte de produit (24/12/2026) | Don régulier bloqué si l'article est hors des catégories « Dons » et « Cotisations » | Correction proposée en amont (OCA/contract n° 1511) ; ranger l'article dans l'une de ces catégories évite le défaut |
+| B12 | `subscription_oca` ne produit pas la facture d'un don régulier quand ni l'article ni sa catégorie n'ont de compte de produit (24/12/2026 ; toujours le cas le 28/12, tâche planifiée comprise) | Don régulier bloqué si l'article est hors des catégories « Dons » et « Cotisations » | Correction proposée en amont (OCA/contract n° 1511) ; ranger l'article dans l'une de ces catégories évite le défaut |
 | B13 | `sign_oca` annonce au signataire un courriel avec le document final, envoyé seulement si l'option de la société est cochée ; la pièce jointe s'appelle « data », sans extension (28/12/2026) | Signataire qui attend un courriel ou reçoit un fichier qu'il ne sait pas ouvrir | Cocher l'option ([guide](guides/signature.md)) ; proposer un correctif à OCA/sign |
 | B14 | Plusieurs libellés de `sign_oca` restent en anglais, dont ceux que voit le signataire (28/12/2026) | Écrans moins clairs pour les signataires | Proposer les traductions à l'OCA |
 | B15 | La version récente de `project_task_description_template` (19.0.1.1.0) empêche un compte portail à accès limité d'ouvrir sa mission (28/12/2026) | Partage des missions avec les bénévoles bloqué | Module gardé à la version 19.0.1.0.2 ; proposer à OCA/project de calculer le champ avec les droits du système |
@@ -38,9 +38,17 @@
 | Un courriel rejeté au traitement disparaissait : lu (IMAP) ou supprimé (POP), avec une seule ligne de journal | Comportement de la relève d’Odoo | Module `fetchmail_keep_failed` : le message est conservé et rejouable (25/12/2026) |
 | Depuis un compte portail, la fiche d’une mission partagée ne s’ouvrait pas, sans message | `project_hr` ajoutait aux vues un champ fermé au portail | Verrou mis à jour sur la version corrigée par l’OCA (OCA/project n° 1876), et contrôle ajouté au parcours « Mission bénévole » (25/12/2026) |
 | Un rôle donné ou retiré depuis la fiche du rôle ne laissait aucune trace dans le journal d’audit | `base_user_role` applique les groupes sans repasser par la méthode que le journal surveille | Module `base_user_role_auditlog` : les rôles et leurs attributions sont tracés (26/12/2026) |
+| Le journal d’audit cessait d’écrire, sans message, après l’enregistrement d’une règle d’automatisation ou l’ajout d’un champ personnalisé, `base_automation` installé (B16) | Les règles d’automatisation retirent les méthodes surveillées, qu’`auditlog` croit toujours en place | Module `auditlog_base_automation` (repris de LFM), installé seul ; ses deux essais échouent sans lui (28/12/2026) |
+| L’alerte d’une tâche planifiée en échec partait à l’adresse fictive d’OdooBot (`example.com`) : personne n’était prévenu | Le modèle de `scheduler_error_mailer` écrit à l’utilisateur de la tâche | `exploiter.py installer` l’adresse à l’administrateur ; à faire une fois à la main sur une installation antérieure ([guide](guides/installation-reelle.md#3-après-la-première-connexion)) (28/12/2026) |
 
 ## Leçons apprises
 
+- Les tests de l’OCA lancés sur la base vierge française échouent en partie à cause de la base (texte attendu
+  en anglais, pas de journal de vente) : comparer avant et après mise à jour, sur la même sorte de base.
+- Un test qui imite l’arrivée d’un courriel remplit les mêmes champs que le lecteur d’Odoo, ou passe par
+  `message_process` : une imitation incomplète a cassé à la mise à jour d’un module voisin.
+- Odoo n’installe pas de lui-même un module de liaison (`auto_install`) arrivé après les modules qu’il relie :
+  la mise à jour doit le demander (`exploiter.py`).
 - Un module qui en surveille un autre se vérifie avec lui : les tests de chacun passaient, et le rôle
   donné depuis sa fiche n’était pas tracé.
 - Avec plusieurs bases sur un même serveur, les liens envoyés par courriel (invitation, mot de passe)

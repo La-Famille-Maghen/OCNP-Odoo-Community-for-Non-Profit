@@ -174,6 +174,8 @@
   serveur), ni traduire les messages écrits en Python.
 - La pièce jointe d’un champ binaire porte le nom du champ, et les recherches ordinaires l’écartent :
   pour vérifier un envoi, regarder le courriel préparé, pas la fiche.
+- Chercher « 0 failed » dans un journal accepte aussi « 10 failed » : exiger qu'aucun chiffre ne précède,
+  et contrôler aussi le code de sortie (`distribution/verifier_installation.py`).
 - Un commit verrouillé ne reçoit aucun correctif. Lancer `python scripts/veille_verrou.py`
   régulièrement, et lire d'abord les nouveautés des modules qui touchent aux droits, au portail ou à
   la signature. Ensuite rejouer les écrans concernés : les tests seuls ne suffisent pas.

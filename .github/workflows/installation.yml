@@ -1,11 +1,15 @@
 name: Installation sur base vierge
 
+# Pas à chaque push : la même vérification se joue sur le poste avant de commiter
+# (python distribution/verifier_installation.py), pour ménager les serveurs.
+# Ici : les demandes de fusion, et à la demande (par exemple après un changement propre à Linux).
 on:
-  push:
-    branches: [main]
-    paths: ["distribution/**", ".github/workflows/installation.yml"]
   pull_request:
-    paths: ["distribution/**", ".github/workflows/installation.yml"]
+    paths:
+      - "distribution/**"
+      - "!distribution/**/*.md"
+      - "!distribution/resultats-installation.json"
+      - ".github/workflows/installation.yml"
   workflow_dispatch:
 
 permissions:
@@ -22,23 +26,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
-      - name: Télécharger les modules aux commits verrouillés
-        run: python3 distribution/recuperer_modules.py
-      - name: Installer chaque module, puis l'ensemble
-        run: python3 distribution/tester_installation.py --simultanes 2 --rapport rapport.json
-      - name: Tests des modules d'OCNP (plan comptable, base d'exemple)
-        run: |
-          C="docker compose -f distribution/compose.yaml"
-          $C up -d --wait db
-          $C run --rm --no-deps -T --entrypoint bash odoo -c 'odoo db --db_host "$HOST" --db_user "$USER" --db_password "$PASSWORD" init --language fr_FR --country FR tests_ocnp'
-          # Tous les modules d'OCNP présents dans distribution/modules, un nouveau n'a rien à déclarer ici.
-          M=$(cd distribution/modules && ls -d */ | tr -d / | paste -sd,)
-          $C run --rm --no-deps -T odoo odoo -d tests_ocnp -i "$M" --test-enable --test-tags "/${M//,/,/}" --stop-after-init 2>&1 | tee tests.log
-          # Exige au moins un test joué : une étiquette mal écrite n'en lancerait aucun sans erreur.
-          grep -E "0 failed, 0 error\(s\) of [1-9][0-9]* tests" tests.log
-      - name: Script d'installation d'essai (celui du guide)
-        # Le script ne rend la main avec succès que si la page de connexion répond.
-        run: python3 distribution/installer_essai.py --demo --remplacer
+      - name: Installations et tests sur base vierge (la même commande que sur le poste)
+        run: python3 distribution/verifier_installation.py base --rapport rapport.json
       - if: always()
         uses: actions/upload-artifact@v7
         with:

@@ -68,10 +68,21 @@ Pour un usage réel (HTTPS, sauvegardes chiffrées, mises à jour), [`exploiter.
 [`compose.production.yaml`](compose.production.yaml) : voir le
 [guide d'installation réelle](../docs/guides/installation-reelle.md).
 [`essayer_exploitation.py`](essayer_exploitation.py) rejoue ce guide de l'installation à la mise à
-jour, sur `localhost`, avec des réglages jetables et dans un projet Docker à part ; la vérification
-GitHub le lance quand la distribution change.
+jour, sur `localhost`, avec des réglages jetables et dans un projet Docker à part.
 
 Il faut Docker avec Compose, Git et Python 3.
+
+Avant de proposer un changement de la distribution, tout vérifier sur son poste, sans toucher à sa
+base d'essai :
+
+```sh
+python distribution/verifier_installation.py         # tout ; « base » ou « reel » pour une partie
+```
+
+GitHub joue la même vérification pour les demandes de fusion et à la demande, pas à chaque envoi sur
+la branche principale.
+
+Pour tester seulement les installations :
 
 ```sh
 python distribution/recuperer_modules.py      # télécharge les modules dans distribution/addons/

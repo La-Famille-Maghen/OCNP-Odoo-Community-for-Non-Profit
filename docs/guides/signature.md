@@ -9,8 +9,10 @@ signé. Menu **Signature**.
 > [service dédié](installation-reelle.md#9-brancher-la-signature-électronique-facultatif).
 
 Ce guide a été joué à l'écran le 28 décembre 2026, avec le compte administrateur pour préparer, puis
-pour signer un compte portail et une personne sans compte. L'envoi des courriels par un vrai
-fournisseur n'a pas été essayé.
+pour signer un compte portail et une personne sans compte. Le 29 décembre, une personne sans compte a
+signé **au doigt**, sur un écran de téléphone simulé ; la page de remerciement qui suit s'affiche en
+tout petit et en anglais, la signature est pourtant bien enregistrée. Un vrai téléphone et l'envoi
+des courriels par un vrai fournisseur n'ont pas été essayés.
 
 ## Réglages de départ
 

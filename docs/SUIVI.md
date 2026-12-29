@@ -12,6 +12,8 @@
 | B14 | Plusieurs libellés de `sign_oca` restent en anglais, dont ceux que voit le signataire (28/12/2026) | Écrans moins clairs pour les signataires | Proposer les traductions à l'OCA |
 | B15 | La version récente de `project_task_description_template` (19.0.1.1.0) empêche un compte portail à accès limité d'ouvrir sa mission (28/12/2026) | Partage des missions avec les bénévoles bloqué | Module gardé à la version 19.0.1.0.2 ; proposer à OCA/project de calculer le champ avec les droits du système |
 | B17 | Traductions françaises de l’OCA abîmées ou fausses : des « ?? » à la place des accents dans `account_financial_report` (« Uniquement les ??critures comptabilis??es »), et l’étape d’abonnement « Raison » pour « Ready to start » (`subscription_oca`). Déjà dans les versions précédentes (28/12/2026) | Libellés incompréhensibles dans les rapports comptables et les abonnements | Corriger sur la plateforme de traduction de l’OCA |
+| B18 | `mis_builder` donne le même nom anglais aux fichiers du bilan et du compte de résultat (« Instance MIS report… »), et finit le tableur par « Generated on » (29/12/2026) | Le second fichier téléchargé peut être pris pour le premier | Renommer les fichiers à la main ([guide](guides/bilan-compte-de-resultat.md)) ; proposer un correctif à OCA/mis-builder |
+| B19 | `sign_oca` sur téléphone : la page de remerciement n'est pas adaptée au petit écran (texte minuscule, en anglais), et le logo occupe la moitié de l'écran au-dessus du document. La signature aboutit (29/12/2026) | Signataire qui doute d'avoir réussi | Proposer un correctif à OCA/sign, avec B14 |
 
 ## Bugs corrigés
 

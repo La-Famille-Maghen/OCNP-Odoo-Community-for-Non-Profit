@@ -17,6 +17,12 @@ l'année précédente. Il faut [le rôle « Trésorier »](README.md#3-le-rôle-
 
 Sur le bilan, le total de l'actif doit être égal au total du passif.
 
+## Garder une copie
+
+En haut de l'écran **Prévisualisation**, **Imprimer** produit un PDF et **Export** un tableur
+(XLSX). Les deux états donnent **le même nom de fichier** (« Instance MIS report… ») : renommez
+chaque fichier dès son téléchargement.
+
 ## Si votre exercice n'est pas l'année civile
 
 Préparez vos propres états à partir des mêmes modèles. Il faut le rôle « Trésorier » **et** la ligne
@@ -38,7 +44,6 @@ Le bilan est une photographie : **De** et **à** portent la même date, celle de
 
 ## Ce que ce guide ne couvre pas
 
-- Les boutons **Imprimer** et **Export** : proposés à l'écran, non essayés.
 - La clôture de l'exercice : non essayée.
 
 [Retour aux guides](README.md)

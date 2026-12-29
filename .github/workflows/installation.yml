@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Un nouveau push contient les précédents : la vérification en cours n'a plus d'intérêt.
+concurrency:
+  group: installation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   installer:
     runs-on: ubuntu-latest

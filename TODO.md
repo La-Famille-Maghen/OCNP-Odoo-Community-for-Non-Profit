@@ -152,8 +152,10 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] [Guide d'installation d'essai](docs/guides/installation.md) (25/12/2026)
 - [x] [Guide d'installation pour un usage réel](docs/guides/installation-reelle.md) : HTTPS, une seule
       base, sauvegardes chiffrées, restauration et mise à jour, essayés sur un poste (26/12/2026)
+- [x] Mise à jour d'une version à la suivante, et reconstruction d'un serveur perdu (rejouée sur GitHub)
+      (29/12/2026)
 - [ ] Éprouver ce guide sur un serveur Linux en ligne : certificat d'un vrai domaine, courrier,
-      sauvegarde planifiée, mise à jour entre deux versions
+      sauvegarde planifiée
 - [x] Installation réelle : copie des sauvegardes hors du serveur et commande `verifier` avec témoin
       extérieur, essayées sur un poste (26/12/2026)
 

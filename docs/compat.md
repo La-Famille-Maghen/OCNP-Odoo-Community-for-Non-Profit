@@ -15,7 +15,7 @@
 | `account_statement_import_xlsx_cells` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `auditlog_base_automation` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `auditlog_security_rules` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
-| `base_user_role_association` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
+| `base_user_role_association` | OCNP | 19.0.1.2.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `base_user_role_auditlog` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `fetchmail_keep_failed` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `fetchmail_verify_certificate` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
@@ -36,13 +36,13 @@
 | `sign_esignatures_com_hr` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com_hr_recruitment` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com_sharepoint` | OCNP | 19.0.1.0.1 | AGPL-3 | — | — | Installé le 29/12/2026 |
-| `sign_oca_fixes` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
+| `sign_oca_fixes` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `subscription_oca_fixes` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `subscription_oca_partner_access` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `account_budget_oca` | OCA | 19.0.1.3.0 | LGPL-3 | OCA/account-budgeting | `1b8dc8ca65eb` | Installé le 29/12/2026 |
-| `account_financial_report` | OCA | 19.0.1.0.1 | AGPL-3 | OCA/account-financial-reporting | `35fc960a581b` | Installé le 29/12/2026 |
-| `account_reconcile_oca` | OCA | 19.0.1.2.3 | AGPL-3 | OCA/account-reconcile | `3878aff3c54b` | Installé le 29/12/2026 |
-| `account_statement_base` | OCA | 19.0.1.0.1 | LGPL-3 | OCA/account-reconcile | `3878aff3c54b` | Installé le 29/12/2026 |
+| `account_financial_report` | OCA | 19.0.1.0.2 | AGPL-3 | OCA/account-financial-reporting | `5c895986d7b6` | Installé le 29/12/2026 |
+| `account_reconcile_oca` | OCA | 19.0.1.2.4 | AGPL-3 | OCA/account-reconcile | `87a63107266b` | Installé le 29/12/2026 |
+| `account_statement_base` | OCA | 19.0.1.0.1 | LGPL-3 | OCA/account-reconcile | `87a63107266b` | Installé le 29/12/2026 |
 | `account_statement_import_base` | OCA | 19.0.1.1.0 | LGPL-3 | OCA/bank-statement-import | `07eb94658742` | Installé le 29/12/2026 |
 | `account_statement_import_camt` | OCA | 19.0.1.0.0 | AGPL-3 | OCA/bank-statement-import | `d1acad803cd5` | Installé le 29/12/2026 |
 | `account_statement_import_file` | OCA | 19.0.1.0.1 | LGPL-3 | OCA/bank-statement-import | `07eb94658742` | Installé le 29/12/2026 |

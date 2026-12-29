@@ -6,10 +6,11 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**54 modules** ajoutés à Odoo Community : 29 de l'OCA, 25 propres à OCNP.
+**58 modules** ajoutés à Odoo Community : 29 de l'OCA, 29 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
+| `account_financial_report_fixes` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `account_group_treasurer` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `account_statement_import_xlsx_cells` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `auditlog_base_automation` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
@@ -28,12 +29,15 @@
 | `l10n_fr_hr_holidays_default_leave_type` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `mail_gateway_no_echo` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `mail_gateway_original_sender` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
+| `mis_builder_fixes` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `ocnp_demo` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com` | OCNP | 19.0.1.3.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com_crm` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com_hr` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com_hr_recruitment` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com_sharepoint` | OCNP | 19.0.1.0.1 | AGPL-3 | — | — | Installé le 29/12/2026 |
+| `sign_oca_fixes` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
+| `subscription_oca_fixes` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `subscription_oca_partner_access` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `account_budget_oca` | OCA | 19.0.1.3.0 | LGPL-3 | OCA/account-budgeting | `1b8dc8ca65eb` | Installé le 29/12/2026 |
 | `account_financial_report` | OCA | 19.0.1.0.1 | AGPL-3 | OCA/account-financial-reporting | `35fc960a581b` | Installé le 29/12/2026 |

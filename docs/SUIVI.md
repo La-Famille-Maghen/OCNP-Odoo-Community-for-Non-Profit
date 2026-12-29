@@ -11,6 +11,7 @@
 | B13 | `sign_oca` annonce au signataire un courriel avec le document final, envoyé seulement si l'option de la société est cochée ; la pièce jointe s'appelle « data », sans extension (28/12/2026) | Signataire qui attend un courriel ou reçoit un fichier qu'il ne sait pas ouvrir | Cocher l'option ([guide](guides/signature.md)) ; proposer un correctif à OCA/sign |
 | B14 | Plusieurs libellés de `sign_oca` restent en anglais, dont ceux que voit le signataire (28/12/2026) | Écrans moins clairs pour les signataires | Proposer les traductions à l'OCA |
 | B15 | La version récente de `project_task_description_template` (19.0.1.1.0) empêche un compte portail à accès limité d'ouvrir sa mission (28/12/2026) | Partage des missions avec les bénévoles bloqué | Module gardé à la version 19.0.1.0.2 ; proposer à OCA/project de calculer le champ avec les droits du système |
+| B17 | Traductions françaises de l’OCA abîmées ou fausses : des « ?? » à la place des accents dans `account_financial_report` (« Uniquement les ??critures comptabilis??es »), et l’étape d’abonnement « Raison » pour « Ready to start » (`subscription_oca`). Déjà dans les versions précédentes (28/12/2026) | Libellés incompréhensibles dans les rapports comptables et les abonnements | Corriger sur la plateforme de traduction de l’OCA |
 
 ## Bugs corrigés
 
@@ -38,6 +39,7 @@
 | Un courriel rejeté au traitement disparaissait : lu (IMAP) ou supprimé (POP), avec une seule ligne de journal | Comportement de la relève d’Odoo | Module `fetchmail_keep_failed` : le message est conservé et rejouable (25/12/2026) |
 | Depuis un compte portail, la fiche d’une mission partagée ne s’ouvrait pas, sans message | `project_hr` ajoutait aux vues un champ fermé au portail | Verrou mis à jour sur la version corrigée par l’OCA (OCA/project n° 1876), et contrôle ajouté au parcours « Mission bénévole » (25/12/2026) |
 | Un rôle donné ou retiré depuis la fiche du rôle ne laissait aucune trace dans le journal d’audit | `base_user_role` applique les groupes sans repasser par la méthode que le journal surveille | Module `base_user_role_auditlog` : les rôles et leurs attributions sont tracés (26/12/2026) |
+| Sous Windows, « Afficher » échouait sur les rapports comptables | Cinq fichiers au chemin de plus de 260 caractères n’étaient pas écrits, et Git finissait sans erreur | `recuperer_modules.py` autorise les chemins longs et refuse un module incomplet (28/12/2026) |
 | Le journal d’audit cessait d’écrire, sans message, après l’enregistrement d’une règle d’automatisation ou l’ajout d’un champ personnalisé, `base_automation` installé (B16) | Les règles d’automatisation retirent les méthodes surveillées, qu’`auditlog` croit toujours en place | Module `auditlog_base_automation` (repris de LFM), installé seul ; ses deux essais échouent sans lui (28/12/2026) |
 | L’alerte d’une tâche planifiée en échec partait à l’adresse fictive d’OdooBot (`example.com`) : personne n’était prévenu | Le modèle de `scheduler_error_mailer` écrit à l’utilisateur de la tâche | `exploiter.py installer` l’adresse à l’administrateur ; à faire une fois à la main sur une installation antérieure ([guide](guides/installation-reelle.md#3-après-la-première-connexion)) (28/12/2026) |
 
@@ -49,6 +51,8 @@
   `message_process` : une imitation incomplète a cassé à la mise à jour d’un module voisin.
 - Odoo n’installe pas de lui-même un module de liaison (`auto_install`) arrivé après les modules qu’il relie :
   la mise à jour doit le demander (`exploiter.py`).
+- Ouvrir chaque menu ne suffit pas : le parcours ne voyait pas un rapport comptable qui échouait au clic sur
+  « Afficher ».
 - Un module qui en surveille un autre se vérifie avec lui : les tests de chacun passaient, et le rôle
   donné depuis sa fiche n’était pas tracé.
 - Avec plusieurs bases sur un même serveur, les liens envoyés par courriel (invitation, mot de passe)

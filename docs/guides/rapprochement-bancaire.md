@@ -14,7 +14,11 @@ Relier une ligne du relevé de banque à la facture qu'elle paie.
 3. **Créer** : saisissez le **Libellé**, le **Partenaire** et le **Montant** de la ligne du relevé,
    puis **Sauvegarder**.
 4. Cliquez sur la ligne, ouvrez l'onglet **Lettrer** et cliquez sur la facture correspondante.
-5. **Valider**. La facture passe à **Payé**.
+5. Cliquez sur le bouton **Lettrer**, en haut. La facture passe à **Payé**.
+
+> **Cliquez bien sur la facture avant le bouton.** Le bouton est actif dès que la personne est
+> connue : sans ce clic, la ligne est mise sur son compte et la facture reste à payer. Pour corriger :
+> **Délettrer**, **Ok**, puis reprenez à l'étape 4.
 
 ![Écran de rapprochement : la ligne du relevé à gauche, la facture à relier en bas](img/rapprochement.webp)
 

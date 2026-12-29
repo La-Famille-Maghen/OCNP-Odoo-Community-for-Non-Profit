@@ -7,6 +7,7 @@ Seuls les dossiers des modules listés sont extraits de chaque dépôt.
 """
 import csv
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -36,8 +37,13 @@ def read_lock() -> list:
 
 
 def git(directory: Path, *args: str) -> str:
-    command = ["git", "-C", str(directory), "-c", "core.autocrlf=false", *args]
+    command = ["git", "-C", str(directory), "-c", "core.autocrlf=false", "-c", "core.longpaths=true", *args]
     return subprocess.run(command, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def chemin_long(path: Path) -> str:
+    """Sous Windows, ouvre aussi les fichiers dont le chemin dépasse 260 caractères."""
+    return f"\\\\?\\{path.resolve()}" if os.name == "nt" else str(path)
 
 
 def main() -> None:
@@ -49,7 +55,7 @@ def main() -> None:
     # Préparé à côté puis mis en place d'un coup : un téléchargement interrompu laisse l'ancien intact.
     nouveaux = ADDONS.with_name(ADDONS.name + ".partiel")
     if nouveaux.exists():
-        shutil.rmtree(nouveaux)
+        shutil.rmtree(chemin_long(nouveaux))
     nouveaux.mkdir()
     for (repository, commit), modules in sorted(groups.items()):
         source = CACHE / f"{repository.replace('/', '_')}_{commit[:12]}"
@@ -59,13 +65,17 @@ def main() -> None:
             git(source, "remote", "add", "origin", f"https://github.com/{repository}.git")
         git(source, "sparse-checkout", "set", *modules)
         git(source, "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit)
-        git(source, "checkout", "-q", "--detach", commit)
+        git(source, "checkout", "-q", "-f", "--detach", commit)
         if git(source, "rev-parse", "HEAD") != commit:
             sys.exit(f"{repository} : commit obtenu différent de {commit}")
+        # Git peut finir sans erreur en laissant des fichiers non écrits : le module serait à moitié là.
+        incomplet = git(source, "status", "--porcelain", "--", *modules)
+        if incomplet:
+            sys.exit(f"{repository}@{commit[:12]} : fichiers manquants ou modifiés dans {source} :\n{incomplet[:800]}")
         for module in modules:
             if not (source / module / "__manifest__.py").is_file():
                 sys.exit(f"{repository}@{commit[:12]} : module {module} introuvable")
-            shutil.copytree(source / module, nouveaux / module)
+            shutil.copytree(chemin_long(source / module), chemin_long(nouveaux / module))
         print(f"{repository}@{commit[:12]} : {', '.join(modules)}")
 
     # Marque lue par tester_installation.py : ces fichiers viennent bien des commits verrouillés.
@@ -73,7 +83,7 @@ def main() -> None:
         json.dumps({row["module"]: row["commit"] for row in rows}, indent=1), encoding="utf-8"
     )
     if ADDONS.exists():
-        shutil.rmtree(ADDONS)
+        shutil.rmtree(chemin_long(ADDONS))
     nouveaux.rename(ADDONS)
     print(f"{len(rows)} modules dans {ADDONS}")
 

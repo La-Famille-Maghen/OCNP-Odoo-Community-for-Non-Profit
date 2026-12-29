@@ -85,8 +85,8 @@ congé payé de la société** : choisissez **Congés payés**. OCNP le remplit 
 
 Quelques écrans ne sont pas traduits, par exemple la description des colonnes d'un relevé
 (« Statement Sheet Mappings »), « Invoice address » et « Delivery address »
-(abonnements), « Browse Wiki Content » et « Security » (documents), « Other Info »
-(rapprochement), « Default » (colonne d'un état que vous préparez vous-même), « User Roles »
+(abonnements), « Browse Wiki Content » et « Security » (documents), « Default » (colonne d'un
+état que vous préparez vous-même), « User Roles »
 (rôles d'une personne), « No » (droits d'accès, pour « aucun ») ou « Signature Requests »
 (signature, côté signataire). Certains messages d'erreur s'affichent aussi en anglais, par
 exemple à l'import d'un relevé.

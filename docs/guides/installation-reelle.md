@@ -264,6 +264,10 @@ Les 26 et 27 décembre 2026, sur un poste Windows avec Docker, adresse `localhos
 - fichier des services, avec un jeton factice : notification signée acceptée, fausse signature
   refusée, tout refusé sans jeton.
 
+Le 29 décembre 2026, sur le même poste, [un script](../../distribution/essayer_exploitation.py) a
+rejoué d'une traite l'installation, la connexion, la sauvegarde chiffrée et sa copie, la restauration
+(à côté, puis en remplacement), la mise à jour et les alertes de `verifier`, sans erreur.
+
 **Non essayé** : un serveur Linux sur internet, un certificat délivré pour un vrai domaine, un vrai
 fournisseur de courrier, la sauvegarde et la vérification planifiées, une copie vers une autre machine,
 un vrai service témoin, un compte eSignatures.com, une mise à jour entre deux versions d'OCNP, la reconstruction d'un serveur

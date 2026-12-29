@@ -62,6 +62,9 @@ base existante sans qu'on le lui demande. Ce qui suit sert à **tester** les mod
 Pour un usage réel (HTTPS, sauvegardes chiffrées, mises à jour), [`exploiter.py`](exploiter.py) pilote
 [`compose.production.yaml`](compose.production.yaml) : voir le
 [guide d'installation réelle](../docs/guides/installation-reelle.md).
+[`essayer_exploitation.py`](essayer_exploitation.py) rejoue ce guide de l'installation à la mise à
+jour, sur `localhost`, avec des réglages jetables et dans un projet Docker à part ; la vérification
+GitHub le lance quand la distribution change.
 
 Il faut Docker avec Compose, Git et Python 3.
 

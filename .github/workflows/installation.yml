@@ -40,3 +40,14 @@ jobs:
           name: rapport-installation
           path: rapport.json
           if-no-files-found: ignore
+
+  usage-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Télécharger les modules aux commits verrouillés
+        run: python3 distribution/recuperer_modules.py
+      # Domaine « localhost » : ni certificat d'un vrai domaine ni fournisseur de courrier ici.
+      - name: Guide d'installation réelle, de l'installation à la mise à jour
+        run: python3 distribution/essayer_exploitation.py

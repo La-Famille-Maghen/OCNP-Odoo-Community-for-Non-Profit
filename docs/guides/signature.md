@@ -15,16 +15,21 @@ un vrai fournisseur n'ont pas été essayés.
 
 ## Réglages de départ
 
-À faire une fois, avec le compte administrateur. Personne n'a de droit de signature d'office, **pas
-même l'administrateur**.
+Le [rôle](../roles.md) « Secrétaire » comprend le droit de préparer les signatures : la personne qui
+l'a n'a rien d'autre à faire. Personne d'autre ne l'a d'office, **pas même l'administrateur**.
 
-1. **Paramètres > Utilisateurs & Sociétés > Utilisateurs**, ouvrez la fiche, onglet
+Pour le donner à quelqu'un d'autre, avec le compte administrateur :
+
+1. **Sans rôle** : **Paramètres > Utilisateurs & Sociétés > Utilisateurs**, ouvrez la fiche, onglet
    **Droits d'accès**, ligne **Signature** : choisissez **Administrateur**, qui permet de créer des
    modèles. Les deux autres niveaux permettent seulement d'envoyer des demandes et de les suivre, les
    siennes ou toutes.
-2. Une personne qui a un [rôle](../roles.md) (Secrétaire, par exemple) reçoit ce droit par son
-   **rôle**, car un rôle remplace les droits cochés à la main : **Paramètres > Utilisateurs & Sociétés
-   > User Roles**, ouvrez le rôle, onglet **Groupes**, ajoutez **Signature / Administrateur**.
+2. **Avec un autre rôle** (un rôle remplace les droits cochés à la main) : **Paramètres >
+   Utilisateurs & Sociétés > User Roles**, ouvrez le rôle, onglet **Groupes**, ajoutez
+   **Signature / Administrateur**.
+
+Ce niveau permet aussi de supprimer des modèles, des demandes et les lignes du journal d'une demande :
+réservez-le à peu de personnes.
 
 Quand toutes les signatures sont là, chaque signataire reçoit le document signé en PDF. Pour ne pas
 l'envoyer : **Paramètres > Signature OCA**, décochez **Envoyer aux signataires une copie du document

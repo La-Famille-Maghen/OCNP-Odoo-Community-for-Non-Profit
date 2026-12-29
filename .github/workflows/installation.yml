@@ -49,5 +49,5 @@ jobs:
       - name: Télécharger les modules aux commits verrouillés
         run: python3 distribution/recuperer_modules.py
       # Domaine « localhost » : ni certificat d'un vrai domaine ni fournisseur de courrier ici.
-      - name: Guide d'installation réelle, de l'installation à la mise à jour
+      - name: Guide d'installation réelle, de l'installation au serveur perdu
         run: python3 distribution/essayer_exploitation.py

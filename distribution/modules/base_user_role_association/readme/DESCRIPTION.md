@@ -1,7 +1,7 @@
 Three roles of `base_user_role` for an association:
 
-- **Secretary**: contacts, sales (memberships), invoicing, projects, events, helpdesk, documents and
-  mailings;
+- **Secretary**: contacts, sales (memberships), invoicing, projects, events, helpdesk, documents,
+  mailings and signatures (`sign_oca` *Administrator*, the only right that can prepare a template);
 - **Volunteer**: projects, the event registration desk and the documents;
 - **Treasurer**: the `account_group_treasurer` rights.
 

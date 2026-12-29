@@ -3,7 +3,7 @@
 {
     "name": "Sign OCA Fixes",
     "summary": "Signer pages on phones, signed document name and French wording",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "development_status": "Alpha",
     "category": "Sign",
     "website": "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit",

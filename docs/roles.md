@@ -12,7 +12,7 @@ droits.
 
 | Rôle | Pour | N'ouvre pas |
 |---|---|---|
-| **Secrétaire** | tenir le registre, les adhésions et les cotisations, les missions, les événements, les demandes, les documents, les envois de courriels | la banque, le recrutement |
+| **Secrétaire** | tenir le registre, les adhésions et les cotisations, les missions, les événements, les demandes, les documents, les envois de courriels, les documents à faire signer | la banque, le recrutement |
 | **Bénévole** | suivre des missions, pointer les arrivées à un événement, lire les documents | les ventes, la comptabilité, l'assistance |
 | **Trésorier** | la banque (saisie, import, rapprochement) et la comptabilité complète | |
 
@@ -28,6 +28,10 @@ Le détail des droits :
 | Assistance | Utilisateur | |
 | Connaissances et pages | Utilisateur de connaissances, Contributeur | Utilisateur de connaissances |
 | E-mail Marketing | Utilisateur | |
+| Signature | Administrateur | |
+
+« Signature / Administrateur » est le seul droit qui permette de préparer un document à faire signer ;
+il permet aussi de supprimer des demandes et leur journal ([guide](guides/signature.md)).
 
 La création des articles, des listes de prix et des tableaux de missions reste à l'administrateur. Le
 secrétaire peut en revanche créer les niveaux de membre et les modèles d'abonnement, et **modifier
@@ -100,7 +104,7 @@ mentionnez-le dans le registre des traitements de l'association.
 
 | Compte | Essai |
 |---|---|
-| Secrétaire | adhésion, don, don régulier, événement, mission, subvention, demande d'aide et document aboutissent **à l'écran** (26 décembre 2026), après préparation par l'administrateur ; le relevé bancaire est refusé (vérifié depuis le code) |
+| Secrétaire | adhésion, don, don régulier, événement, mission, subvention, demande d'aide et document aboutissent **à l'écran** (26 décembre 2026), après préparation par l'administrateur ; le relevé bancaire est refusé (vérifié depuis le code). Document à faire signer (29 décembre 2026) : modèles et placement des champs ouverts à l'écran ; modèle préparé et envoyé avec ce compte depuis le code |
 | Bénévole (compte interne) | à l'écran (26 décembre 2026) : mission ouverte et passée à « Terminée », arrivées pointées à un événement (billet payant compris), document lu, fiches de contact consultées sans pouvoir en créer, aucun bon de vente visible |
 | Bénévole (compte portail) | à l'écran : voit ses seules missions, les ouvre et les fait avancer ; ne peut pas en créer |
 | Trésorier | la banque et les états [à l'écran](guides/README.md) ; l'attribution par le rôle est couverte par les tests du module |

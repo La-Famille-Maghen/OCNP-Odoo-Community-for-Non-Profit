@@ -3,7 +3,7 @@
 {
     "name": "User Roles for Associations",
     "summary": "Secretary, volunteer and treasurer roles",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "development_status": "Alpha",
     "category": "Tools",
     "website": "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit",
@@ -20,6 +20,7 @@
         "mass_mailing",
         "project",
         "sale_management",
+        "sign_oca",
     ],
     "data": ["data/res_users_role.xml", "security/ir_rule.xml"],
 }

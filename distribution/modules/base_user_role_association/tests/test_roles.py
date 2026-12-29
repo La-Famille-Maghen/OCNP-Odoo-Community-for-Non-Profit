@@ -30,6 +30,8 @@ class TestAssociationRoles(TransactionCase):
             "document.page",
             "mailing.mailing",
             "project.task",
+            "sign.oca.template",
+            "sign.oca.request",
         ):
             env[model].check_access("create")
         for model in ("account.bank.statement.line", "hr.applicant"):
@@ -41,7 +43,12 @@ class TestAssociationRoles(TransactionCase):
         env = self.env(user=self._user_with("volunteer", "role_volunteer"))
         env["project.task"].check_access("create")
         env["event.registration"].check_access("write")
-        for model in ("sale.order", "account.move", "helpdesk.ticket"):
+        for model in (
+            "sale.order",
+            "account.move",
+            "helpdesk.ticket",
+            "sign.oca.template",
+        ):
             with self.assertRaises(AccessError):
                 env[model].check_access("create")
 

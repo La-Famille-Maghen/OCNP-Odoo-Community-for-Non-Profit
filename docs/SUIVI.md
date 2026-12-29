@@ -7,7 +7,7 @@
 | B7 | Numéro de téléphone différent entre maghen.org et le site OCNP | Contact erroné | Corriger maghen.org et maghen.fr |
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
 | B15 | La version récente de `project_task_description_template` (19.0.1.1.0) empêche un compte portail à accès limité d'ouvrir sa mission (28/12/2026) | Partage des missions avec les bénévoles bloqué | Module gardé à la version 19.0.1.0.2 ; proposer à OCA/project de calculer le champ avec les droits du système |
-| B20 | Quelques textes restent en anglais, que seul le module d’origine peut traduire : filtres et tri de la liste des signatures sur le portail, messages d’erreur de signature, « Generated on » au pied du tableur des états (29/12/2026) | Gêne limitée | Proposer ces traductions à l’OCA, sur sa plateforme de traduction |
+| B20 | Quelques textes restent en anglais, que seul le module d’origine peut traduire : messages d’erreur de signature, « Generated on » au pied du tableur des états (29/12/2026) | Gêne limitée | Proposer ces traductions à l’OCA, sur sa plateforme de traduction |
 
 ## Bugs corrigés
 
@@ -44,9 +44,12 @@
 | Signature et rapports comptables en partie en anglais, deux libellés avec des « ?? », étape d’abonnement « Raison » (B14, B17) | Traductions absentes ou fausses chez l’OCA | `sign_oca_fixes`, `account_financial_report_fixes` et `subscription_oca_fixes` (29/12/2026) |
 | Bilan et compte de résultat téléchargés sous le même nom (B18) | `mis_builder` nomme le fichier d’après le type d’export | `mis_builder_fixes` : le fichier porte le nom de l’état (29/12/2026) |
 | La présentation publique annonçait « à vérifier » des fonctions déjà essayées (B5) | Tableau du § 5.1 jamais réaligné | Tableau aligné sur les essais, avec le lien vers la page « Où en est chaque fonction » (29/12/2026) |
+| Filtres et tri de la liste des signatures du portail en anglais (B20, en partie) | Libellés écrits dans le code de `sign_oca`, sans traduction | `sign_oca_fixes` les réécrit avec ses propres traductions (29/12/2026) |
 
 ## Leçons apprises
 
+- Certains essais de l’OCA supposent l’anglais actif : sur une base en français seul, ils s’arrêtent sur
+  un format de date vide (`account_reconcile_oca`). Activer l’anglais dans la base d’essai avant de juger.
 - Les tests de l’OCA lancés sur la base vierge française échouent en partie à cause de la base (texte attendu
   en anglais, pas de journal de vente) : comparer avant et après mise à jour, sur la même sorte de base.
 - Un test qui imite l’arrivée d’un courriel remplit les mêmes champs que le lecteur d’Odoo, ou passe par

@@ -87,9 +87,8 @@ Quelques écrans ne sont pas traduits, par exemple la description des colonnes d
 (« Statement Sheet Mappings »), « Invoice address » et « Delivery address »
 (abonnements), « Browse Wiki Content » et « Security » (documents), « Default » (colonne d'un
 état que vous préparez vous-même), « User Roles »
-(rôles d'une personne), « No » (droits d'accès, pour « aucun ») ou « Signature Requests »
-(signature, côté signataire). Certains messages d'erreur s'affichent aussi en anglais, par
-exemple à l'import d'un relevé.
+(rôles d'une personne) ou « No » (droits d'accès, pour « aucun »). Certains messages d'erreur
+s'affichent aussi en anglais, par exemple à l'import d'un relevé ou pendant une signature.
 
 ---
 

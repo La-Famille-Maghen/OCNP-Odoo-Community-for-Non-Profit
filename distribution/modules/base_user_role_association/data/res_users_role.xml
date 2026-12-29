@@ -18,6 +18,7 @@
                 Command.link(ref('document_knowledge.group_document_user')),
                 Command.link(ref('document_page.group_document_editor')),
                 Command.link(ref('mass_mailing.group_mass_mailing_user')),
+                Command.link(ref('sign_oca.sign_oca_group_admin')),
             ]"
         />
     </record>

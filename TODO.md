@@ -66,7 +66,8 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       [`sign_oca_fixes`](distribution/modules/sign_oca_fixes/readme/DESCRIPTION.md) (29/12/2026)
 - [ ] Proposer à l'OCA ce que corrigent les modules `*_fixes` (signature, abonnements, rapports
       comptables, états), puis les retirer quand les versions amont les contiennent
-- [ ] Signature libre : décider quel rôle la prépare (aucun ne l'a aujourd'hui)
+- [x] Signature libre : le rôle « Secrétaire » la prépare, installations existantes reprises à la mise à
+      jour (29/12/2026)
 - [x] Verrou : dix-neuf autres modules OCA avancés à leurs versions du 28/12/2026
 - [ ] Proposer à `OCA/project` la correction de `project_task_description_template` (B15 du
       [suivi](docs/SUIVI.md)), puis l'avancer à son tour

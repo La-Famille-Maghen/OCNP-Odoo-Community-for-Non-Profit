@@ -895,3 +895,45 @@ msgstr "La demande et tous les accès seront annulés. Confirmez-vous ?"
 #: model_terms:ir.ui.view,arch_db:sign_oca_fixes.portal_sign_document_signed
 msgid "Thanks for signing the document"
 msgstr "Merci d'avoir signé le document"
+
+#. module: sign_oca_fixes
+#. odoo-python
+#: code:addons/sign_oca_fixes/controllers/main.py:0
+msgid "All"
+msgstr "Toutes"
+
+#. module: sign_oca_fixes
+#. odoo-python
+#: code:addons/sign_oca_fixes/controllers/main.py:0
+msgid "Newest"
+msgstr "Les plus récentes"
+
+#. module: sign_oca_fixes
+#. odoo-python
+#: code:addons/sign_oca_fixes/controllers/main.py:0
+msgid "Oldest"
+msgstr "Les plus anciennes"
+
+#. module: sign_oca_fixes
+#. odoo-python
+#: code:addons/sign_oca_fixes/controllers/main.py:0
+msgid "Sent to Signed"
+msgstr "Envoyées, puis signées"
+
+#. module: sign_oca_fixes
+#. odoo-python
+#: code:addons/sign_oca_fixes/controllers/main.py:0
+msgid "Signed"
+msgstr "Signées"
+
+#. module: sign_oca_fixes
+#. odoo-python
+#: code:addons/sign_oca_fixes/controllers/main.py:0
+msgid "Signed to Sent"
+msgstr "Signées, puis envoyées"
+
+#. module: sign_oca_fixes
+#. odoo-python
+#: code:addons/sign_oca_fixes/controllers/main.py:0
+msgid "sent"
+msgstr "Envoyées"

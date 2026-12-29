@@ -270,10 +270,15 @@ rejoué d'une traite l'installation, la connexion, la sauvegarde chiffrée et sa
 il a aussi réussi sous Linux, sur une machine de vérification de GitHub ; la vérification le rejoue
 quand la distribution change.
 
+**D'une version à la suivante** (29 décembre 2026, même poste, sans nouveau téléchargement) : une
+installation de la version précédente d'OCNP a été mise à jour avec `mettre-a-jour`. Les nouveaux
+modules se sont ajoutés, le rôle « Secrétaire » a reçu son droit de signature, une fiche témoin et sa
+pièce jointe sont restées lisibles, sans erreur au journal.
+
 **Non essayé** : un serveur Linux sur internet, un certificat délivré pour un vrai domaine, un vrai
 fournisseur de courrier, la sauvegarde et la vérification planifiées, une copie vers une autre machine,
-un vrai service témoin, un compte eSignatures.com, une mise à jour entre deux versions d'OCNP, la reconstruction d'un serveur
-perdu, une base volumineuse.
+un vrai service témoin, un compte eSignatures.com, la reconstruction d'un serveur perdu, une base
+volumineuse.
 
 ---
 

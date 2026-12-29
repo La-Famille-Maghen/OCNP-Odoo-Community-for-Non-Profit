@@ -6,14 +6,8 @@
 |---|---|---|---|
 | B7 | Numéro de téléphone différent entre maghen.org et le site OCNP | Contact erroné | Corriger maghen.org et maghen.fr |
 | B2 | `maghen.org` sert un défi JavaScript (`/aes.js`) aux clients non navigateurs, et 520 à `curl` | Images liées cassées (GitHub, e-mails, réseaux), robots et intégrations gênés | Projet `maghen.org` : revoir l'hébergement ou le proxy |
-| B5 | La présentation annonce des modules « à identifier » alors que l'instance interne en utilise | Documentation en retard | Réaligner le § 5.1 après validation des états |
-| B12 | `subscription_oca` ne produit pas la facture d'un don régulier quand ni l'article ni sa catégorie n'ont de compte de produit (24/12/2026 ; toujours le cas le 28/12, tâche planifiée comprise) | Don régulier bloqué si l'article est hors des catégories « Dons » et « Cotisations » | Correction proposée en amont (OCA/contract n° 1511) ; ranger l'article dans l'une de ces catégories évite le défaut |
-| B13 | `sign_oca` annonce au signataire un courriel avec le document final, envoyé seulement si l'option de la société est cochée ; la pièce jointe s'appelle « data », sans extension (28/12/2026) | Signataire qui attend un courriel ou reçoit un fichier qu'il ne sait pas ouvrir | Cocher l'option ([guide](guides/signature.md)) ; proposer un correctif à OCA/sign |
-| B14 | Plusieurs libellés de `sign_oca` restent en anglais, dont ceux que voit le signataire (28/12/2026) | Écrans moins clairs pour les signataires | Proposer les traductions à l'OCA |
 | B15 | La version récente de `project_task_description_template` (19.0.1.1.0) empêche un compte portail à accès limité d'ouvrir sa mission (28/12/2026) | Partage des missions avec les bénévoles bloqué | Module gardé à la version 19.0.1.0.2 ; proposer à OCA/project de calculer le champ avec les droits du système |
-| B17 | Traductions françaises de l’OCA abîmées ou fausses : des « ?? » à la place des accents dans `account_financial_report` (« Uniquement les ??critures comptabilis??es »), et l’étape d’abonnement « Raison » pour « Ready to start » (`subscription_oca`). Déjà dans les versions précédentes (28/12/2026) | Libellés incompréhensibles dans les rapports comptables et les abonnements | Corriger sur la plateforme de traduction de l’OCA |
-| B18 | `mis_builder` donne le même nom anglais aux fichiers du bilan et du compte de résultat (« Instance MIS report… »), et finit le tableur par « Generated on » (29/12/2026) | Le second fichier téléchargé peut être pris pour le premier | Renommer les fichiers à la main ([guide](guides/bilan-compte-de-resultat.md)) ; proposer un correctif à OCA/mis-builder |
-| B19 | `sign_oca` sur téléphone : la page de remerciement n'est pas adaptée au petit écran (texte minuscule, en anglais), et le logo occupe la moitié de l'écran au-dessus du document. La signature aboutit (29/12/2026) | Signataire qui doute d'avoir réussi | Proposer un correctif à OCA/sign, avec B14 |
+| B20 | Quelques textes restent en anglais, que seul le module d’origine peut traduire : filtres et tri de la liste des signatures sur le portail, messages d’erreur de signature, « Generated on » au pied du tableur des états (29/12/2026) | Gêne limitée | Proposer ces traductions à l’OCA, sur sa plateforme de traduction |
 
 ## Bugs corrigés
 
@@ -44,6 +38,12 @@
 | Sous Windows, « Afficher » échouait sur les rapports comptables | Cinq fichiers au chemin de plus de 260 caractères n’étaient pas écrits, et Git finissait sans erreur | `recuperer_modules.py` autorise les chemins longs et refuse un module incomplet (28/12/2026) |
 | Le journal d’audit cessait d’écrire, sans message, après l’enregistrement d’une règle d’automatisation ou l’ajout d’un champ personnalisé, `base_automation` installé (B16) | Les règles d’automatisation retirent les méthodes surveillées, qu’`auditlog` croit toujours en place | Module `auditlog_base_automation` (repris de LFM), installé seul ; ses deux essais échouent sans lui (28/12/2026) |
 | L’alerte d’une tâche planifiée en échec partait à l’adresse fictive d’OdooBot (`example.com`) : personne n’était prévenu | Le modèle de `scheduler_error_mailer` écrit à l’utilisateur de la tâche | `exploiter.py installer` l’adresse à l’administrateur ; à faire une fois à la main sur une installation antérieure ([guide](guides/installation-reelle.md#3-après-la-première-connexion)) (28/12/2026) |
+| Un don régulier ne produisait pas de facture quand ni l’article ni sa catégorie n’avaient de compte de produit (B12) | `subscription_oca` impose alors un compte vide à la ligne de facture | Module `subscription_oca_fixes`, même changement qu’OCA/contract n° 1511 (29/12/2026) |
+| Le document signé arrivait sous le nom « data », et le courriel annoncé au signataire n’était envoyé que si une option était cochée (B13) | La pièce jointe porte le nom du champ ; option décochée d’office | `sign_oca_fixes` : PDF au nom de la demande, option cochée, sociétés existantes comprises (29/12/2026) |
+| Sur téléphone, page de remerciement illisible et logo sur une grande partie de l’écran (B19) | Page sans réglage d’affichage mobile, logo sans hauteur maximale | `sign_oca_fixes` (hauteur du logo reprise d’OCA/sign n° 181), signature rejouée sur écran simulé (29/12/2026) |
+| Signature et rapports comptables en partie en anglais, deux libellés avec des « ?? », étape d’abonnement « Raison » (B14, B17) | Traductions absentes ou fausses chez l’OCA | `sign_oca_fixes`, `account_financial_report_fixes` et `subscription_oca_fixes` (29/12/2026) |
+| Bilan et compte de résultat téléchargés sous le même nom (B18) | `mis_builder` nomme le fichier d’après le type d’export | `mis_builder_fixes` : le fichier porte le nom de l’état (29/12/2026) |
+| La présentation publique annonçait « à vérifier » des fonctions déjà essayées (B5) | Tableau du § 5.1 jamais réaligné | Tableau aligné sur les essais, avec le lien vers la page « Où en est chaque fonction » (29/12/2026) |
 
 ## Leçons apprises
 
@@ -166,6 +166,11 @@
   la vue partagée, et aucun test des comptes internes ne le voit.
 - Avant d'écrire un correctif pour un module OCA, chercher s'il existe déjà en amont : il suffit
   souvent de mettre à jour le commit verrouillé.
+- Un module peut fournir avec son propre `.po` les traductions qui manquent à un autre (champs, vues,
+  textes du navigateur). Il ne peut ni remplacer une traduction fausse (il faut un crochet ou le
+  serveur), ni traduire les messages écrits en Python.
+- La pièce jointe d’un champ binaire porte le nom du champ, et les recherches ordinaires l’écartent :
+  pour vérifier un envoi, regarder le courriel préparé, pas la fiche.
 - Un commit verrouillé ne reçoit aucun correctif. Lancer `python scripts/veille_verrou.py`
   régulièrement, et lire d'abord les nouveautés des modules qui touchent aux droits, au portail ou à
   la signature. Ensuite rejouer les écrans concernés : les tests seuls ne suffisent pas.

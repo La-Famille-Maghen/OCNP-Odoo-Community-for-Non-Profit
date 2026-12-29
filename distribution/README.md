@@ -26,6 +26,11 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
   par un expert-comptable**), [tout préparés](modules/l10n_fr_association_mis_report_instance/readme/DESCRIPTION.md)
   pour l'année en cours et la précédente ;
 - la [lecture des relevés XLSX corrigée](modules/account_statement_import_xlsx_cells/readme/DESCRIPTION.md) ;
+- des correctifs provisoires de modules de l'OCA, ajoutés d'office avec eux :
+  [signature](modules/sign_oca_fixes/readme/DESCRIPTION.md) (page du téléphone, document envoyé,
+  français), [abonnements](modules/subscription_oca_fixes/readme/DESCRIPTION.md) (don régulier sans
+  compte de produit), [rapports comptables](modules/account_financial_report_fixes/readme/DESCRIPTION.md)
+  (libellés français) et [bilan](modules/mis_builder_fixes/readme/DESCRIPTION.md) (nom des fichiers) ;
 - la [signature électronique par eSignatures.com](modules/sign_esignatures_com/readme/DESCRIPTION.md),
   service payant à [brancher](../docs/guides/installation-reelle.md#9-brancher-la-signature-électronique-facultatif),
   en plus de la signature libre `sign_oca` ;

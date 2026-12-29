@@ -20,8 +20,7 @@ Sur le bilan, le total de l'actif doit être égal au total du passif.
 ## Garder une copie
 
 En haut de l'écran **Prévisualisation**, **Imprimer** produit un PDF et **Export** un tableur
-(XLSX). Les deux états donnent **le même nom de fichier** (« Instance MIS report… ») : renommez
-chaque fichier dès son téléchargement.
+(XLSX). Le fichier porte le nom de l'état, par exemple « Bilan.pdf ».
 
 ## Si votre exercice n'est pas l'année civile
 

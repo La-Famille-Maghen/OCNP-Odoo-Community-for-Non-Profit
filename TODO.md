@@ -1,6 +1,6 @@
 # TODO — OCNP
 
-Dernière mise à jour : 28/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
+Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md](docs/SUIVI.md).
 
 ## À faire par Rostant (débloque le reste)
 
@@ -62,8 +62,10 @@ Dernière mise à jour : 28/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Signature : essayer avec un compte eSignatures.com
 - [x] Signature libre `sign_oca` : verrou avancé à la version OCA du 26/12, écrans essayés du modèle
       au document signé, [guide](docs/guides/signature.md) (28/12/2026)
-- [ ] Signature libre : proposer à OCA/sign les traductions manquantes et le courriel du document
-      signé (B13 et B14 du [suivi](docs/SUIVI.md))
+- [x] Signature libre, page sur téléphone, document envoyé et français : module
+      [`sign_oca_fixes`](distribution/modules/sign_oca_fixes/readme/DESCRIPTION.md) (29/12/2026)
+- [ ] Proposer à l'OCA ce que corrigent les modules `*_fixes` (signature, abonnements, rapports
+      comptables, états), puis les retirer quand les versions amont les contiennent
 - [ ] Signature libre : décider quel rôle la prépare (aucun ne l'a aujourd'hui)
 - [x] Verrou : dix-neuf autres modules OCA avancés à leurs versions du 28/12/2026
 - [ ] Proposer à `OCA/project` la correction de `project_task_description_template` (B15 du
@@ -108,7 +110,8 @@ Dernière mise à jour : 28/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Au moment de le proposer à `OCA/l10n-france`, après la validation comptable : mettre `website`
       sur ce dépôt, retirer `README.md` (généré par l'OCA depuis `readme/`), passer les contrôles de
       style de l'OCA et signer le CLA
-- [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou
+- [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou et retirer
+      `subscription_oca_fixes`
 - [ ] Prélèvement des dons réguliers : suivre OCA/contract n° 1586 (`subscription_oca_payment`, ouverte),
       puis l'essayer sur base vierge avec un scénario
 - [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, écrans

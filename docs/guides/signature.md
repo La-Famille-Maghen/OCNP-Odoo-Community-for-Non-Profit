@@ -10,9 +10,8 @@ signé. Menu **Signature**.
 
 Ce guide a été joué à l'écran le 28 décembre 2026, avec le compte administrateur pour préparer, puis
 pour signer un compte portail et une personne sans compte. Le 29 décembre, une personne sans compte a
-signé **au doigt**, sur un écran de téléphone simulé ; la page de remerciement qui suit s'affiche en
-tout petit et en anglais, la signature est pourtant bien enregistrée. Un vrai téléphone et l'envoi
-des courriels par un vrai fournisseur n'ont pas été essayés.
+signé **au doigt**, sur un écran de téléphone simulé. Un vrai téléphone et l'envoi des courriels par
+un vrai fournisseur n'ont pas été essayés.
 
 ## Réglages de départ
 
@@ -21,13 +20,15 @@ même l'administrateur**.
 
 1. **Paramètres > Utilisateurs & Sociétés > Utilisateurs**, ouvrez la fiche, onglet
    **Droits d'accès**, ligne **Signature** : choisissez **Administrateur**, qui permet de créer des
-   modèles. Les deux niveaux en anglais permettent seulement d'envoyer des demandes et de les suivre,
-   les siennes (« Own Documents Only ») ou toutes (« All Documents »).
+   modèles. Les deux autres niveaux permettent seulement d'envoyer des demandes et de les suivre, les
+   siennes ou toutes.
 2. Une personne qui a un [rôle](../roles.md) (Secrétaire, par exemple) reçoit ce droit par son
    **rôle**, car un rôle remplace les droits cochés à la main : **Paramètres > Utilisateurs & Sociétés
    > User Roles**, ouvrez le rôle, onglet **Groupes**, ajoutez **Signature / Administrateur**.
-3. Pour que chaque signataire reçoive le document final : **Paramètres > Signature OCA**, cochez
-   **Envoyer aux signataires une copie du document complété signé**, puis **Enregistrer**.
+
+Quand toutes les signatures sont là, chaque signataire reçoit le document signé en PDF. Pour ne pas
+l'envoyer : **Paramètres > Signature OCA**, décochez **Envoyer aux signataires une copie du document
+complété signé**, puis **Enregistrer**.
 
 Il faut aussi un [serveur d'envoi de courriels](candidatures.md#faire-arriver-et-partir-les-courriels) :
 sans lui, personne n'est prévenu.
@@ -45,7 +46,7 @@ sans lui, personne n'est prévenu.
 ## Envoyer pour signature
 
 1. Sur la carte du modèle, cliquez sur **Envoyer**.
-2. Choisissez la personne (colonne **Partner**) en face de chaque rôle du document.
+2. Choisissez la personne (colonne **Contact**) en face de chaque rôle du document.
 3. Ajoutez un message si vous le souhaitez, puis cliquez sur **Générer et signer**.
 
 La demande est créée et la personne reçoit un courriel avec un lien. Malgré son nom, ce bouton ne
@@ -61,15 +62,13 @@ courriel, **quiconque a le lien peut signer**.
 2. Cliquez sur **Valider et envoyer le document**.
 
 Une personne qui a un compte portail retrouve aussi ses documents dans **Mon compte >
-Signature Requests**.
+Demandes de signature**.
 
 ## Suivre et retrouver
 
 **Signature > Demandes** montre chaque demande et le nombre de signatures reçues. Le document signé
-se télécharge depuis la fiche de la demande ; le signataire le retrouve dans **Mon compte**.
-
-Le courriel envoyé au signataire joint un fichier nommé « data » : c'est le PDF signé, à renommer en
-`.pdf`.
+se télécharge depuis la fiche de la demande ; le signataire le retrouve dans son courriel, sous le nom
+de la demande, et dans **Mon compte**.
 
 ---
 

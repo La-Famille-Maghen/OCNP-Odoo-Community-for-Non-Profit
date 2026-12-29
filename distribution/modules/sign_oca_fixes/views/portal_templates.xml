@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="portal_sign_document_signed" inherit_id="sign_oca.portal_sign_document_signed">
+        <xpath expr="//t[@t-set='head']" position="inside">
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+        </xpath>
+        <xpath expr="//div[hasclass('o_logo')]/img" position="attributes">
+            <attribute name="style">max-height: 70px; max-width: 100%;</attribute>
+        </xpath>
+        <!-- The original title is cut in two pieces that cannot be translated properly -->
+        <xpath expr="//div[hasclass('card-header')]/h2" position="replace">
+            <h2>Thanks for signing the document <t t-out="signer.request_id.name" /></h2>
+        </xpath>
+    </template>
+</odoo>

@@ -263,17 +263,20 @@ OCNP souhaite dialoguer avec ces acteurs sans prétendre se substituer à leurs 
 
 OCNP vise à réunir les principaux besoins de gestion d'une association dans un environnement cohérent. Le tableau ci-dessous distingue l'objectif fonctionnel de l'état réel des vérifications. **La présence d'un besoin dans ce périmètre ne signifie pas que la fonction est déjà finalisée ou disponible dans la version actuellement testée.**
 
-| Domaine | Besoin associatif visé | Approche envisagée | État au stade de présentation |
+| Domaine | Besoin associatif visé | Approche retenue | Essais au 29 décembre 2026, sur base vierge |
 |---|---|---|---|
-| **Dons ponctuels** | Enregistrer et suivre un don, en ligne ou hors ligne, avec une confirmation claire | Réutilisation des fonctions commerciales et e-commerce d'Odoo Community, avec des libellés associatifs explicites | Paramétrage en cours de vérification ; parcours et traitement à valider |
-| **Dons réguliers** | Suivre des engagements mensuels ou annuels et leurs échéances | Module complémentaire de la communauté si le besoin n'est pas couvert par le socle Community | Module et compatibilité à vérifier pour Odoo 19.0 |
-| **Cotisations et adhésions** | Gérer le paiement, le renouvellement et le suivi des adhérents | Fonction existante ou module complémentaire compatible, selon le résultat de l'étude | Module, règles de gestion et compatibilité à confirmer |
-| **Subventions** | Suivre une demande, un financement obtenu, les échéances et les justificatifs par projet | Projets, tâches, documents et analytique d'Odoo Community | Cadrage fonctionnel en cours |
-| **Bénévolat** | Organiser les projets, missions, tâches et disponibilités choisies librement | Réutilisation des fonctions natives de projet, tâches et calendrier, dans la limite des fonctions réellement disponibles | Parcours à tester et à documenter |
-| **Stages et conventions** | Suivre les jalons, les documents, les interlocuteurs et le bilan | Projets, tâches et pièces jointes | Paramétrage et modèle de suivi à confirmer |
-| **Événements et boutique** | Organiser les événements, inscriptions, ventes et billetterie | Modules Community disponibles, sous réserve de vérification des dépendances | Parcours à tester dans l'édition Community |
-| **Comptabilité associative** | Organiser les écritures et produire les états et exports nécessaires au périmètre retenu | Modules complémentaires, notamment issus de l'écosystème OCA, et paramétrage spécifique déjà étudié en interne | Exigences et modules à confirmer avant publication |
-| **Signature électronique** | Faire signer des documents et conserver les éléments de traçabilité requis | Module complémentaire étudié dans la solution interne | Exigences, niveau de signature, dépendances et portée probatoire à confirmer |
+| **Dons ponctuels** | Enregistrer et suivre un don, en ligne ou hors ligne, avec une confirmation claire | Facturation d'Odoo Community et plan comptable des associations | Essayé : don facturé, réglé et enregistré au compte des dons. Non essayé : le don en ligne depuis le site. OCNP ne produit pas de reçu fiscal |
+| **Dons réguliers** | Suivre des engagements mensuels ou annuels et leurs échéances | Module `subscription_oca` de l'OCA | Essayé : un abonnement de don produit sa facture. Non essayé : le prélèvement automatique |
+| **Cotisations et adhésions** | Gérer le paiement, le renouvellement et le suivi des adhérents | Adhésion d'Odoo Community | Essayé : la commande de cotisation fait de la personne un membre, la facture est réglée. Aucune date de fin n'est gérée ; l'adhésion en ligne n'est pas essayée |
+| **Subventions** | Suivre une demande, un financement obtenu, les échéances et les justificatifs par projet | Suivi des dossiers dans le CRM d'Odoo Community | Essayé : un dossier avance jusqu'à l'accord. Non essayés : l'encaissement et le suivi de l'emploi des fonds |
+| **Bénévolat** | Organiser les projets, missions, tâches et disponibilités choisies librement | Projets et tâches, rôle « Bénévole », portail | Essayé : une mission avance jusqu'à son terme ; un bénévole en compte portail l'ouvre et la modifie. Non essayées : les disponibilités |
+| **Stages et conventions** | Suivre les jalons, les documents, les interlocuteurs et le bilan | Projets, tâches et pièces jointes | Pas encore essayé : paramétrage et modèle de suivi à définir |
+| **Événements et boutique** | Organiser les événements, inscriptions, ventes et billetterie | Modules d'Odoo Community | Essayé : inscriptions et présences. Non essayées : la billetterie payante et la boutique |
+| **Comptabilité associative** | Organiser les écritures et produire les états et exports nécessaires au périmètre retenu | Modules de l'OCA et plan comptable des associations | Essayés : rapprochement bancaire, bilan et compte de résultat. **Non validés par un expert-comptable** |
+| **Signature électronique** | Faire signer des documents et conserver les éléments de traçabilité requis | `sign_oca` de l'OCA ; connecteur eSignatures.com facultatif | Essayée : la signature libre, à l'écran et sur un téléphone simulé. Connecteur non essayé avec un compte ; portée juridique à faire confirmer |
+
+Le détail, parcours par parcours, est sur la page
+[« Où en est chaque fonction »](https://ocnp.maghen.org/etat-des-fonctions/).
 
 ## 5.2. Une précision essentielle sur les dons et les reçus fiscaux
 

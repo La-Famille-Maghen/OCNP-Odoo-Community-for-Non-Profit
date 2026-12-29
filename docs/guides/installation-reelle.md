@@ -279,9 +279,14 @@ installation de la version précédente d'OCNP a été mise à jour avec `mettre
 modules se sont ajoutés, le rôle « Secrétaire » a reçu son droit de signature, une fiche témoin et sa
 pièce jointe sont restées lisibles, sans erreur au journal.
 
+**Planification** (29 décembre 2026) : les deux lignes `crontab` ci-dessus ont été jouées par `cron`
+dans un conteneur Linux tenant lieu de serveur, avec une ligne de plus pour isoler l'essai. La
+sauvegarde chiffrée a été écrite, copiée dans un autre dossier et rouverte avec la clé privée ;
+`verifier` a appelé un témoin factice.
+
 **Non essayé** : un serveur Linux sur internet, un certificat délivré pour un vrai domaine, un vrai
-fournisseur de courrier, la sauvegarde et la vérification planifiées, une copie vers une autre machine,
-un vrai service témoin, un compte eSignatures.com, une base volumineuse.
+fournisseur de courrier, une copie vers une autre machine, un vrai service témoin, un compte
+eSignatures.com, une base volumineuse.
 
 ---
 

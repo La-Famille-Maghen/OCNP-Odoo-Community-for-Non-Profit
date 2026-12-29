@@ -1,0 +1,115 @@
+diff --git a/sign_oca/models/sign_oca_request.py b/sign_oca/models/sign_oca_request.py
+index 47048dd..4bc3e37 100644
+--- a/sign_oca/models/sign_oca_request.py
++++ b/sign_oca/models/sign_oca_request.py
+@@ -269,7 +269,7 @@ class SignOcaRequest(models.Model):
+         self.ensure_one()
+         if (
+             self.state != "2_signed"
+-            or not self.env.company.sign_oca_send_sign_request_copy
++            or not self.company_id.sign_oca_send_sign_request_copy
+         ):
+             return
+         for signer in self.signer_ids:
+diff --git a/sign_oca/templates/assets.xml b/sign_oca/templates/assets.xml
+index 1b21010..edd75e7 100644
+--- a/sign_oca/templates/assets.xml
++++ b/sign_oca/templates/assets.xml
+@@ -31,6 +31,7 @@
+     <template id="portal_sign_document_signed">
+         <t t-call="web.layout">
+             <t t-set="head">
++                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                 <t t-call-assets="oca_sign.assets_frontend_sign" t-js="false" />
+             </t>
+ 
+@@ -44,22 +45,30 @@
+ 
+                 <div class="card">
+                     <div class="card-header">
+-                        <h2>Thanks for signing <t
++                        <h2>Thanks for signing the document <t
+                             t-out="signer.request_id.name"
+-                        /> document</h2>
++                        /></h2>
+                     </div>
+                     <div class="card-body">
+-                        <t t-if="signer.request_id.state == '2_signed'">
++                        <t
++                            t-if="signer.request_id.state == '2_signed' and company.sign_oca_send_sign_request_copy"
++                        >
+                             You should have received an email with the final document.<br
+                         />
+                             Check on your mailbox.
+                         </t>
++                        <t t-elif="signer.request_id.state == '2_signed'">
++                            The document has been signed by all signers.
++                        </t>
+                         <t t-elif="signer.request_id.state == '3_cancel'">
+                             The document has been cancelled
+                         </t>
+-                        <t t-else="">
++                        <t t-elif="company.sign_oca_send_sign_request_copy">
+                             As soon as all signers have signed the document, you will receive an email with the full document
+                         </t>
++                        <t t-else="">
++                            The other signers still have to sign the document.
++                        </t>
+                     </div>
+                 </div>
+             </div>
+diff --git a/sign_oca/tests/__init__.py b/sign_oca/tests/__init__.py
+index 4d0ac8b..909a496 100644
+--- a/sign_oca/tests/__init__.py
++++ b/sign_oca/tests/__init__.py
+@@ -1,2 +1,3 @@
+ from . import test_sign
++from . import test_signed_page
+ from . import test_sign_portal
+diff --git a/sign_oca/tests/test_signed_page.py b/sign_oca/tests/test_signed_page.py
+new file mode 100644
+index 0000000..3728c2e
+--- /dev/null
++++ b/sign_oca/tests/test_signed_page.py
+@@ -0,0 +1,41 @@
++# Copyright 2026 La Famille Maghen
++# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
++import base64
++
++from odoo import Command
++from odoo.tests import HttpCase, tagged
++from odoo.tools import file_open
++
++
++@tagged("post_install", "-at_install")
++class TestSignedPage(HttpCase):
++    def _signed_page(self, send_copy):
++        self.env.company.sign_oca_send_sign_request_copy = send_copy
++        with file_open("sign_oca/tests/empty.pdf", "rb") as pdf:
++            data = base64.b64encode(pdf.read())
++        partner = self.env["res.partner"].create(
++            {"name": "Signer", "email": "signer@example.com"}
++        )
++        role = self.env.ref("sign_oca.sign_role_customer")
++        request = self.env["sign.oca.request"].create(
++            {
++                "name": "Membership",
++                "data": data,
++                "signer_ids": [
++                    Command.create({"partner_id": partner.id, "role_id": role.id})
++                ],
++            }
++        )
++        request.action_send()
++        request.signer_ids.action_sign({})
++        return self.url_open(request.signer_ids.access_url).text
++
++    def test_page_fits_a_phone_and_announces_the_email(self):
++        page = self._signed_page(send_copy=True)
++        self.assertIn('name="viewport"', page)
++        self.assertIn("You should have received an email", page)
++
++    def test_page_announces_no_email_when_none_is_sent(self):
++        page = self._signed_page(send_copy=False)
++        self.assertNotIn("You should have received an email", page)
++        self.assertIn("signed by all signers", page)

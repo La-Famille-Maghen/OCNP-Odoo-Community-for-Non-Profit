@@ -55,7 +55,8 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Essayer l'import avec le relevé d'une vraie banque
 - [x] Import des relevés XLSX : module OCA ajouté, et lecture corrigée par
       `account_statement_import_xlsx_cells` (montants multipliés par 10 avec la virgule) (25/12/2026)
-- [ ] Proposer ce correctif à `OCA/bank-statement-import`
+- [ ] Envoyer à l'OCA les [correctifs prêts](docs/oca/README.md), après la signature de son accord
+      (un par un, avec votre accord)
 - [x] Connecteurs de signature électronique eSignatures.com de LFM copiés : cinq modules (25/12/2026)
 - [x] Signature : le jeton se saisit dans l'installation réelle (`production.services.conf`), avec la
       marche à suivre dans le guide ; essayé avec un jeton factice (27/12/2026)
@@ -64,13 +65,14 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       au document signé, [guide](docs/guides/signature.md) (28/12/2026)
 - [x] Signature libre, page sur téléphone, document envoyé et français : module
       [`sign_oca_fixes`](distribution/modules/sign_oca_fixes/readme/DESCRIPTION.md) (29/12/2026)
-- [ ] Proposer à l'OCA ce que corrigent les modules `*_fixes` (signature, abonnements, rapports
-      comptables, états), puis les retirer quand les versions amont les contiennent
+- [x] Correctifs de ce que corrigent les modules `*_fixes`, du relevé XLSX, du bouton « Abonnements »
+      et des missions (B15), préparés et essayés sur les sources à jour de l'OCA (29/12/2026)
+- [ ] Retirer chaque module de correction quand la version de l'OCA contient le correctif
 - [x] Signature libre : le rôle « Secrétaire » la prépare, installations existantes reprises à la mise à
       jour (29/12/2026)
 - [x] Verrou : dix-neuf autres modules OCA avancés à leurs versions du 28/12/2026
-- [ ] Proposer à `OCA/project` la correction de `project_task_description_template` (B15 du
-      [suivi](docs/SUIVI.md)), puis l'avancer à son tour
+- [ ] Avancer `project_task_description_template` quand sa correction (B15 du
+      [suivi](docs/SUIVI.md)) est acceptée
 - [x] Journal d'audit et règles d'automatisation : module de liaison `auditlog_base_automation` repris de
       LFM, ajouté seul quand l'association installe ces règles (28/12/2026)
 - [x] [Rôles](docs/roles.md) « Secrétaire », « Bénévole » et « Trésorier » : proposition validée, module
@@ -86,8 +88,8 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Journal des connexions, des droits et des rôles : `auditlog_security_rules` (repris de LFM) et
       `base_user_role_auditlog` (écrit ici), liste vue à l'écran (26/12/2026)
 - [ ] Proposer `base_user_role_auditlog` à l'OCA, après le module de règles dont il dépend
-- [ ] Passer les contrôles de style de l'OCA (`pre-commit`) sur les modules écrits dans OCNP ; ceux repris
-      de LFM les passent déjà
+- [x] Contrôles de style de l'OCA (`pre-commit`) passés sur les modules d'OCNP (29/12/2026) ; les
+      fichiers `README.rst` se produiront au moment d'une proposition
 - [x] Deux modules de messagerie de LFM copiés dans [distribution/modules](distribution/modules/), tels
       quels, leurs tests joués sur base neuve (24/12/2026)
 - [x] Cinq modules de recrutement copiés de LFM : candidatures reçues par courriel et par
@@ -116,6 +118,15 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Prélèvement des dons réguliers : suivre OCA/contract n° 1586 (`subscription_oca_payment`, ouverte),
       puis l'essayer sur base vierge avec un scénario
 - [ ] Tester le reste : modules `maghen_*`, modules tiers gratuits, écrans
+- [x] Parcours en ligne d'un visiteur (cotisation en boutique, billet payant, don) joués avec le
+      paiement fictif ; don enregistré au compte des dons et au nom du donateur grâce à
+      [`l10n_fr_association_website_donation`](distribution/modules/l10n_fr_association_website_donation/README.md)
+      (29/12/2026)
+- [ ] Refaire ces parcours avec un vrai prestataire de paiement, en mode test : demande un compte
+      chez le prestataire, au nom de l'association
+- [ ] Trésorerie : valider l'écriture de don en ligne (754100) avec la personne qui suit les comptes
+- [ ] Cotisation payée en ligne : décider si la facture doit se créer toute seule (réglage d'Odoo,
+      désactivé d'origine)
 - [ ] Valider [distribution/applications.txt](distribution/applications.txt) : 21 applications Odoo
       Community et 3 fonctions, installées avec les modules OCA sans erreur ; connecteurs et paiement écartés
 - [ ] Inventorier le paramétrage fait en base (absent de git) : c'est le cœur d'OCNP
@@ -145,8 +156,6 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)
 - [x] Rejouer les guides avec un compte par rôle : trésorier (banque et comptes), secrétaire, bénévole
       en compte portail (missions) et bénévole interne (26/12/2026)
-- [ ] Proposer à `OCA/contract` le correctif du bouton « Abonnements » de la fiche contact
-      (`subscription_oca_partner_access`), puis retirer ce module
 - [x] Workflows GitHub : actions passées à des versions sur Node.js 24, sans avertissement, et
       `security.txt` toujours publié (26/12/2026)
 - [x] [Guide d'installation d'essai](docs/guides/installation.md) (25/12/2026)
@@ -156,8 +165,9 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       (29/12/2026)
 - [x] Vérification complète sur le poste en une commande (`distribution/verifier_installation.py`) ;
       GitHub ne la rejoue que pour les demandes de fusion et à la demande (29/12/2026)
-- [ ] Éprouver ce guide sur un serveur Linux en ligne : certificat d'un vrai domaine, courrier,
-      sauvegarde planifiée
+- [x] Sauvegarde et vérification planifiées : les deux lignes `crontab` du guide jouées par `cron`
+      dans un conteneur Linux (29/12/2026)
+- [ ] Éprouver ce guide sur un serveur Linux en ligne : certificat d'un vrai domaine, courrier
 - [x] Installation réelle : copie des sauvegardes hors du serveur et commande `verifier` avec témoin
       extérieur, essayées sur un poste (26/12/2026)
 

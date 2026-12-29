@@ -41,9 +41,7 @@ class TestRoleAudit(TransactionCase):
         self.assertIn("date_to", changed.line_ids.mapped("field_name"))
         line_id = line.id
         line.unlink()
-        self.assertEqual(
-            len(self._logs("res.users.role.line", line_id, "unlink")), 1
-        )
+        self.assertEqual(len(self._logs("res.users.role.line", line_id, "unlink")), 1)
 
     def test_assignment_made_on_the_user_is_traced(self):
         self.user.write({"role_line_ids": [Command.create({"role_id": self.role.id})]})

@@ -1,0 +1,264 @@
+diff --git a/account_financial_report/i18n/fr.po b/account_financial_report/i18n/fr.po
+index f277f3d..7684f7b 100644
+--- a/account_financial_report/i18n/fr.po
++++ b/account_financial_report/i18n/fr.po
+@@ -99,7 +99,7 @@ msgstr "<span class=\"oe_inline\">à</span>"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/agedPartnerBalanceController.esm.js:0
+ msgid "> 120 d."
+-msgstr ""
++msgstr "> 120 j"
+ 
+ #. module: account_financial_report
+ #: model:ir.model,name:account_financial_report.model_report_account_financial_report_abstract_report
+@@ -176,7 +176,7 @@ msgstr "Nom du compte"
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/trialBalanceController.esm.js:0
+ msgid "Account at 0"
+-msgstr ""
++msgstr "Comptes à zéro"
+ 
+ #. module: account_financial_report
+ #. odoo-python
+@@ -198,7 +198,7 @@ msgstr "Masquer les soldes de compte à 0"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportSidebar/accountReportSidebar.xml:0
+ msgid "Account prefixes"
+-msgstr ""
++msgstr "Préfixes de comptes"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+@@ -339,7 +339,7 @@ msgstr "Ecritures comptabilisées seulement"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportSidebar/accountReportSidebar.xml:0
+ msgid "All accounts"
+-msgstr ""
++msgstr "Tous les comptes"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+@@ -675,7 +675,7 @@ msgstr "Date de début"
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/trialBalanceController.esm.js:0
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/vatReportController.esm.js:0
+ msgid "Date Range"
+-msgstr ""
++msgstr "Période"
+ 
+ #. module: account_financial_report
+ #: model:ir.model.fields,field_description:account_financial_report.field_general_ledger_report_wizard__date_to
+@@ -689,7 +689,7 @@ msgstr "Date de fin"
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/agedPartnerBalanceController.esm.js:0
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ msgid "Date at"
+-msgstr ""
++msgstr "Date d'arrêté"
+ 
+ #. module: account_financial_report
+ #. odoo-python
+@@ -820,7 +820,7 @@ msgstr "Ne pas afficher les niveaux parent"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/journalLedgerController.esm.js:0
+ msgid "Draft entries"
+-msgstr ""
++msgstr "Écritures en brouillon"
+ 
+ #. module: account_financial_report
+ #: model_terms:ir.ui.view,arch_db:account_financial_report.report_aged_partner_balance_move_lines
+@@ -873,13 +873,13 @@ msgstr ""
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/trialBalanceController.esm.js:0
+ msgid "Ending Balance"
+-msgstr ""
++msgstr "Solde final"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/trialBalanceController.esm.js:0
+ msgid "Ending Curr Balance"
+-msgstr ""
++msgstr "Solde final en devise"
+ 
+ #. module: account_financial_report
+ #: model:ir.model.fields,help:account_financial_report.field_aged_partner_balance_report_wizard__account_code_to
+@@ -1024,7 +1024,7 @@ msgstr ""
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportFilters/accountReportFilters.xml:0
+ msgid "Filters"
+-msgstr ""
++msgstr "Filtres"
+ 
+ #. module: account_financial_report
+ #: model:ir.model.fields,field_description:account_financial_report.field_journal_ledger_report_wizard__foreign_currency
+@@ -1134,7 +1134,7 @@ msgstr ""
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/journalLedgerController.esm.js:0
+ msgid "Group By"
+-msgstr ""
++msgstr "Regrouper par"
+ 
+ #. module: account_financial_report
+ #: model:ir.model.fields,field_description:account_financial_report.field_journal_ledger_report_wizard__group_option
+@@ -1152,7 +1152,7 @@ msgstr "Groupé par"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ msgid "Grouped by"
+-msgstr ""
++msgstr "Regroupé par"
+ 
+ #. module: account_financial_report
+ #: model_terms:ir.ui.view,arch_db:account_financial_report.res_config_settings_view_form
+@@ -1265,7 +1265,7 @@ msgstr ""
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/trialBalanceController.esm.js:0
+ msgid "Initial Curr Balance"
+-msgstr ""
++msgstr "Solde initial en devise"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+@@ -1438,7 +1438,7 @@ msgstr "Ligne"
+ #: code:addons/account_financial_report/report/trial_balance.py:0
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ msgid "Missing Partner"
+-msgstr ""
++msgstr "Sans contact"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+@@ -1446,7 +1446,7 @@ msgstr ""
+ #: code:addons/account_financial_report/report/open_items.py:0
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ msgid "Missing Salesperson"
+-msgstr ""
++msgstr "Sans vendeur"
+ 
+ #. module: account_financial_report
+ #. odoo-python
+@@ -1522,7 +1522,7 @@ msgstr "Non"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportSidebar/accountReportSidebar.xml:0
+ msgid "No account prefixes available."
+-msgstr ""
++msgstr "Aucun préfixe de compte."
+ 
+ #. module: account_financial_report
+ #. odoo-python
+@@ -1534,7 +1534,7 @@ msgstr "Sans groupe"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/journalLedgerController.esm.js:0
+ msgid "No grouping"
+-msgstr ""
++msgstr "Sans regroupement"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+@@ -1549,7 +1549,7 @@ msgstr "Sans limite"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportSidebar/accountReportSidebar.xml:0
+ msgid "No matching accounts."
+-msgstr ""
++msgstr "Aucun compte ne correspond."
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+@@ -1559,7 +1559,7 @@ msgstr ""
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportOpenItems/accountReportOpenItems.xml:0
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportVATReport/accountReportVATReport.xml:0
+ msgid "No records found."
+-msgstr ""
++msgstr "Aucun résultat."
+ 
+ #. module: account_financial_report
+ #: model:ir.model.fields.selection,name:account_financial_report.selection__general_ledger_report_wizard__grouped_by__none
+@@ -1610,7 +1610,7 @@ msgstr ""
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/trialBalanceController.esm.js:0
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/vatReportController.esm.js:0
+ msgid "Only Posted Moves"
+-msgstr "Uniquement les ??critures comptabilis??es"
++msgstr "Uniquement les écritures comptabilisées"
+ 
+ #. module: account_financial_report
+ #. odoo-python
+@@ -1715,7 +1715,7 @@ msgstr "Solde initial du partenaire"
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ #: model:ir.model.fields.selection,name:account_financial_report.selection__open_items_report_wizard__grouped_by__salesperson
+ msgid "Partner Salesperson"
+-msgstr ""
++msgstr "Vendeur du contact"
+ 
+ #. module: account_financial_report
+ #. odoo-python
+@@ -1770,7 +1770,7 @@ msgstr "Pourcentages"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/trialBalanceController.esm.js:0
+ msgid "Period Balance"
+-msgstr "Solde de la p??riode"
++msgstr "Solde de la période"
+ 
+ #. module: account_financial_report
+ #. odoo-python
+@@ -1799,7 +1799,7 @@ msgstr "Comptabilisé"
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/trialBalanceController.esm.js:0
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/vatReportController.esm.js:0
+ msgid "Posted entries"
+-msgstr ""
++msgstr "Écritures comptabilisées"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+@@ -1886,25 +1886,25 @@ msgstr "Résiduel"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ msgid "Residual cur."
+-msgstr ""
++msgstr "Reste en devise"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ msgid "Salesperson ending balance"
+-msgstr ""
++msgstr "Solde final du vendeur"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportSidebar/accountReportSidebar.xml:0
+ msgid "Search accounts by code or name"
+-msgstr ""
++msgstr "Chercher un compte par code ou nom"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportSidebar/accountReportSidebar.xml:0
+ msgid "Search accounts..."
+-msgstr ""
++msgstr "Chercher un compte…"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+@@ -1971,13 +1971,13 @@ msgstr "Afficher la hiérarchie"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/agedPartnerBalanceController.esm.js:0
+ msgid "Show journal items"
+-msgstr ""
++msgstr "Afficher les écritures"
+ 
+ #. module: account_financial_report
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+ msgid "Show partner details"
+-msgstr ""
++msgstr "Afficher le détail par contact"
+ 
+ #. module: account_financial_report
+ #: model:ir.model.fields,field_description:account_financial_report.field_journal_ledger_report_wizard__sort_option
+@@ -2141,7 +2141,7 @@ msgstr "Taxes"
+ #. odoo-javascript
+ #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportJournalLedger/accountReportJournalLedger.xml:0
+ msgid "Taxes summary"
+-msgstr ""
++msgstr "Récapitulatif des taxes"
+ 
+ #. module: account_financial_report
+ #. odoo-python

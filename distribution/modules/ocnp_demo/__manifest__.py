@@ -2,7 +2,8 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "OCNP : association d'exemple (La Famille Maghen)",
-    "summary": "Facultatif : la fiche publique de La Famille Maghen et des opérations inventées",
+    "summary": "Facultatif : la fiche publique de La Famille Maghen "
+    "et des opérations inventées",
     "version": "19.0.1.0.0",
     "category": "Productivity",
     "author": "La Famille Maghen",

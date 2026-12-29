@@ -13,6 +13,8 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
 - les applications d'Odoo Community de [`applications.txt`](applications.txt) (comptabilité, site web,
   événements, adhésions, ressources humaines…), dans la base qui réunit tout ;
 - les modules Odoo dont les uns et les autres dépendent ;
+- les [dons en ligne](modules/l10n_fr_association_website_donation/README.md), enregistrés au
+  compte des dons et au nom du donateur ;
 - le [plan comptable des associations](modules/l10n_fr_association/README.md), ajouté au plan
   français (**non validé par un expert-comptable**) ;
 - le [type de congé payé par défaut](modules/l10n_fr_hr_holidays_default_leave_type/README.md), sans

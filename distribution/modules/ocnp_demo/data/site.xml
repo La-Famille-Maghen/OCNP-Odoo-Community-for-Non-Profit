@@ -1,86 +1,144 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <!-- Le site d'Odoo arrive avec des textes d'exemple commerciaux (faux numéro, fausse adresse). Ils
      sont remplacés par la fiche de la société et de son contact. Aucune coordonnée n'est écrite ici :
      les valeurs d'exemple sont en base (association.xml), et remplacer la fiche met le site à jour. -->
 <odoo>
-    <!-- En-tête : le bloc au numéro fictif est retiré. -->
-    <record id="website.header_text_element" model="ir.ui.view">
-        <field name="active" eval="False"/>
-    </record>
+  <!-- En-tête : le bloc au numéro fictif est retiré. -->
+  <record id="website.header_text_element" model="ir.ui.view">
+    <field name="active" eval="False" />
+  </record>
 
-    <template id="accueil" inherit_id="website.homepage" name="Accueil d'exemple">
-        <xpath expr="//div[@id='wrap']" position="inside">
-            <section class="s_text_block pt64 pb64" data-snippet="s_text_block" data-name="Texte">
-                <div class="container">
-                    <h1 t-field="res_company.name"/>
-                    <div class="lead" t-field="res_company.report_header"/>
-                    <p t-field="res_company.partner_id.website_short_description"/>
-                    <p><a class="btn btn-primary" href="/event">Voir les événements</a></p>
-                    <p class="text-muted">Base d'exemple : les événements, les personnes et les montants
+  <template id="accueil" inherit_id="website.homepage" name="Accueil d'exemple">
+    <xpath expr="//div[@id='wrap']" position="inside">
+      <section
+        class="s_text_block pt64 pb64"
+        data-snippet="s_text_block"
+        data-name="Texte"
+      >
+        <div class="container">
+          <h1 t-field="res_company.name" />
+          <div class="lead" t-field="res_company.report_header" />
+          <p t-field="res_company.partner_id.website_short_description" />
+          <p>
+            <a class="btn btn-primary" href="/event">Voir les événements</a>
+          </p>
+          <p
+            class="text-muted"
+          >Base d'exemple : les événements, les personnes et les montants
                     présentés sont inventés.</p>
-                </div>
-            </section>
-        </xpath>
-    </template>
+        </div>
+      </section>
+    </xpath>
+  </template>
 
-    <template id="pied_de_page" inherit_id="website.footer_custom" name="Pied de page d'exemple">
-        <xpath expr="//div[@id='footer']" position="replace">
-            <div id="footer" class="oe_structure oe_structure_solo border text-break" t-ignore="true" t-if="not no_footer">
-                <section class="s_text_block pt40 pb16" data-snippet="s_text_block" data-name="Texte">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-lg-2 pt24 pb24">
-                                <h5>Liens utiles</h5>
-                                <ul class="list-unstyled">
-                                    <li><a href="/">Accueil</a></li>
-                                    <li><a href="/event">Événements</a></li>
-                                    <li><a href="/contactus">Contact</a></li>
-                                </ul>
-                            </div>
-                            <div class="col-lg-5 pt24 pb24">
-                                <h5>À propos</h5>
-                                <div t-field="res_company.partner_id.website_description"/>
-                            </div>
-                            <div class="col-lg-4 offset-lg-1 pt24 pb24">
-                                <h5>Nous écrire</h5>
-                                <ul class="list-unstyled">
-                                    <li t-if="res_company.email">
-                                        <a t-attf-href="mailto:#{res_company.email}" t-out="res_company.email"/>
-                                    </li>
-                                    <li t-if="res_company.phone">
-                                        <a t-attf-href="tel:#{res_company.phone.replace(' ', '')}" t-out="res_company.phone"/>
-                                    </li>
-                                    <li><t t-out="res_company.street"/><t t-if="res_company.street and res_company.city">, </t>
-                                        <t t-out="res_company.zip"/> <t t-out="res_company.city"/></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+  <template
+    id="pied_de_page"
+    inherit_id="website.footer_custom"
+    name="Pied de page d'exemple"
+    priority="99"
+  >
+    <xpath expr="//div[@id='footer']" position="replace" mode="inner">
+      <section
+        class="s_text_block pt40 pb16"
+        data-snippet="s_text_block"
+        data-name="Texte"
+      >
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-2 pt24 pb24">
+              <h5>Liens utiles</h5>
+              <ul class="list-unstyled">
+                <li>
+                  <a href="/">Accueil</a>
+                </li>
+                <li>
+                  <a href="/event">Événements</a>
+                </li>
+                <li>
+                  <a href="/contactus">Contact</a>
+                </li>
+              </ul>
             </div>
-        </xpath>
-    </template>
-
-    <template id="mention_de_bas_de_page" inherit_id="website.footer_copyright_company_name" name="Mention d'exemple">
-        <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
-            <span class="o_footer_copyright_name me-2 small"><span t-field="res_company.name"/> · base d'exemple</span>
-        </xpath>
-    </template>
-
-    <template id="page_contact" inherit_id="website.contactus" name="Coordonnées d'exemple">
-        <xpath expr="//p[hasclass('lead')]" position="replace">
-            <p class="lead">Une question sur l'association ou sur ses activités ? Écrivez-nous.</p>
-        </xpath>
-        <xpath expr="//div[hasclass('offset-lg-1')]" position="replace">
-            <div class="col-lg-4 offset-lg-1 mt-4 mt-lg-0">
-                <h5 t-field="res_company.name"/>
-                <ul class="list-unstyled mb-0 ps-2">
-                    <li><i class="fa fa-map-marker fa-fw me-2"/><span><t t-out="res_company.street"/><t t-if="res_company.street and res_company.city">, </t>
-                        <t t-out="res_company.zip"/> <t t-out="res_company.city"/></span></li>
-                    <li t-if="res_company.phone"><i class="fa fa-phone fa-fw me-2"/><span class="o_force_ltr" t-out="res_company.phone"/></li>
-                    <li t-if="res_company.email"><i class="fa fa-1x fa-fw fa-envelope me-2"/><span t-out="res_company.email"/></li>
-                </ul>
+            <div class="col-lg-5 pt24 pb24">
+              <h5>À propos</h5>
+              <div t-field="res_company.partner_id.website_description" />
             </div>
-        </xpath>
-    </template>
+            <div class="col-lg-4 offset-lg-1 pt24 pb24">
+              <h5>Nous écrire</h5>
+              <ul class="list-unstyled">
+                <li t-if="res_company.email">
+                  <a
+                    t-attf-href="mailto:#{res_company.email}"
+                    t-out="res_company.email"
+                  />
+                </li>
+                <li t-if="res_company.phone">
+                  <a
+                    t-attf-href="tel:#{res_company.phone.replace(' ', '')}"
+                    t-out="res_company.phone"
+                  />
+                </li>
+                <li>
+                  <t t-out="res_company.street" />
+                  <t t-if="res_company.street and res_company.city">, </t>
+                  <t t-out="res_company.zip" />
+                  <t t-out="res_company.city" />
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </xpath>
+  </template>
+
+  <template
+    id="mention_de_bas_de_page"
+    inherit_id="website.footer_copyright_company_name"
+    name="Mention d'exemple"
+    priority="99"
+  >
+    <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
+      <span class="o_footer_copyright_name me-2 small"><span
+        t-field="res_company.name"
+      /> · base d'exemple</span>
+    </xpath>
+  </template>
+
+  <template
+    id="page_contact"
+    inherit_id="website.contactus"
+    name="Coordonnées d'exemple"
+    priority="99"
+  >
+    <xpath expr="//p[hasclass('lead')]" position="replace">
+      <p
+        class="lead"
+      >Une question sur l'association ou sur ses activités ? Écrivez-nous.</p>
+    </xpath>
+    <xpath expr="//div[hasclass('offset-lg-1')]" position="replace">
+      <div class="col-lg-4 offset-lg-1 mt-4 mt-lg-0">
+        <h5 t-field="res_company.name" />
+        <ul class="list-unstyled mb-0 ps-2">
+          <li>
+            <i class="fa fa-map-marker fa-fw me-2" />
+            <span>
+              <t t-out="res_company.street" />
+              <t t-if="res_company.street and res_company.city">, </t>
+              <t t-out="res_company.zip" />
+              <t t-out="res_company.city" />
+            </span>
+          </li>
+          <li t-if="res_company.phone">
+            <i class="fa fa-phone fa-fw me-2" />
+            <span class="o_force_ltr" t-out="res_company.phone" />
+          </li>
+          <li t-if="res_company.email">
+            <i class="fa fa-1x fa-fw fa-envelope me-2" />
+            <span t-out="res_company.email" />
+          </li>
+        </ul>
+      </div>
+    </xpath>
+  </template>
 </odoo>

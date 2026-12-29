@@ -17,9 +17,20 @@ Avec le compte administrateur, créez un article de type « Service », rangé d
 
 ![Facture d'un don de 40 € marquée « Payé »](img/don-facture-payee.webp)
 
+## Don en ligne depuis le site
+
+Il faut d'abord un prestataire de paiement, que chaque association choisit et règle dans Odoo. Le
+formulaire de don est alors à l'adresse de votre site suivie de `/donation/pay` : la personne donne
+son nom, son adresse électronique, son pays et le montant, puis paie.
+
+Vous n'avez rien à saisir : le paiement est enregistré au nom de la personne, ajoutée à vos contacts
+si elle n'y était pas, et le don passe au compte 754100.
+
+Essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**.
+
 ## Ce que ce guide ne couvre pas
 
-- **Le reçu fiscal** : OCNP n'en produit pas avec ces étapes, la facture n'en est pas un.
-- Le don en ligne depuis le site.
+- **Le reçu fiscal** : OCNP n'en produit pas, ni la facture ni la confirmation du don n'en sont un.
+- Le choix et le réglage d'un prestataire de paiement, et l'ajout d'un bouton de don sur vos pages.
 
 [Retour aux guides](README.md)

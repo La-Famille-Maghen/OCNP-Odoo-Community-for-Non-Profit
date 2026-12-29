@@ -1,0 +1,127 @@
+diff --git a/mis_builder/__init__.py b/mis_builder/__init__.py
+index d827ec9..1788bd5 100644
+--- a/mis_builder/__init__.py
++++ b/mis_builder/__init__.py
+@@ -1,6 +1,7 @@
+ # Copyright 2014 ACSONE SA/NV (<http://acsone.eu>)
+ # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
+ 
++from . import controllers
+ from . import models
+ from . import wizard
+ from . import report
+diff --git a/mis_builder/controllers/__init__.py b/mis_builder/controllers/__init__.py
+new file mode 100644
+index 0000000..12a7e52
+--- /dev/null
++++ b/mis_builder/controllers/__init__.py
+@@ -0,0 +1 @@
++from . import main
+diff --git a/mis_builder/controllers/main.py b/mis_builder/controllers/main.py
+new file mode 100644
+index 0000000..7b13712
+--- /dev/null
++++ b/mis_builder/controllers/main.py
+@@ -0,0 +1,35 @@
++# Copyright 2026 La Famille Maghen
++# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
++
++import json
++from urllib.parse import parse_qs, urlsplit
++
++from odoo.http import content_disposition, request, route
++
++from odoo.addons.report_xlsx.controllers.main import ReportController
++
++
++class MisReportController(ReportController):
++    @route()
++    def report_download(self, data, context=None, token=None, readonly=True):
++        response = super().report_download(
++            data, context=context, token=token, readonly=readonly
++        )
++        url, report_type = json.loads(data)[:2]
++        url = urlsplit(url)
++        # No header when the report failed: the error is then left as it is.
++        if "/mis_builder." not in url.path or not response.headers.get(
++            "Content-Disposition"
++        ):
++            return response
++        # MIS Builder passes the report instance in the context of the address.
++        report_context = json.loads(parse_qs(url.query).get("context", ["{}"])[0])
++        instance = request.env["mis.report.instance"].browse(
++            report_context.get("active_ids", [])[:1]
++        )
++        if instance:
++            extension = "xlsx" if report_type == "xlsx" else "pdf"
++            response.headers["Content-Disposition"] = content_disposition(
++                f"{instance.name}.{extension}"
++            )
++        return response
+diff --git a/mis_builder/tests/__init__.py b/mis_builder/tests/__init__.py
+index 24d35a8..1ec874e 100644
+--- a/mis_builder/tests/__init__.py
++++ b/mis_builder/tests/__init__.py
+@@ -8,6 +8,7 @@ from . import test_aggregate
+ from . import test_data_sources
+ from . import test_kpi_data
+ from . import test_mis_report_instance
++from . import test_report_file_name
+ from . import test_mis_safe_eval
+ from . import test_period_dates
+ from . import test_pro_rata_read_group
+diff --git a/mis_builder/tests/test_report_file_name.py b/mis_builder/tests/test_report_file_name.py
+new file mode 100644
+index 0000000..c341dfd
+--- /dev/null
++++ b/mis_builder/tests/test_report_file_name.py
+@@ -0,0 +1,49 @@
++# Copyright 2026 La Famille Maghen
++# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
++import json
++from urllib.parse import quote
++
++from odoo import http
++from odoo.tests.common import HttpCase, tagged
++
++
++@tagged("post_install", "-at_install")
++class TestFileName(HttpCase):
++    def test_spreadsheet_is_named_after_the_report(self):
++        report = self.env["mis.report"].create({"name": "Model"})
++        period = self.env["mis.report.instance"].create(
++            {
++                "name": "Balance sheet 2026",
++                "report_id": report.id,
++                "period_ids": [
++                    (
++                        0,
++                        0,
++                        {
++                            "name": "Year",
++                            "manual_date_from": "2026-01-01",
++                            "manual_date_to": "2026-12-31",
++                            "mode": "fix",
++                        },
++                    )
++                ],
++            }
++        )
++        context = quote(json.dumps({"active_ids": period.ids}))
++        options = quote(json.dumps({"dummy": True}))
++        url = (
++            "/report/xlsx/mis_builder.mis_report_instance_xlsx"
++            f"?options={options}&context={context}"
++        )
++        self.authenticate("admin", "admin")
++        response = self.url_open(
++            "/report/download",
++            data={
++                "data": json.dumps([url, "xlsx"]),
++                "context": "{}",
++                "csrf_token": http.Request.csrf_token(self),
++            },
++        )
++        self.assertIn(
++            "Balance%20sheet%202026.xlsx", response.headers["Content-Disposition"]
++        )

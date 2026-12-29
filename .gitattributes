@@ -1,2 +1,4 @@
 # Les crochets Git sont exécutés par sh : fins de ligne LF obligatoires.
 .githooks/* text eol=lf
+# Un correctif proposé à l’OCA se rejoue tel quel : ses fins de ligne ne sont pas converties.
+docs/oca/*.patch text eol=lf

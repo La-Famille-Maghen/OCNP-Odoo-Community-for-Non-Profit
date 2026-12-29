@@ -24,9 +24,15 @@ Ouvrez l'inscription et cliquez sur **Présent**.
 Un e-mail avec le billet en PDF est préparé pour la personne inscrite. **Il ne part que si l'envoi
 de courriels est configuré** sur votre installation.
 
+## Billets payants
+
+Quand l'événement a un tarif, la personne s'inscrit et paie sur le site, puis télécharge son billet.
+Ce parcours a été essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire
+réel** ; le tarif avait été préparé par un script.
+
 ## Ce que ce guide ne couvre pas
 
-- L'inscription par les participants eux-mêmes sur le site.
-- Les billets payants.
+- La préparation d'un tarif à l'écran et le réglage d'un prestataire de paiement.
+- L'inscription gratuite par les participants eux-mêmes sur le site.
 
 [Retour aux guides](README.md)

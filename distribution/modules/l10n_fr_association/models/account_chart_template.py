@@ -42,7 +42,10 @@ class AccountChartTemplate(models.AbstractModel):
     @api.model
     def _association_labels(self, values):
         """Account name for each installed language, French where it applies."""
-        codes = {"en_US", *(code for code, _name in self.env["res.lang"].get_installed())}
+        codes = {
+            "en_US",
+            *(code for code, _name in self.env["res.lang"].get_installed()),
+        }
         return {
             code: values["name@fr"] if code.startswith("fr") else values["name"]
             for code in codes

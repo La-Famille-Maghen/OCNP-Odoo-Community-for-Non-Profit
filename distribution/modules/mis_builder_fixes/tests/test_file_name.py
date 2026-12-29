@@ -15,8 +15,18 @@ class TestFileName(HttpCase):
             {
                 "name": "Balance sheet 2026",
                 "report_id": report.id,
-                "period_ids": [(0, 0, {"name": "Year", "manual_date_from": "2026-01-01",
-                                       "manual_date_to": "2026-12-31", "mode": "fix"})],
+                "period_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Year",
+                            "manual_date_from": "2026-01-01",
+                            "manual_date_to": "2026-12-31",
+                            "mode": "fix",
+                        },
+                    )
+                ],
             }
         )
         context = quote(json.dumps({"active_ids": period.ids}))

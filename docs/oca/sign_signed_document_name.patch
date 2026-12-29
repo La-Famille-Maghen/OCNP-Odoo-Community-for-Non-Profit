@@ -1,0 +1,52 @@
+diff --git a/sign_oca/models/sign_oca_request.py b/sign_oca/models/sign_oca_request.py
+index 47048dd..c87e421 100644
+--- a/sign_oca/models/sign_oca_request.py
++++ b/sign_oca/models/sign_oca_request.py
+@@ -265,6 +265,11 @@ class SignOcaRequest(models.Model):
+                 email_layout_xmlid="mail.mail_notification_light",
+             )
+ 
++    def _get_signed_document_name(self):
++        self.ensure_one()
++        name = (self.name or "document").replace("/", "-").replace("\\", "-")
++        return name if name.lower().endswith(".pdf") else f"{name}.pdf"
++
+     def action_send_signed_request(self):
+         self.ensure_one()
+         if (
+@@ -284,6 +289,9 @@ class SignOcaRequest(models.Model):
+                     ]
+                 )
+             )
++            # The attachment of a binary field is named after the field: give
++            # the signers a file that their computer can open.
++            attachments.write({"name": self._get_signed_document_name()})
+             # The message will not be linked to the record because we do not want
+             # it happen.
+             self.env["mail.thread"].message_notify(
+diff --git a/sign_oca/tests/test_sign.py b/sign_oca/tests/test_sign.py
+index febb113..68afbd5 100644
+--- a/sign_oca/tests/test_sign.py
++++ b/sign_oca/tests/test_sign.py
+@@ -410,3 +410,21 @@ class TestSign(SignOcaCommon, BaseCommon):
+         data[key].update({"required": False, "value": ""})
+         with self.assertRaises(ValidationError):
+             signer.action_sign(data)
++
++    def test_signed_document_is_a_named_pdf(self):
++        self.env.company.sign_oca_send_sign_request_copy = True
++        self.request.name = "Membership 2026/2027"
++        self.signer.email = "signer@example.com"
++        self.request.action_send()
++        self.request.signer_ids.action_sign({})
++        mails = self.env["mail.mail"].search(
++            [("mail_message_id.partner_ids", "in", self.signer.ids)]
++        )
++        # The files attached to the emails that actually leave.
++        names = [
++            attachment[0]
++            for mail in mails
++            for email in mail._prepare_outgoing_list()
++            for attachment in email.get("attachments", [])
++        ]
++        self.assertEqual(names, ["Membership 2026-2027.pdf"])

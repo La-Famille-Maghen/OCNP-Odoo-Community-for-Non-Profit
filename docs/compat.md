@@ -6,7 +6,7 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**58 modules** ajoutés à Odoo Community : 29 de l'OCA, 29 propres à OCNP.
+**59 modules** ajoutés à Odoo Community : 29 de l'OCA, 30 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
@@ -26,6 +26,7 @@
 | `l10n_fr_association` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `l10n_fr_association_mis_report` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `l10n_fr_association_mis_report_instance` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
+| `l10n_fr_association_website_donation` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `l10n_fr_hr_holidays_default_leave_type` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `mail_gateway_no_echo` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `mail_gateway_original_sender` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 29/12/2026 |

@@ -1,0 +1,39 @@
+diff --git a/subscription_oca/tests/__init__.py b/subscription_oca/tests/__init__.py
+index 5e061a3..e8c9095 100644
+--- a/subscription_oca/tests/__init__.py
++++ b/subscription_oca/tests/__init__.py
+@@ -5,3 +5,4 @@ from . import test_subscription_security
+ from . import test_subscription_recurrence_dates
+ from . import test_subscription_partner_addresses
+ from . import test_subscription_pause
++from . import test_partner_form
+diff --git a/subscription_oca/tests/test_partner_form.py b/subscription_oca/tests/test_partner_form.py
+new file mode 100644
+index 0000000..468c590
+--- /dev/null
++++ b/subscription_oca/tests/test_partner_form.py
+@@ -0,0 +1,12 @@
++# Copyright 2026 La Famille Maghen
++# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
++from odoo.tests import Form, TransactionCase, new_test_user, tagged
++
++
++@tagged("post_install", "-at_install")
++class TestPartnerForm(TransactionCase):
++    def test_contact_form_opens_without_sales_rights(self):
++        user = new_test_user(self.env, login="no_sales", groups="base.group_user")
++        partner = self.env["res.partner"].create({"name": "Member"})
++        with Form(partner.with_user(user)) as form:
++            self.assertEqual(form.name, "Member")
+diff --git a/subscription_oca/views/res_partner_views.xml b/subscription_oca/views/res_partner_views.xml
+index 173b417..ab752cf 100644
+--- a/subscription_oca/views/res_partner_views.xml
++++ b/subscription_oca/views/res_partner_views.xml
+@@ -12,6 +12,7 @@
+                     class="oe_stat_button"
+                     icon="fa-recycle"
+                     name="action_view_subscription_ids"
++                    groups="sales_team.group_sale_salesman"
+                     invisible="not subscription_ids"
+                 >
+                     <div class="o_form_field o_stat_info">

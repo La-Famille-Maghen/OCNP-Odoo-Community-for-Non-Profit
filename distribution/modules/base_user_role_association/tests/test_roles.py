@@ -104,9 +104,7 @@ class TestAssociationRoles(TransactionCase):
             }
         )
         mission = task.with_user(self._user_with("volunteer", "role_volunteer"))
-        mission.web_read(
-            {"name": {}, "sale_line_id": {"fields": {"display_name": {}}}}
-        )
+        mission.web_read({"name": {}, "sale_line_id": {"fields": {"display_name": {}}}})
         mission.write({"name": "Evening bar"})
         self.assertEqual(task.name, "Evening bar")
 

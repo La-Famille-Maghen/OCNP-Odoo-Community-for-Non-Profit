@@ -36,10 +36,18 @@ Avec le compte administrateur :
 
 ![Facture de cotisation marquée « Payé »](img/adhesion-facture-payee.webp)
 
+## Cotisation payée en ligne
+
+Une personne peut acheter la cotisation dans la boutique du site, si l'article y est publié et qu'un
+prestataire de paiement est réglé. Elle devient membre dès le paiement. **La facture ne se crée pas
+toute seule** : créez-la depuis la commande, comme ci-dessus ; elle apparaît aussitôt payée.
+
+Essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**.
+
 ## Ce que ce guide ne couvre pas
 
 - **Le niveau n'expire pas tout seul.** Aucune date de fin n'est gérée : au renouvellement, c'est à
   vous de retirer le niveau des personnes qui n'ont pas renouvelé.
-- L'adhésion et le paiement en ligne par les membres.
+- La publication de l'article dans la boutique et le réglage d'un prestataire de paiement.
 
 [Retour aux guides](README.md)

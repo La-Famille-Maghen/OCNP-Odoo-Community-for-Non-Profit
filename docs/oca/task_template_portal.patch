@@ -1,0 +1,52 @@
+diff --git a/project_task_description_template/models/project_task.py b/project_task_description_template/models/project_task.py
+index d63a420..87b8f86 100644
+--- a/project_task_description_template/models/project_task.py
++++ b/project_task_description_template/models/project_task.py
+@@ -15,8 +15,10 @@ class ProjectTask(models.Model):
+     portal_description_template_required = fields.Boolean(
+         related="project_id.portal_task_description_template_required"
+     )
++    # compute_sudo: portal users with a limited access to the project cannot read
++    # it, but must still be able to open the tasks they follow.
+     has_description_templates = fields.Boolean(
+-        compute="_compute_has_description_templates"
++        compute="_compute_has_description_templates", compute_sudo=True
+     )
+ 
+     @property
+diff --git a/project_task_description_template/tests/__init__.py b/project_task_description_template/tests/__init__.py
+index 0d764e3..d07cd80 100644
+--- a/project_task_description_template/tests/__init__.py
++++ b/project_task_description_template/tests/__init__.py
+@@ -1 +1,2 @@
+ from . import test_project_task
++from . import test_portal_limited_access
+diff --git a/project_task_description_template/tests/test_portal_limited_access.py b/project_task_description_template/tests/test_portal_limited_access.py
+new file mode 100644
+index 0000000..7bd8ae8
+--- /dev/null
++++ b/project_task_description_template/tests/test_portal_limited_access.py
+@@ -0,0 +1,23 @@
++# Copyright 2026 La Famille Maghen
++# License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl-3.0).
++from odoo import Command
++from odoo.tests import TransactionCase, new_test_user, tagged
++
++
++@tagged("post_install", "-at_install")
++class TestPortalLimitedAccess(TransactionCase):
++    def test_limited_collaborator_opens_a_followed_task(self):
++        user = new_test_user(self.env, login="limited", groups="base.group_portal")
++        project = self.env["project.project"].create(
++            {"name": "Missions", "privacy_visibility": "portal"}
++        )
++        project.collaborator_ids = [
++            Command.create({"partner_id": user.partner_id.id, "limited_access": True})
++        ]
++        task = self.env["project.task"].create(
++            {"name": "Welcome desk", "project_id": project.id}
++        )
++        task.message_subscribe(partner_ids=user.partner_id.ids)
++        self.env.invalidate_all()
++        values = task.with_user(user).read(["name", "has_description_templates"])
++        self.assertFalse(values[0]["has_description_templates"])

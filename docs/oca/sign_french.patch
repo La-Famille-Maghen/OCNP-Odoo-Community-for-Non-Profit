@@ -1,0 +1,1135 @@
+diff --git a/sign_oca/i18n/fr.po b/sign_oca/i18n/fr.po
+index 701924c..6c66434 100644
+--- a/sign_oca/i18n/fr.po
++++ b/sign_oca/i18n/fr.po
+@@ -25,7 +25,7 @@ msgstr "%(name)s (%(email)s) a envoyé le document signé."
+ #. module: sign_oca
+ #: model:ir.actions.report,print_report_name:sign_oca.action_report_signature_certificate
+ msgid "'Signature Certificate'"
+-msgstr ""
++msgstr "'Certificat de signature'"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_template_mail
+@@ -33,6 +33,8 @@ msgid ""
+ ")\n"
+ "                has requested your signature on a document."
+ msgstr ""
++")\n"
++"                vous demande de signer un document."
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_requests
+@@ -40,61 +42,63 @@ msgid ""
+ "<span class=\"d-none d-md-inline\">Sign Request #</span>\n"
+ "                            <span class=\"d-block d-md-none\">Ref.</span>"
+ msgstr ""
++"<span class=\"d-none d-md-inline\">Demande de signature</span>\n"
++"                            <span class=\"d-block d-md-none\">Réf.</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_requests
+ msgid "<span class=\"fa fa-hourglass mx-2\" title=\"Not fully signed!\"/>"
+-msgstr ""
++msgstr "<span class=\"fa fa-hourglass mx-2\" title=\"Signatures incomplètes\"/>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_requests
+ msgid "<span class=\"fa fa-save mx-2\" title=\"Download\"/>"
+-msgstr ""
++msgstr "<span class=\"fa fa-save mx-2\" title=\"Télécharger\"/>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Created by:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Créé par :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Created on:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Créé le :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Current hash:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Empreinte actuelle :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Document ID:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Identifiant du document :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Print date:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Date d'impression :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Related record:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Fiche liée :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Responsible:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Responsable :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Signature filename:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Nom du fichier signé :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"fw-bold\">Signers:</span>"
+-msgstr ""
++msgstr "<span class=\"fw-bold\">Signataires :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_form_view
+@@ -104,12 +108,12 @@ msgstr "<span class=\"o_stat_text\"> Signé</span>"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"text-muted\">Inalterability hash:</span>"
+-msgstr ""
++msgstr "<span class=\"text-muted\">Empreinte d'inaltérabilité :</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span class=\"text-muted\">Not available</span>"
+-msgstr ""
++msgstr "<span class=\"text-muted\">Non disponible</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+@@ -124,22 +128,22 @@ msgstr ""
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.portal_my_home_menu_sign
+ msgid "<span>Sign Requests</span>"
+-msgstr ""
++msgstr "<span>Demandes de signature</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span>remaining</span>"
+-msgstr ""
++msgstr "<span>restants</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span>signed,</span>"
+-msgstr ""
++msgstr "<span>signés,</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "<span>signers →</span>"
+-msgstr ""
++msgstr "<span>signataires →</span>"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_template_mail
+@@ -148,6 +152,8 @@ msgid ""
+ "                    They will be able to access this document and sign it as "
+ "yourself.<br/>"
+ msgstr ""
++"<strong>Attention</strong> : ne transférez ce courriel à personne.<br/>\n"
++"                    Quiconque le reçoit peut ouvrir le document et le signer à votre place.<br/>"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__access_warning
+@@ -171,7 +177,7 @@ msgstr "Action requise"
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__active
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__active
+ msgid "Active"
+-msgstr ""
++msgstr "Actif"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_ids
+@@ -183,29 +189,29 @@ msgstr "Activités"
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_exception_decoration
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__activity_exception_decoration
+ msgid "Activity Exception Decoration"
+-msgstr ""
++msgstr "Signalement d'activité en anomalie"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_form_view
+ msgid "Activity Log"
+-msgstr ""
++msgstr "Journal d'activité"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Activity Logs"
+-msgstr ""
++msgstr "Journaux d'activité"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_state
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__activity_state
+ msgid "Activity State"
+-msgstr ""
++msgstr "État de l'activité"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_type_icon
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__activity_type_icon
+ msgid "Activity Type Icon"
+-msgstr ""
++msgstr "Icône du type d'activité"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_request_log__action__add_field
+@@ -221,12 +227,12 @@ msgstr "Administrateur"
+ #. odoo-python
+ #: code:addons/sign_oca/controllers/main.py:0
+ msgid "All"
+-msgstr ""
++msgstr "Toutes"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__altered_hash
+ msgid "Altered Hash"
+-msgstr ""
++msgstr "Empreinte altérée"
+ 
+ #. module: sign_oca
+ #. odoo-python
+@@ -262,7 +268,7 @@ msgstr ""
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__ask_location
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__ask_location
+ msgid "Ask Location"
+-msgstr ""
++msgstr "Demander la position"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__message_attachment_count
+@@ -280,6 +286,10 @@ msgid ""
+ "for all purposes when it is used on documents, including legally binding "
+ "contracts."
+ msgstr ""
++"En adoptant cette signature, j'accepte qu'elle, ou ces initiales, "
++"représentent valablement, sous forme électronique, ma signature ou mes "
++"initiales manuscrites pour tout usage sur des documents, contrats ayant "
++"force obligatoire compris."
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -313,7 +323,7 @@ msgstr "Vérifier"
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_pdf_portal/sign_oca_navigator.esm.js:0
+ msgid "Click on Validate Button"
+-msgstr ""
++msgstr "Cliquez sur « Valider et envoyer le document »"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -325,7 +335,7 @@ msgstr "Cliquez sur le champ que vous voulez ajouter"
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_pdf_portal/sign_oca_navigator.esm.js:0
+ msgid "Click to start"
+-msgstr ""
++msgstr "Commencer"
+ 
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_res_company
+@@ -340,7 +350,7 @@ msgstr "Société"
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_res_config_settings
+ msgid "Config Settings"
+-msgstr ""
++msgstr "Paramètres de configuration"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_request_log__action__configure
+@@ -365,7 +375,7 @@ msgstr "Créer"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_signer_search_view
+ msgid "Create date"
+-msgstr ""
++msgstr "Date de création"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_field__create_uid
+@@ -391,17 +401,17 @@ msgstr "Créer par"
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_generate_signer__create_date
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_item__create_date
+ msgid "Created on"
+-msgstr ""
++msgstr "Créé le"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__current_hash
+ msgid "Current Hash"
+-msgstr ""
++msgstr "Empreinte actuelle"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__access_url
+ msgid "Customer Portal URL"
+-msgstr ""
++msgstr "Adresse du portail client"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__data
+@@ -414,13 +424,14 @@ msgstr "Données"
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_configure/sign_oca_configure.xml:0
+ msgid "Data is saved automatically when editing"
+-msgstr ""
++msgstr "Les données sont enregistrées automatiquement pendant la modification"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_configure/sign_oca_configure.xml:0
+ msgid "Data is saved automatically when editing."
+ msgstr ""
++"Les données sont enregistrées automatiquement pendant la modification."
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_log__date
+@@ -435,7 +446,7 @@ msgstr ""
+ #. module: sign_oca
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_role__partner_selection_policy__default
+ msgid "Default"
+-msgstr ""
++msgstr "Par défaut"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_field__default_value
+@@ -481,12 +492,12 @@ msgstr "Détails"
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_generate_signer__display_name
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_item__display_name
+ msgid "Display Name"
+-msgstr ""
++msgstr "Nom affiché"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Document Information"
+-msgstr ""
++msgstr "Informations sur le document"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -503,7 +514,7 @@ msgstr "Domaine"
+ #. module: sign_oca
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_request__state__1_draft
+ msgid "Draft"
+-msgstr ""
++msgstr "Brouillon"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -515,17 +526,17 @@ msgstr "Modifier le champ"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Email"
+-msgstr ""
++msgstr "E-mail"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_role__partner_selection_policy__empty
+ msgid "Empty"
+-msgstr ""
++msgstr "Vide"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_role__expression_partner
+ msgid "Example: {{object.partner_id.id}}"
+-msgstr ""
++msgstr "Exemple : {{object.partner_id.id}}"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_role__expression_partner
+@@ -568,27 +579,27 @@ msgstr "Nom de fichier"
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_configure/sign_oca_configure_field_dialog.xml:0
+ msgid "Filled by"
+-msgstr ""
++msgstr "Rempli par"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__message_follower_ids
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__message_follower_ids
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__message_follower_ids
+ msgid "Followers"
+-msgstr ""
++msgstr "Abonnés"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__message_partner_ids
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__message_partner_ids
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__message_partner_ids
+ msgid "Followers (Partners)"
+-msgstr ""
++msgstr "Abonnés (contacts)"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__activity_type_icon
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__activity_type_icon
+ msgid "Font awesome icon e.g. fa-tasks"
+-msgstr ""
++msgstr "Icône Font Awesome, par exemple fa-tasks"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_form_view
+@@ -598,7 +609,7 @@ msgstr "Entièrement signé"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+ msgid "Future Activities"
+-msgstr ""
++msgstr "Activités à venir"
+ 
+ #. module: sign_oca
+ #: model:ir.actions.act_window,name:sign_oca.sign_oca_general_settings_act_window
+@@ -613,7 +624,7 @@ msgstr "Paramètres généraux"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_template_generate_multi_form_view
+ msgid "Generate"
+-msgstr ""
++msgstr "Générer"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_template_generate_form_view
+@@ -633,14 +644,14 @@ msgstr "Générer des demandes de signature"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Geolocation"
+-msgstr ""
++msgstr "Géolocalisation"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__has_message
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__has_message
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__has_message
+ msgid "Has Message"
+-msgstr ""
++msgstr "A un message"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_item__height
+@@ -651,7 +662,7 @@ msgstr "Hauteur"
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_configure/sign_oca_configure.xml:0
+ msgid "Help"
+-msgstr ""
++msgstr "Aide"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_res_company__id
+@@ -674,33 +685,33 @@ msgstr ""
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "IP address"
+-msgstr ""
++msgstr "Adresse IP"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_exception_icon
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__activity_exception_icon
+ msgid "Icon"
+-msgstr ""
++msgstr "Icône"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__activity_exception_icon
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__activity_exception_icon
+ msgid "Icon to indicate an exception activity."
+-msgstr ""
++msgstr "Icône signalant une activité en anomalie."
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__message_needaction
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__message_needaction
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_template__message_needaction
+ msgid "If checked, new messages require your attention."
+-msgstr ""
++msgstr "Si coché, de nouveaux messages demandent votre attention."
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__message_has_error
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__message_has_error
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_template__message_has_error
+ msgid "If checked, some messages have a delivery error."
+-msgstr ""
++msgstr "Si coché, certains messages n'ont pas été remis."
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -708,7 +719,7 @@ msgstr ""
+ msgid ""
+ "If you do a click over a field, you will be able to change the default "
+ "configurations of the field"
+-msgstr ""
++msgstr "En cliquant sur un champ, vous pouvez modifier ses réglages"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -717,6 +728,8 @@ msgid ""
+ "In order to add a new field, do a right click over the PDF page. You will be "
+ "able to select the field that you will import"
+ msgstr ""
++"Pour ajouter un champ, faites un clic droit sur la page du PDF et choisissez"
++" le champ à placer"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -729,38 +742,41 @@ msgid ""
+ "                If you do a click over a field, you will be able to change "
+ "the default configurations of the field"
+ msgstr ""
++"Pour ajouter un champ, faites un clic droit sur la page du PDF et choisissez le champ à placer.\n"
++"                Vous pouvez ensuite le déplacer et le redimensionner avec les icônes de déplacement.\n"
++"                En cliquant sur un champ, vous pouvez modifier ses réglages"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__inalterable_hash
+ msgid "Inalterability Hash"
+-msgstr ""
++msgstr "Empreinte d'inaltérabilité"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__secure_sequence_number
+ msgid "Inalteralbility No Gap Sequence #"
+-msgstr ""
++msgstr "N° de séquence d'inaltérabilité, sans trou"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_log__ip
+ msgid "Ip"
+-msgstr ""
++msgstr "Adresse IP"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__is_allow_signature
+ msgid "Is Allow Signature"
+-msgstr ""
++msgstr "Peut signer"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__message_is_follower
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__message_is_follower
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__message_is_follower
+ msgid "Is Follower"
+-msgstr ""
++msgstr "Est abonné"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__item_ids
+ msgid "Item"
+-msgstr ""
++msgstr "Élément"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_field__write_uid
+@@ -773,7 +789,7 @@ msgstr ""
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_generate_signer__write_uid
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_item__write_uid
+ msgid "Last Updated by"
+-msgstr ""
++msgstr "Dernière modification par"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_field__write_date
+@@ -786,12 +802,12 @@ msgstr ""
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_generate_signer__write_date
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_item__write_date
+ msgid "Last Updated on"
+-msgstr ""
++msgstr "Dernière modification le"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+ msgid "Late Activities"
+-msgstr ""
++msgstr "Activités en retard"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__latitude
+@@ -801,7 +817,7 @@ msgstr ""
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_sign_oca_request_log
+ msgid "Log access and edition on requests"
+-msgstr ""
++msgstr "Journal des accès et des modifications des demandes"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -819,7 +835,7 @@ msgstr ""
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_pdf/sign_oca_pdf.xml:0
+ msgid "Main actions"
+-msgstr ""
++msgstr "Actions principales"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_generate__message
+@@ -832,7 +848,7 @@ msgstr ""
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__message_has_error
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__message_has_error
+ msgid "Message Delivery error"
+-msgstr ""
++msgstr "Erreur de remise du message"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__message_ids
+@@ -857,12 +873,12 @@ msgstr "Nom du modèle"
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__my_activity_date_deadline
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__my_activity_date_deadline
+ msgid "My Activity Deadline"
+-msgstr ""
++msgstr "Échéance de mon activité"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+ msgid "My Documents"
+-msgstr ""
++msgstr "Mes documents"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+@@ -894,36 +910,36 @@ msgstr "Nouveau document à signer"
+ #. odoo-python
+ #: code:addons/sign_oca/controllers/main.py:0
+ msgid "Newest"
+-msgstr ""
++msgstr "Les plus récentes"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_pdf_portal/sign_oca_navigator.esm.js:0
+ msgid "Next"
+-msgstr ""
++msgstr "Suivant"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_date_deadline
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__activity_date_deadline
+ msgid "Next Activity Deadline"
+-msgstr ""
++msgstr "Échéance de la prochaine activité"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_summary
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__activity_summary
+ msgid "Next Activity Summary"
+-msgstr ""
++msgstr "Résumé de la prochaine activité"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_type_id
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__activity_type_id
+ msgid "Next Activity Type"
+-msgstr ""
++msgstr "Type de la prochaine activité"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__next_item_id
+ msgid "Next Item"
+-msgstr ""
++msgstr "Prochain élément"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -934,46 +950,46 @@ msgstr "Pas de demande à signer."
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Not available"
+-msgstr ""
++msgstr "Non disponible"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__message_needaction_counter
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__message_needaction_counter
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__message_needaction_counter
+ msgid "Number of Actions"
+-msgstr ""
++msgstr "Nombre d'actions"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__message_has_error_counter
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__message_has_error_counter
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__message_has_error_counter
+ msgid "Number of errors"
+-msgstr ""
++msgstr "Nombre d'erreurs"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__message_needaction_counter
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__message_needaction_counter
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_template__message_needaction_counter
+ msgid "Number of messages requiring action"
+-msgstr ""
++msgstr "Nombre de messages demandant une action"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__message_has_error_counter
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__message_has_error_counter
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_template__message_has_error_counter
+ msgid "Number of messages with delivery error"
+-msgstr ""
++msgstr "Nombre de messages non remis"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__record_ref
+ msgid "Object"
+-msgstr ""
++msgstr "Objet"
+ 
+ #. module: sign_oca
+ #. odoo-python
+ #: code:addons/sign_oca/controllers/main.py:0
+ msgid "Oldest"
+-msgstr ""
++msgstr "Les plus anciennes"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_res_company__sign_oca_send_sign_request_copy
+@@ -997,36 +1013,36 @@ msgstr "Page"
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_generate_signer__partner_id
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Partner"
+-msgstr ""
++msgstr "Contact"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_role__partner_selection_policy
+ msgid "Partner Selection Policy"
+-msgstr ""
++msgstr "Choix du contact"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/xml/systray.xml:0
+ msgid "Pending"
+-msgstr ""
++msgstr "En attente"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_configure/sign_oca_configure_field_dialog.xml:0
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_item__placeholder
+ msgid "Placeholder"
+-msgstr ""
++msgstr "Texte indicatif"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_pdf_portal/sign_oca_pdf_portal.xml:0
+ msgid "Please Review And Act On This Document"
+-msgstr ""
++msgstr "Lisez ce document, puis complétez-le"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__access_url
+ msgid "Portal Access URL"
+-msgstr ""
++msgstr "Adresse d'accès au portail"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_item__position_x
+@@ -1075,23 +1091,23 @@ msgstr "Obligatoire"
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__res_id
+ msgid "Res"
+-msgstr ""
++msgstr "Fiche liée"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__user_id
+ msgid "Responsible"
+-msgstr ""
++msgstr "Responsable"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__activity_user_id
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__activity_user_id
+ msgid "Responsible User"
+-msgstr ""
++msgstr "Utilisateur responsable"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_kanban_view
+ msgid "Restore"
+-msgstr ""
++msgstr "Restaurer"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__role_id
+@@ -1112,12 +1128,12 @@ msgstr "Rôles"
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_configure/sign_oca_configure_field_dialog.xml:0
+ msgid "Save"
+-msgstr ""
++msgstr "Enregistrer"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__access_token
+ msgid "Security Token"
+-msgstr ""
++msgstr "Jeton de sécurité"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_form_view
+@@ -1141,18 +1157,18 @@ msgstr "Envoyer pour signature"
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_request__state__0_sent
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+ msgid "Sent"
+-msgstr ""
++msgstr "Envoyée"
+ 
+ #. module: sign_oca
+ #. odoo-python
+ #: code:addons/sign_oca/controllers/main.py:0
+ msgid "Sent to Signed"
+-msgstr ""
++msgstr "Envoyées, puis signées"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__sequence_id
+ msgid "Sequence"
+-msgstr ""
++msgstr "Séquence"
+ 
+ #. module: sign_oca
+ #: model:ir.ui.menu,name:sign_oca.sign_oca_settings_menu
+@@ -1163,6 +1179,7 @@ msgstr "Configuration"
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+ msgid "Show all records which has next action date is before today"
+ msgstr ""
++"Afficher les fiches dont la prochaine action est antérieure à aujourd'hui"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -1201,27 +1218,27 @@ msgstr "Générer le modèle de Signature OCA"
+ #. module: sign_oca
+ #: model:ir.actions.act_window,name:sign_oca.sign_oca_template_generate_multi_act_window
+ msgid "Sign Oca Template Generate Multi"
+-msgstr ""
++msgstr "Génération multiple depuis un modèle de signature"
+ 
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_sign_oca_template_item
+ msgid "Sign Oca Template Item"
+-msgstr ""
++msgstr "Champ d'un modèle de signature"
+ 
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_sign_oca_request
+ msgid "Sign Request"
+-msgstr ""
++msgstr "Demande de signature"
+ 
+ #. module: sign_oca
+ #: model:ir.actions.act_window,name:sign_oca.sign_oca_request_signer_act_window
+ msgid "Sign Request Signers"
+-msgstr ""
++msgstr "Signataires de la demande"
+ 
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_sign_oca_request_signer
+ msgid "Sign Request Value"
+-msgstr ""
++msgstr "Signataire d'une demande"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -1237,18 +1254,18 @@ msgstr "Demandes de signature"
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_sign_oca_role
+ msgid "Sign Role"
+-msgstr ""
++msgstr "Rôle de signature"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_template_mail
+ msgid "Sign document"
+-msgstr ""
++msgstr "Signer le document"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/js/sign_oca.esm.js:0
+ msgid "Sign from template"
+-msgstr ""
++msgstr "Signer depuis un modèle"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_template_tree_view
+@@ -1258,7 +1275,7 @@ msgstr "Signer maintenant"
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__signatory_data
+ msgid "Signatory Data"
+-msgstr ""
++msgstr "Données des signataires"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_field__field_type__signature
+@@ -1269,39 +1286,39 @@ msgstr "Signature"
+ #: model:ir.actions.report,name:sign_oca.action_report_signature_certificate
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Signature Certificate"
+-msgstr ""
++msgstr "Certificat de signature"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_requests
+ msgid "Signature Date"
+-msgstr ""
++msgstr "Date de signature"
+ 
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_sign_oca_field
+ msgid "Signature Field Type"
+-msgstr ""
++msgstr "Type de champ de signature"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__signature_hash
+ msgid "Signature Hash"
+-msgstr ""
++msgstr "Empreinte de la signature"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.portal_my_home
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_requests
+ msgid "Signature Requests"
+-msgstr ""
++msgstr "Demandes de signature"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+ #: code:addons/sign_oca/static/src/components/sign_oca_configure/sign_oca_configure.xml:0
+ msgid "Signature configuration"
+-msgstr ""
++msgstr "Préparation de la signature"
+ 
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_sign_oca_template_generate_signer
+ msgid "Signature request signers"
+-msgstr ""
++msgstr "Signataires d'une demande de signature"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+@@ -1336,18 +1353,18 @@ msgstr "Document signé"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Signed on"
+-msgstr ""
++msgstr "Signé le"
+ 
+ #. module: sign_oca
+ #. odoo-python
+ #: code:addons/sign_oca/controllers/main.py:0
+ msgid "Signed to Sent"
+-msgstr ""
++msgstr "Signées, puis envoyées"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+ msgid "Signed?"
+-msgstr ""
++msgstr "Signé ?"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_res_partner__signer_ids
+@@ -1378,7 +1395,7 @@ msgstr "Signataires"
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_requests
+ msgid "State"
+-msgstr ""
++msgstr "État"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__activity_state
+@@ -1389,6 +1406,10 @@ msgid ""
+ "Today: Activity date is today\n"
+ "Planned: Future activities."
+ msgstr ""
++"État selon les activités\n"
++"En retard : l'échéance est dépassée\n"
++"Aujourd'hui : l'activité est à faire aujourd'hui\n"
++"Planifiée : activités à venir."
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__template_id
+@@ -1398,7 +1419,7 @@ msgstr ""
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_kanban_view
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+ msgid "Template"
+-msgstr ""
++msgstr "Modèle"
+ 
+ #. module: sign_oca
+ #: model:ir.actions.act_window,name:sign_oca.sign_oca_template_act_window
+@@ -1419,7 +1440,7 @@ msgstr "Merci d'avoir signé"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.portal_sign_document_signed
+ msgid "The document has been cancelled"
+-msgstr ""
++msgstr "Le document a été annulé"
+ 
+ #. module: sign_oca
+ #. odoo-python
+@@ -1430,7 +1451,7 @@ msgstr ""
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__signer_id
+ msgid "The signer related to the active user."
+-msgstr ""
++msgstr "Le signataire correspondant à l'utilisateur en cours."
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -1439,11 +1460,13 @@ msgid ""
+ "Then, you can move and resize the fields over the PDF page using the move "
+ "icons."
+ msgstr ""
++"Vous pouvez ensuite le déplacer et le redimensionner avec les icônes de "
++"déplacement."
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_requests
+ msgid "There are currently no sign requests for your account."
+-msgstr ""
++msgstr "Aucune demande de signature pour votre compte."
+ 
+ #. module: sign_oca
+ #. odoo-python
+@@ -1458,6 +1481,8 @@ msgid ""
+ "different roles of a request. This field will be used when the 'Sign from "
+ "Template' action is triggered."
+ msgstr ""
++"Ce champ définit comment le contact de chaque rôle est calculé pour une "
++"demande, avec l'action « Signer depuis un modèle »."
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__to_sign
+@@ -1472,18 +1497,18 @@ msgstr "À signer"
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_search_view
+ msgid "Today Activities"
+-msgstr ""
++msgstr "Activités du jour"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__activity_exception_decoration
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__activity_exception_decoration
+ msgid "Type of the exception activity on record."
+-msgstr ""
++msgstr "Type de l'activité en anomalie sur la fiche."
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_log__uid
+ msgid "Uid"
+-msgstr ""
++msgstr "Utilisateur"
+ 
+ #. module: sign_oca
+ #. odoo-python
+@@ -1494,17 +1519,17 @@ msgstr ""
+ #. module: sign_oca
+ #: model:ir.model,name:sign_oca.model_res_users
+ msgid "User"
+-msgstr ""
++msgstr "Utilisateur"
+ 
+ #. module: sign_oca
+ #: model:res.groups,name:sign_oca.sign_oca_group_manager
+ msgid "User: All Documents"
+-msgstr ""
++msgstr "Utilisateur : tous les documents"
+ 
+ #. module: sign_oca
+ #: model:res.groups,name:sign_oca.sign_oca_group_user
+ msgid "User: Own Documents Only"
+-msgstr ""
++msgstr "Utilisateur : ses documents seulement"
+ 
+ #. module: sign_oca
+ #. odoo-python
+@@ -1515,7 +1540,7 @@ msgstr ""
+ #. module: sign_oca
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_request_log__action__validate
+ msgid "Validate"
+-msgstr ""
++msgstr "Validation"
+ 
+ #. module: sign_oca
+ #. odoo-javascript
+@@ -1526,26 +1551,26 @@ msgstr "Valider et envoyer le document"
+ #. module: sign_oca
+ #: model:ir.model.fields.selection,name:sign_oca.selection__sign_oca_request_log__action__view
+ msgid "View Document"
+-msgstr ""
++msgstr "Consultation du document"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.portal_my_home
+ msgid "View, or sign documents"
+-msgstr ""
++msgstr "Consulter ou signer des documents"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request__website_message_ids
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_request_signer__website_message_ids
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template__website_message_ids
+ msgid "Website Messages"
+-msgstr ""
++msgstr "Messages du site web"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request__website_message_ids
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_request_signer__website_message_ids
+ #: model:ir.model.fields,help:sign_oca.field_sign_oca_template__website_message_ids
+ msgid "Website communication history"
+-msgstr ""
++msgstr "Historique des échanges sur le site web"
+ 
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_item__width
+@@ -1555,7 +1580,7 @@ msgstr "Largeur"
+ #. module: sign_oca
+ #: model:ir.model.fields,field_description:sign_oca.field_sign_oca_template_generate_signer__wizard_id
+ msgid "Wizard"
+-msgstr ""
++msgstr "Assistant"
+ 
+ #. module: sign_oca
+ #. odoo-python
+@@ -1575,12 +1600,14 @@ msgid ""
+ "You should have received an email with the final document.<br/>\n"
+ "                            Check on your mailbox."
+ msgstr ""
++"Le document final vous a été envoyé par courriel.<br/>\n"
++"                            Consultez votre messagerie."
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.sign_oca_request_form_view
+ msgid ""
+ "You will cancel the request and all the accesses. Are you sure about it?"
+-msgstr ""
++msgstr "La demande et tous les accès seront annulés. Confirmez-vous ?"
+ 
+ #. module: sign_oca
+ #: model_terms:ir.ui.view,arch_db:sign_oca.portal_sign_document_signed
+@@ -1591,7 +1618,7 @@ msgstr ""
+ #. odoo-python
+ #: code:addons/sign_oca/controllers/main.py:0
+ msgid "sent"
+-msgstr ""
++msgstr "Envoyées"
+ 
+ #~ msgid "Access Token"
+ #~ msgstr "Jeton d'accès"

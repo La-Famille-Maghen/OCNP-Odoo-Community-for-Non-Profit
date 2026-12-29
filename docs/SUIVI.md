@@ -45,6 +45,7 @@
 | Bilan et compte de résultat téléchargés sous le même nom (B18) | `mis_builder` nomme le fichier d’après le type d’export | `mis_builder_fixes` : le fichier porte le nom de l’état (29/12/2026) |
 | La présentation publique annonçait « à vérifier » des fonctions déjà essayées (B5) | Tableau du § 5.1 jamais réaligné | Tableau aligné sur les essais, avec le lien vers la page « Où en est chaque fonction » (29/12/2026) |
 | Filtres et tri de la liste des signatures du portail en anglais (B20, en partie) | Libellés écrits dans le code de `sign_oca`, sans traduction | `sign_oca_fixes` les réécrit avec ses propres traductions (29/12/2026) |
+| Un don fait sur le site arrivait au nom du visiteur public, sur le compte des clients : ni recette, ni donateur dans les contacts (B21) | Odoo traite le don comme le règlement d’une facture qui n’existe pas | Module `l10n_fr_association_website_donation` : compte des dons et contact du donateur (29/12/2026) |
 
 ## Leçons apprises
 
@@ -174,8 +175,18 @@
   serveur), ni traduire les messages écrits en Python.
 - La pièce jointe d’un champ binaire porte le nom du champ, et les recherches ordinaires l’écartent :
   pour vérifier un envoi, regarder le courriel préparé, pas la fiche.
+- Sous Windows (`core.autocrlf`), la copie de travail est en CRLF alors que le dépôt est en LF :
+  contrôler le style sur des copies converties, sinon chaque fichier paraît à corriger.
+- Une traduction ne se vérifie pas en comptant les lignes : la charger et lire les libellés.
+- Avant de proposer un correctif à l'OCA, lire ses demandes ouvertes : plusieurs de nos défauts y
+  avaient déjà une réponse.
 - Chercher « 0 failed » dans un journal accepte aussi « 10 failed » : exiger qu'aucun chiffre ne précède,
   et contrôler aussi le code de sortie (`distribution/verifier_installation.py`).
 - Un commit verrouillé ne reçoit aucun correctif. Lancer `python scripts/veille_verrou.py`
   régulièrement, et lire d'abord les nouveautés des modules qui touchent aux droits, au portail ou à
   la signature. Ensuite rejouer les écrans concernés : les tests seuls ne suffisent pas.
+- Jouer un parcours jusqu’à l’écran de remerciement ne suffit pas : regarder ensuite ce que la gestion a
+  enregistré. Le don en ligne réussissait à l’écran et manquait à la fois la recette et le donateur.
+- Des tests de l’OCA peuvent échouer seulement quand tous les modules sont installés ensemble (ici, un
+  test d’`auditlog`) : les relancer seuls avant de conclure à un défaut.
+- Tester les modules de l’OCA demande un plan comptable : sans lui, des échecs viennent de la base.

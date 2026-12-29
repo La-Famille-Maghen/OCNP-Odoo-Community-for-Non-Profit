@@ -21,9 +21,7 @@ class PortalSignFixes(PortalSign):
                 filters[key]["label"] = label
         return filters
 
-    def _prepare_sign_portal_rendering_values(
-        self, page=1, sign_page=False, **kwargs
-    ):
+    def _prepare_sign_portal_rendering_values(self, page=1, sign_page=False, **kwargs):
         values = super()._prepare_sign_portal_rendering_values(
             page=page, sign_page=sign_page, **kwargs
         )

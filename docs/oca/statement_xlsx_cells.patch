@@ -1,0 +1,67 @@
+diff --git a/account_statement_import_sheet_file_xlsx/tests/__init__.py b/account_statement_import_sheet_file_xlsx/tests/__init__.py
+index 3add3f0..47b60b4 100644
+--- a/account_statement_import_sheet_file_xlsx/tests/__init__.py
++++ b/account_statement_import_sheet_file_xlsx/tests/__init__.py
+@@ -1 +1,2 @@
+ from . import test_account_statement_import_sheet_file_xlsx
++from . import test_xlsx_empty_and_title
+diff --git a/account_statement_import_sheet_file_xlsx/tests/test_xlsx_empty_and_title.py b/account_statement_import_sheet_file_xlsx/tests/test_xlsx_empty_and_title.py
+new file mode 100644
+index 0000000..a8f77ab
+--- /dev/null
++++ b/account_statement_import_sheet_file_xlsx/tests/test_xlsx_empty_and_title.py
+@@ -0,0 +1,32 @@
++# Copyright 2026 La Famille Maghen
++# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
++from io import BytesIO
++
++import openpyxl
++
++from odoo.tests import TransactionCase, tagged
++
++
++@tagged("post_install", "-at_install")
++class TestXlsxCells(TransactionCase):
++    def test_title_line_and_empty_cells(self):
++        workbook = openpyxl.Workbook()
++        workbook.active.append(["Date", "Label", "Amount"])
++        workbook.active.append(["01/12/2026", None, 100])
++        content = BytesIO()
++        workbook.save(content)
++        mapping = self.env["account.statement.import.sheet.mapping"].create(
++            {
++                "name": "Bank",
++                "float_thousands_sep": "none",
++                "float_decimal_sep": "dot",
++                "timestamp_format": "%d/%m/%Y",
++                "timestamp_column": "Date",
++                "amount_column": "Amount",
++                "description_column": "Label",
++            }
++        )
++        parser = self.env["account.statement.import.sheet.parser"]
++        lines = parser._parse_lines_xlsx(mapping, content.getvalue(), "EUR")
++        self.assertEqual(len(lines), 1)
++        self.assertFalse(lines[0].get("description"))
+diff --git a/account_statement_import_sheet_file_xlsx/wizard/account_statement_import_sheet_parser.py b/account_statement_import_sheet_file_xlsx/wizard/account_statement_import_sheet_parser.py
+index 5f1dabc..9553abf 100644
+--- a/account_statement_import_sheet_file_xlsx/wizard/account_statement_import_sheet_parser.py
++++ b/account_statement_import_sheet_file_xlsx/wizard/account_statement_import_sheet_parser.py
+@@ -76,12 +76,17 @@ class AccountStatementImportSheetParser(models.TransientModel):
+         Return row values from an XLSX sheet with date cells formatted.
+         """
+         parsed_rows = []
++        # With no header line declared, the first row still holds the titles.
++        if not mapping.no_header and not mapping.header_lines_skip_count:
++            rows = rows[1:]
+         for _, row in enumerate(rows, label_line):
+             values = []
+             for col_index in range(mapping.offset_column + 1, xlsx.max_column + 1):
+                 cell_value = xlsx.cell(row=row, column=col_index).value
+                 if isinstance(cell_value, datetime):
+                     cell_value = cell_value.strftime(mapping.timestamp_format)
++                elif cell_value is None:
++                    cell_value = ""
+                 values.append(str(cell_value))
+             parsed_rows.append(values)
+         return parsed_rows

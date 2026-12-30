@@ -1,0 +1,101 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_payment_donation_designation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 17:53+0000\n"
+"PO-Revision-Date: 2026-12-29 17:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: website_payment_donation_designation
+#: model_terms:ir.ui.view,arch_db:website_payment_donation_designation.donation_mail_body
+msgid "<b>Donation for:</b>"
+msgstr "<b>Affectation du don :</b>"
+
+#. module: website_payment_donation_designation
+#: model_terms:ir.ui.view,arch_db:website_payment_donation_designation.donation_information
+msgid "<option value=\"\">The whole organization</option>"
+msgstr "<option value=\"\">Toute l'association</option>"
+
+#. module: website_payment_donation_designation
+#: model:ir.model,name:website_payment_donation_designation.model_account_analytic_account
+msgid "Analytic Account"
+msgstr "Compte analytique"
+
+#. module: website_payment_donation_designation
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_account_analytic_account__display_name
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_account_payment__display_name
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: website_payment_donation_designation
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_account_payment__donation_designation_id
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_payment_transaction__donation_designation_id
+#: model_terms:ir.ui.view,arch_db:website_payment_donation_designation.view_account_payment_search
+msgid "Donation Designation"
+msgstr "Affectation du don"
+
+#. module: website_payment_donation_designation
+#: model:ir.actions.act_window,name:website_payment_donation_designation.action_donation_designations
+#: model:ir.ui.menu,name:website_payment_donation_designation.menu_donation_designations
+msgid "Donation Designations"
+msgstr "Affectations des dons"
+
+#. module: website_payment_donation_designation
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_account_analytic_account__donation_sequence
+msgid "Donation Order"
+msgstr "Ordre pour les dons"
+
+#. module: website_payment_donation_designation
+#: model_terms:ir.ui.view,arch_db:website_payment_donation_designation.view_account_payment_search
+msgid "Donations"
+msgstr "Dons"
+
+#. module: website_payment_donation_designation
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_account_analytic_account__id
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_account_payment__id
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_payment_transaction__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_payment_donation_designation
+#: model:ir.model.fields,help:website_payment_donation_designation.field_account_analytic_account__donation_designation
+msgid ""
+"Online donors can choose this account as what their donation is for. Its "
+"name is shown to them."
+msgstr "Les donateurs en ligne peuvent choisir ce compte comme affectation de leur don. Son nom leur est montré."
+
+#. module: website_payment_donation_designation
+#: model:ir.model,name:website_payment_donation_designation.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transaction de paiement"
+
+#. module: website_payment_donation_designation
+#: model:ir.model,name:website_payment_donation_designation.model_account_payment
+msgid "Payments"
+msgstr "Paiements"
+
+#. module: website_payment_donation_designation
+#: model:ir.model.fields,field_description:website_payment_donation_designation.field_account_analytic_account__donation_designation
+msgid "Proposed to Donors"
+msgstr "Proposé aux donateurs"
+
+#. module: website_payment_donation_designation
+#. odoo-python
+#: code:addons/website_payment_donation_designation/controllers/portal.py:0
+msgid "This donation designation is not available."
+msgstr "Cette affectation de don n'est pas disponible."
+
+#. module: website_payment_donation_designation
+#: model_terms:ir.ui.view,arch_db:website_payment_donation_designation.donation_information
+msgid "What is your donation for?"
+msgstr "À quoi destinez-vous votre don ?"

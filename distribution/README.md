@@ -15,6 +15,8 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
 - les modules Odoo dont les uns et les autres dépendent ;
 - les [dons en ligne](modules/l10n_fr_association_website_donation/README.md), enregistrés au
   compte des dons et au nom du donateur ;
+- le [choix de ce que soutient un don en ligne](modules/website_payment_donation_designation/README.md) :
+  un projet, un programme ou toute l'association ;
 - la [facture créée au paiement en ligne](modules/sale_automatic_invoice_default/README.md), réglage
   d'Odoo activé à l'installation ;
 - la [recette des billets d'événement](modules/l10n_fr_association_event/README.md) au compte des

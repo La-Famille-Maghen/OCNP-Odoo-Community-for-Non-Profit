@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <template id="donation_information" inherit_id="website_payment.donation_information">
+    <xpath expr="//div[hasclass('o_donation_payment_form')]" position="before">
+      <div class="mb-3 col-lg-12" t-if="donation_designations">
+        <label class="col-form-label fw-bold" for="donation_designation_id">
+                    What is your donation for?
+                </label>
+        <select
+          class="form-select"
+          id="donation_designation_id"
+          name="donation_designation_id"
+        >
+          <option value="">The whole organization</option>
+          <t t-foreach="donation_designations" t-as="designation">
+            <option
+              t-att-value="designation.id"
+              t-att-selected="'selected' if designation.id == donation_designation_id else None"
+              t-out="designation.name"
+            />
+          </t>
+        </select>
+      </div>
+    </xpath>
+  </template>
+
+  <template id="donation_mail_body" inherit_id="website_payment.donation_mail_body">
+    <xpath expr="//tr[td/t[@t-out='tx.provider_code']]" position="before">
+      <tr t-if="tx.donation_designation_id">
+        <td>
+          <b>Donation for:</b>
+        </td>
+        <td>
+          <t t-out="tx.donation_designation_id.sudo().name" />
+        </td>
+      </tr>
+    </xpath>
+  </template>
+</odoo>

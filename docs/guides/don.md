@@ -28,6 +28,21 @@ si elle n'y était pas, et le don passe au compte 754100.
 
 Essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**.
 
+### Laisser le donateur choisir ce qu'il soutient (facultatif)
+
+Avec un compte administrateur de la facturation :
+
+1. Ouvrez **Facturation > Configuration > Affectations des dons**, puis **Nouveau**.
+2. Saisissez le nom que liront les donateurs, par exemple « Jardin partagé », et enregistrez.
+3. Recommencez pour chaque projet. **Ordre pour les dons** fixe l'ordre de la liste.
+
+La page de don demande alors « À quoi destinez-vous votre don ? », avec « Toute l'association »
+par défaut. La liste des affectations montre ensuite le solde de chacune : les dons reçus, moins
+les dépenses que vous y imputez. Tant qu'aucune affectation n'existe, la page ne change pas.
+
+Essayé le 30 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**. Les dons
+réguliers ne sont pas concernés.
+
 ## Ce que ce guide ne couvre pas
 
 - **Le reçu fiscal** : OCNP n'en produit pas, ni la facture ni la confirmation du don n'en sont un.

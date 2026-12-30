@@ -122,6 +122,9 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       paiement fictif ; don enregistré au compte des dons et au nom du donateur grâce à
       [`l10n_fr_association_website_donation`](distribution/modules/l10n_fr_association_website_donation/README.md)
       (29/12/2026)
+- [x] Le donateur choisit ce qu'il soutient
+      ([`website_payment_donation_designation`](distribution/modules/website_payment_donation_designation/README.md),
+      30/12/2026)
 - [ ] Refaire ces parcours avec un vrai prestataire de paiement, en mode test : demande un compte
       chez le prestataire, au nom de l'association
 - [ ] Trésorerie : valider l'écriture de don en ligne (754100) avec la personne qui suit les comptes

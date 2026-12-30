@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <record id="view_account_payment_search" model="ir.ui.view">
+    <field name="name">account.payment.search.donation.designation</field>
+    <field name="model">account.payment</field>
+    <field name="inherit_id" ref="account.view_account_payment_search" />
+    <field name="arch" type="xml">
+      <field name="journal_id" position="after">
+        <field name="donation_designation_id" />
+      </field>
+      <filter name="reconciled" position="after">
+        <separator />
+        <filter
+          string="Donations"
+          name="donations"
+          domain="[('is_donation', '=', True)]"
+        />
+      </filter>
+      <filter name="journal" position="after">
+        <filter
+          string="Donation Designation"
+          name="group_by_donation_designation"
+          context="{'group_by': 'donation_designation_id'}"
+        />
+      </filter>
+    </field>
+  </record>
+
+  <record id="view_account_payment_tree" model="ir.ui.view">
+    <field name="name">account.payment.list.donation.designation</field>
+    <field name="model">account.payment</field>
+    <field name="inherit_id" ref="account.view_account_payment_tree" />
+    <field name="arch" type="xml">
+      <field name="partner_id" position="after">
+        <field name="donation_designation_id" optional="hide" />
+      </field>
+    </field>
+  </record>
+
+  <record id="view_account_payment_form" model="ir.ui.view">
+    <field name="name">account.payment.form.donation.designation</field>
+    <field name="model">account.payment</field>
+    <field name="inherit_id" ref="account.view_account_payment_form" />
+    <field name="arch" type="xml">
+      <field name="memo" position="after">
+        <field name="donation_designation_id" invisible="not donation_designation_id" />
+      </field>
+    </field>
+  </record>
+</odoo>

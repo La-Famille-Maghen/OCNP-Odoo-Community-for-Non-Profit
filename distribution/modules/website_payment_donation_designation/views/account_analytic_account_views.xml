@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <record id="view_account_analytic_account_form" model="ir.ui.view">
+    <field name="name">account.analytic.account.form.donation.designation</field>
+    <field name="model">account.analytic.account</field>
+    <field name="inherit_id" ref="analytic.view_account_analytic_account_form" />
+    <field name="arch" type="xml">
+      <group name="main" position="inside">
+        <group name="donation_designation">
+          <field name="donation_designation" />
+          <field name="donation_sequence" invisible="not donation_designation" />
+        </group>
+      </group>
+    </field>
+  </record>
+
+  <record id="action_donation_designations" model="ir.actions.act_window">
+    <field name="name">Donation Designations</field>
+    <field name="res_model">account.analytic.account</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('donation_designation', '=', True)]</field>
+    <field name="context">{'default_donation_designation': True}</field>
+  </record>
+
+  <menuitem
+    id="menu_donation_designations"
+    action="action_donation_designations"
+    parent="account.menu_finance_configuration"
+    groups="account.group_account_manager"
+    sequence="90"
+  />
+</odoo>

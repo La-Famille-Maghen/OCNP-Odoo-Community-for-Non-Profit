@@ -198,3 +198,6 @@
   de la boutique n’en demande pas. Un test de paiement doit imiter la bonne.
 - Une valeur vide passée à la création remplace celle qu’Odoo aurait calculée : une écriture créée avec
   une affectation analytique vide ignore les règles de répartition. Ne transmettre la clé que remplie.
+- Un module qui ajoute un menu s'essaie avec un compte non administrateur : un responsable de la
+  facturation ne pouvait pas enregistrer une affectation de don (champ « Plan » obligatoire, liste des
+  plans interdite), alors que les essais et l'administrateur passaient.

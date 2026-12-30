@@ -50,15 +50,17 @@ class TestWebsiteDonation(AccountPaymentCommon):
             lambda line: line.account_id == payment.destination_account_id
         )
 
-    def _set_distribution(self, account_prefix):
-        """Analytic rule that puts the lines of these accounts on a project."""
+    def _new_project(self):
         plan = self.env["account.analytic.plan"].sudo().create({"name": "Projects"})
-        project = (
+        return (
             self.env["account.analytic.account"]
             .sudo()
             .create({"name": "Garden", "plan_id": plan.id})
         )
-        distribution = {str(project.id): 100.0}
+
+    def _set_distribution(self, account_prefix):
+        """Analytic rule that puts the lines of these accounts on a project."""
+        distribution = {str(self._new_project().id): 100.0}
         self.env["account.analytic.distribution.model"].sudo().create(
             {
                 "account_prefix": account_prefix,
@@ -173,3 +175,23 @@ class TestWebsiteDonation(AccountPaymentCommon):
         self.assertEqual(
             self._income_line(transaction).analytic_distribution, distribution
         )
+
+    def test_designation_chosen_by_the_donor_reaches_the_income(self):
+        """With website_payment_donation_designation installed beside this module."""
+        if "donation_designation_id" not in self.env["payment.transaction"]._fields:
+            self.skipTest("website_payment_donation_designation is not installed")
+        project = self._new_project()
+        transaction = self._give("DON-1", donation_designation_id=project.id)
+        self.assertEqual(
+            self._income_line(transaction).analytic_distribution,
+            {str(project.id): 100},
+        )
+        project.invalidate_recordset()
+        self.assertEqual(project.balance, transaction.amount)
+        refund = transaction._create_child_transaction(
+            transaction.amount, is_refund=True
+        )
+        refund._set_done()
+        refund._post_process()
+        project.invalidate_recordset()
+        self.assertEqual(project.balance, 0)

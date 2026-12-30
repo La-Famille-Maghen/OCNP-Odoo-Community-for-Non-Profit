@@ -19,6 +19,15 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 # Sites publics que l'on peut citer : des pages à lire, pas des services à appeler.
 PUBLICS = {"maghen.org", "maghen.fr", "maghen.eu", "ocnp.maghen.org", "e-photo-id-express.maghen.org"}
+# Le site vitrine renvoie aux autres sites de l'association ; la distribution n'en cite aucun.
+PUBLICS_DU_SITE = {"lien-social.maghen.org", "afrik-digital.maghen.org"}
+# L'adresse d'un service, admise comme simple lien dans le seul pied de page du site. Ce contrôle
+# nomme les adresses qu'il admet ailleurs : il est donc excepté pour elles.
+SERVICES_LIES = {"accounts.maghen.org"}
+EXCEPTIONS = {
+    "web_seo/src/components/site-footer.tsx": SERVICES_LIES,
+    "scripts/verifier_generique.py": SERVICES_LIES | PUBLICS_DU_SITE,
+}
 HOTE = re.compile(r"[a-z0-9.-]*maghen\.(?:org|eu|fr)\b", re.I)
 
 
@@ -38,12 +47,14 @@ def adresses_refusees(racine: Path):
             print(f"Non contrôlé, dépôt absent : {depot.name}")
             continue
         for chemin in fichiers(depot):
+            nom = chemin.relative_to(racine).as_posix()
+            admis = PUBLICS | EXCEPTIONS.get(nom, set()) | (PUBLICS_DU_SITE if depot != racine else set())
             lignes = chemin.read_text(encoding="utf-8", errors="ignore").splitlines()
             for numero, ligne in enumerate(lignes, 1):
                 for trouve in HOTE.finditer(ligne):
                     hote = trouve.group(0).lower().lstrip(".-")
-                    if hote.removeprefix("www.") not in PUBLICS:
-                        yield f"{chemin.relative_to(racine).as_posix()}:{numero} : adresse {hote}"
+                    if hote.removeprefix("www.") not in admis:
+                        yield f"{nom}:{numero} : adresse {hote}"
 
 
 def modules_internes(racine: Path):

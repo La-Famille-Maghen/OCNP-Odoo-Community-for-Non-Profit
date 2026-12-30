@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <template
+    id="report_donationtaxreceipt_document"
+    inherit_id="donation_base.report_donationtaxreceipt_document"
+  >
+    <xpath expr="//div[hasclass('page')]/h1" position="after">
+      <div class="alert alert-warning">
+        <strong>Specimen: this layout is not validated and has no tax value.</strong>
+      </div>
+      <h3>Organization:</h3>
+      <div
+        t-field="o.company_id.partner_id"
+        t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'
+      />
+    </xpath>
+  </template>
+</odoo>

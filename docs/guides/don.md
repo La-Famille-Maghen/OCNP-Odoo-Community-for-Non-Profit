@@ -43,9 +43,29 @@ les dépenses que vous y imputez. Tant qu'aucune affectation n'existe, la page n
 Essayé le 30 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**. Les dons
 réguliers ne sont pas concernés.
 
+### Reçu fiscal annuel : à l'essai (facultatif)
+
+> Le reçu produit porte la mention **« Spécimen »** et n'a **aucune valeur fiscale**. N'installez
+> ce module que si votre association a le droit d'émettre des reçus fiscaux.
+
+1. Dans **Applications**, retirez le filtre « Applications », cherchez « Tax Receipts » et activez
+   le module.
+2. La page de don propose alors la case « Je souhaite recevoir un reçu fiscal annuel ». La cocher
+   fait apparaître l'adresse postale, obligatoire pour payer.
+3. Pour établir les reçus : **Facturation > Clients > Créer les reçus annuels**, puis la période.
+4. Ils sont listés dans **Facturation > Clients > Reçus fiscaux des dons**, d'où vous les imprimez.
+
+Seuls les dons faits sur le site et pour lesquels un reçu a été demandé sont comptés. Les
+[autres limites](../../distribution/modules/l10n_fr_association_donation_tax_receipt/README.md#limites)
+sont décrites avec le module.
+
+Essayé le 30 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel** ; l'envoi des
+reçus par courriel n'a pas été essayé.
+
 ## Ce que ce guide ne couvre pas
 
-- **Le reçu fiscal** : OCNP n'en produit pas, ni la facture ni la confirmation du don n'en sont un.
+- **Un reçu fiscal valable** : la facture et la confirmation du don n'en sont pas un, et le
+  spécimen ci-dessus non plus.
 - Le choix et le réglage d'un prestataire de paiement, et l'ajout d'un bouton de don sur vos pages.
 
 [Retour aux guides](README.md)

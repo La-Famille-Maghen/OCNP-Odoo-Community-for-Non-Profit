@@ -1,0 +1,3 @@
+- The layout lacks the particulars French law requires: it has to be written with a professional.
+- Only donations made on the website are counted, not invoiced or recurring ones.
+- No receipt per donation, only per period.

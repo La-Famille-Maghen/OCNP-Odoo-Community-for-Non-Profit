@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <template id="donation_information" inherit_id="website_payment.donation_information">
+    <xpath expr="//div[hasclass('o_donation_payment_form')]" position="before">
+      <div class="col-lg-12 mb-3">
+        <div class="form-check">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            id="donation_receipt"
+            name="donation_receipt"
+          />
+          <label class="form-check-label" for="donation_receipt">
+            I would like a yearly tax receipt
+          </label>
+        </div>
+      </div>
+      <div class="col-lg-12 o_donation_receipt_address d-none">
+        <div class="row">
+          <div class="mb-3 col-lg-12">
+            <label class="col-form-label fw-bold" for="donation_street">
+              Street and Number
+              <span class="s_website_form_mark"> *</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="donation_street"
+              name="donation_street"
+              autocomplete="street-address"
+              t-att-value="donation_receipt_address['street'] if donation_receipt_address else None"
+            />
+          </div>
+          <div class="mb-3 col-lg-4">
+            <label class="col-form-label fw-bold" for="donation_zip">
+              Zip Code
+              <span class="s_website_form_mark"> *</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="donation_zip"
+              name="donation_zip"
+              autocomplete="postal-code"
+              t-att-value="donation_receipt_address['zip'] if donation_receipt_address else None"
+            />
+          </div>
+          <div class="mb-3 col-lg-8">
+            <label class="col-form-label fw-bold" for="donation_city">
+              City
+              <span class="s_website_form_mark"> *</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="donation_city"
+              name="donation_city"
+              autocomplete="address-level2"
+              t-att-value="donation_receipt_address['city'] if donation_receipt_address else None"
+            />
+          </div>
+        </div>
+      </div>
+    </xpath>
+  </template>
+</odoo>

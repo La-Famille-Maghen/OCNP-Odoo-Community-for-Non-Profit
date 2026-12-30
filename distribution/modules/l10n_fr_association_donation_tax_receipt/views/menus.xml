@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <menuitem
+    id="menu_donation_tax_receipt"
+    action="donation_base.donation_tax_receipt_action"
+    parent="account.menu_finance_receivables"
+    groups="account.group_account_manager"
+    sequence="90"
+  />
+  <menuitem
+    id="menu_tax_receipt_annual_create"
+    action="donation_base.tax_receipt_annual_create_action"
+    parent="account.menu_finance_receivables"
+    groups="account.group_account_manager"
+    sequence="91"
+  />
+</odoo>

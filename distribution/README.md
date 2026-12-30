@@ -58,6 +58,11 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
 - sur demande, l'association d'exemple [`ocnp_demo`](modules/ocnp_demo/README.md) (dossier
   [`modules/`](modules/), où vivent les modules propres à OCNP).
 
+Deux modules sont téléchargés **sans être installés** ; l'association les ajoute depuis
+**Applications** si elle les veut : les
+[reçus fiscaux des dons en ligne](modules/l10n_fr_association_donation_tax_receipt/README.md)
+(**à l'essai** : un spécimen sans valeur fiscale) et `donation_base`, de l'OCA, dont ils dépendent.
+
 La base qui réunit tout est réglée sur la **France** : euros, plan comptable français complété pour
 les associations.
 `--pays` permet d'en choisir un autre (code à deux lettres).

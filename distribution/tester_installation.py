@@ -41,6 +41,9 @@ DEMO = "ocnp_demo"
 # Modules de liaison vers une application qu'OCNP n'installe pas : Odoo les ajoute seul (auto_install)
 # quand l'association installe cette application. Les demander ici la lui imposerait.
 A_LA_DEMANDE = ["auditlog_base_automation"]
+# Modules que l'association installe elle-même si elle les veut, jamais ajoutés d'office, même à la
+# mise à jour. Les reçus fiscaux : réservés aux organismes qui ont le droit d'en émettre.
+FACULTATIFS = ["donation_base", "l10n_fr_association_donation_tax_receipt"]
 FULL = "ocnp_complet"
 # Crée la base avec son pays avant toute application : le plan comptable et la monnaie en dépendent.
 # Les accès à PostgreSQL viennent de l'environnement du conteneur.
@@ -215,7 +218,7 @@ def main() -> int:
     broken = [m for m in tested if not results[m]["installe"]]
     left_out = list(broken)
     if not args.modules:
-        left_out += A_LA_DEMANDE if args.demo else A_LA_DEMANDE + [DEMO]
+        left_out += A_LA_DEMANDE + FACULTATIFS + ([] if args.demo else [DEMO])
     together = install(FULL, [m for m in tested if m not in left_out] + apps, args.pays)
     together["pays"] = args.pays
     together["modules_odoo_ajoutes"] = len(apps)

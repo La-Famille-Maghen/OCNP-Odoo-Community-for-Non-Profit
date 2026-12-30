@@ -19,7 +19,8 @@ site. Pour un autre compte, changez le compte de produit de la catégorie « Don
 
 ## Limites
 
-- Aucun reçu fiscal n'est émis.
+- Ce module n'émet aucun reçu fiscal. Un autre, à l'essai, s'ajoute à la demande :
+  [reçus fiscaux des dons en ligne](../l10n_fr_association_donation_tax_receipt/README.md).
 - Quand le journal de paiement n'a pas de compte d'attente, le paiement n'a pas
   d'écriture. Le compte se choisit alors au rapprochement bancaire.
 - Le formulaire accepte toute adresse : un don peut être rattaché au contact à qui

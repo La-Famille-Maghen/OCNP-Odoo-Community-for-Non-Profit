@@ -125,6 +125,12 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Le donateur choisit ce qu'il soutient
       ([`website_payment_donation_designation`](distribution/modules/website_payment_donation_designation/README.md),
       30/12/2026)
+- [x] Reçu fiscal annuel des dons en ligne, à l'essai et installé à la demande
+      ([`l10n_fr_association_donation_tax_receipt`](distribution/modules/l10n_fr_association_donation_tax_receipt/README.md),
+      30/12/2026)
+- [ ] Reçu fiscal : faire établir avec un professionnel les mentions exigées et les conditions
+      d'émission, avant tout usage réel ; suivre OCA/donation n° 160 (`donation_base` en 19.0), puis
+      mettre à jour le verrou
 - [ ] Refaire ces parcours avec un vrai prestataire de paiement, en mode test : demande un compte
       chez le prestataire, au nom de l'association
 - [ ] Trésorerie : valider l'écriture de don en ligne (754100) avec la personne qui suit les comptes
@@ -163,6 +169,10 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       [crochet de commit](CONTRIBUTING.md#contrôle-des-secrets-avant-commit)
 
 ### 3. Ouverture
+- [x] Site : liens croisés avec les autres sites de l’association, données structurées sur
+      `maghen.org`, nom du site dans l’aperçu de partage (30/12/2026)
+- [ ] Image de partage du dépôt GitHub : déposer `web_seo/public/img/ocnp-partage.jpg`
+      (Settings → Social preview)
 - [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
 - [x] [Guides utilisateurs](docs/guides/README.md) des neuf parcours, joués à l'écran avec le compte
       administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)

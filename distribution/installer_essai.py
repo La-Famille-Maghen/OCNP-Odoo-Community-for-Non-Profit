@@ -15,7 +15,8 @@ import sys
 import time
 import urllib.request
 
-from tester_installation import A_LA_DEMANDE, APPS, DEMO, DIR, FULL, LOCK, OWN, compose, in_db, install
+from tester_installation import (A_LA_DEMANDE, APPS, DEMO, DIR, FACULTATIFS, FULL, LOCK, OWN, compose, in_db,
+                                 install)
 
 
 def modules_a_installer(demo: bool) -> list:
@@ -28,8 +29,8 @@ def modules_a_installer(demo: bool) -> list:
     propres = sorted(path.parent.name for path in OWN.glob("*/__manifest__.py"))
     lignes = APPS.read_text(encoding="utf-8").splitlines()
     applications = [x.strip() for x in lignes if x.strip() and not x.startswith("#")]
-    ecartes = set(A_LA_DEMANDE) if demo else {*A_LA_DEMANDE, DEMO}
-    return verrou + [m for m in propres if m not in ecartes] + applications
+    ecartes = {*A_LA_DEMANDE, *FACULTATIFS} if demo else {*A_LA_DEMANDE, *FACULTATIFS, DEMO}
+    return [m for m in verrou + propres if m not in ecartes] + applications
 
 
 def base_existe() -> bool:

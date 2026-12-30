@@ -201,3 +201,8 @@
 - Un module qui ajoute un menu s'essaie avec un compte non administrateur : un responsable de la
   facturation ne pouvait pas enregistrer une affectation de don (champ « Plan » obligatoire, liste des
   plans interdite), alors que les essais et l'administrateur passaient.
+- Deux dossiers de modules montés ensemble : à nom égal, le premier l’emporte sans rien dire. Des tests
+  ont réussi sur un ancien brouillon. Retirer les copies de travail avant de juger un module, et vérifier
+  que le nombre de tests joués est celui attendu.
+- En héritant un gabarit, `hasclass()` ne voit pas une classe écrite par `t-attf-class` : s’accrocher à
+  une classe fixe.

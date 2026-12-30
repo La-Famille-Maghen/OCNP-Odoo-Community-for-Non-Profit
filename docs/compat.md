@@ -6,7 +6,7 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**62 modules** ajoutés à Odoo Community : 29 de l'OCA, 33 propres à OCNP.
+**64 modules** ajoutés à Odoo Community : 30 de l'OCA, 34 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
@@ -24,6 +24,7 @@
 | `hr_recruitment_mail_reference` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
 | `hr_recruitment_mail_triage` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
 | `l10n_fr_association` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
+| `l10n_fr_association_donation_tax_receipt` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
 | `l10n_fr_association_event` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
 | `l10n_fr_association_mis_report` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
 | `l10n_fr_association_mis_report_instance` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
@@ -60,6 +61,7 @@
 | `document_page` | OCA | 19.0.1.0.3 | AGPL-3 | OCA/knowledge | `ac36841cddcd` | Installé le 30/12/2026 |
 | `document_page_access_group` | OCA | 19.0.1.0.1 | AGPL-3 | OCA/knowledge | `ac36841cddcd` | Installé le 30/12/2026 |
 | `document_url` | OCA | 19.0.1.0.0 | AGPL-3 | OCA/knowledge | `8a90c3c6f188` | Installé le 30/12/2026 |
+| `donation_base` | OCA | 19.0.1.0.0 | AGPL-3 | OCA/donation | `9ae0941acbcb` | Installé le 30/12/2026 |
 | `helpdesk_mgmt` | OCA | 19.0.1.5.2 | AGPL-3 | OCA/helpdesk | `8f86e2e38f6b` | Installé le 30/12/2026 |
 | `l10n_fr_siret` | OCA | 19.0.1.1.0 | AGPL-3 | OCA/l10n-france | `063ea2bba834` | Installé le 30/12/2026 |
 | `mis_builder` | OCA | 19.0.1.2.2 | AGPL-3 | OCA/mis-builder | `ed6414a11555` | Installé le 30/12/2026 |

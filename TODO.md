@@ -110,7 +110,10 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       (24/12/2026)
 - [x] `l10n_fr_association` aux conventions OCA : code et libellés en anglais avec leur français,
       fragments `readme/`, statut « Alpha » (24/12/2026)
-- [ ] Au moment de le proposer à `OCA/l10n-france`, après la validation comptable : mettre `website`
+- [ ] OCA : signer et envoyer à `cla@odoo-community.org` l'accord d'entité de l'association
+      (formulaire préparé le 30/12/2026)
+- [ ] Au moment de le proposer à `OCA/l10n-france`, en disant que les comptes ne sont pas validés par
+      un expert-comptable : mettre `website`
       sur ce dépôt, retirer `README.md` (généré par l'OCA depuis `readme/`), passer les contrôles de
       style de l'OCA et signer le CLA
 - [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou et retirer
@@ -131,14 +134,15 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Reçu fiscal : faire établir avec un professionnel les mentions exigées et les conditions
       d'émission, avant tout usage réel ; suivre OCA/donation n° 160 (`donation_base` en 19.0), puis
       mettre à jour le verrou
-- [ ] Refaire ces parcours avec un vrai prestataire de paiement, en mode test : demande un compte
-      chez le prestataire, au nom de l'association
-- [ ] Trésorerie : valider l'écriture de don en ligne (754100) avec la personne qui suit les comptes
+- [ ] Refaire ces parcours avec Stripe en mode test (prestataire choisi le 30/12/2026) : compte à
+      créer et clés de test à saisir à l'écran
+- [x] Comptes des dons (754100), des cotisations (756100) et des billets (706000) retenus par la
+      trésorerie de La Famille Maghen (30/12/2026), sans validation d'un expert-comptable : la
+      documentation le dit
 - [x] Recette des billets d'événement au compte 706000
       ([`l10n_fr_association_event`](distribution/modules/l10n_fr_association_event/README.md),
       30/12/2026)
-- [ ] Trésorerie : confirmer le 706000 pour les billets ; chaque autre article mis en vente doit avoir
-      son compte de produit (707000 par défaut)
+- [ ] Chaque autre article mis en vente doit avoir son compte de produit (707000 par défaut)
 - [ ] Réglages à arbitrer pour la distribution : envoi des courriels en attente toutes les 5 minutes
       (une heure d'origine), durée de conservation du choix des cookies, polices du site hébergées
       localement
@@ -171,8 +175,7 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 ### 3. Ouverture
 - [x] Site : liens croisés avec les autres sites de l’association, données structurées sur
       `maghen.org`, nom du site dans l’aperçu de partage (30/12/2026)
-- [ ] Image de partage du dépôt GitHub : déposer `web_seo/public/img/ocnp-partage.jpg`
-      (Settings → Social preview)
+- [x] Image de partage du dépôt GitHub : celle du site (30/12/2026)
 - [x] Issues GitHub pour les quatre lots (présentation, § 15) : #1 à #4
 - [x] [Guides utilisateurs](docs/guides/README.md) des neuf parcours, joués à l'écran avec le compte
       administrateur (24/12/2026), et un dixième sur le bilan et le compte de résultat (25/12/2026)

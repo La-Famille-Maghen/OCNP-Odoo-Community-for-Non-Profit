@@ -6,7 +6,7 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**61 modules** ajoutés à Odoo Community : 29 de l'OCA, 32 propres à OCNP.
+**62 modules** ajoutés à Odoo Community : 29 de l'OCA, 33 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
@@ -42,6 +42,7 @@
 | `sign_oca_fixes` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
 | `subscription_oca_fixes` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
 | `subscription_oca_partner_access` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
+| `website_payment_donation_designation` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 30/12/2026 |
 | `account_budget_oca` | OCA | 19.0.1.3.0 | LGPL-3 | OCA/account-budgeting | `1b8dc8ca65eb` | Installé le 30/12/2026 |
 | `account_financial_report` | OCA | 19.0.1.0.2 | AGPL-3 | OCA/account-financial-reporting | `5c895986d7b6` | Installé le 30/12/2026 |
 | `account_reconcile_oca` | OCA | 19.0.1.2.4 | AGPL-3 | OCA/account-reconcile | `87a63107266b` | Installé le 30/12/2026 |

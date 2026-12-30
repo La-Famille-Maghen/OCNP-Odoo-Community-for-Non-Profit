@@ -39,8 +39,9 @@ Avec le compte administrateur :
 ## Cotisation payée en ligne
 
 Une personne peut acheter la cotisation dans la boutique du site, si l'article y est publié et qu'un
-prestataire de paiement est réglé. Elle devient membre dès le paiement. **La facture ne se crée pas
-toute seule** : créez-la depuis la commande, comme ci-dessus ; elle apparaît aussitôt payée.
+prestataire de paiement est réglé. Elle devient membre dès le paiement, et vous n'avez rien à
+saisir : la facture est créée, marquée payée et envoyée par courriel, si l'envoi de courriels est
+configuré.
 
 Essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**.
 

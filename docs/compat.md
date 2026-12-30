@@ -6,7 +6,7 @@
 > colonne porte sur leur **installation** sur une base vierge, pas sur le bon fonctionnement de
 > leurs écrans. Les licences du projet sont décrites dans [LICENSES.md](../LICENSES.md).
 
-**59 modules** ajoutés à Odoo Community : 29 de l'OCA, 30 propres à OCNP.
+**60 modules** ajoutés à Odoo Community : 29 de l'OCA, 31 propres à OCNP.
 
 | Module | Origine | Version | Licence | Dépôt amont | Commit | Installation sur base vierge |
 |---|---|---|---|---|---|---|
@@ -32,6 +32,7 @@
 | `mail_gateway_original_sender` | OCNP | 19.0.1.1.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `mis_builder_fixes` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `ocnp_demo` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
+| `sale_automatic_invoice_default` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com` | OCNP | 19.0.1.3.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com_crm` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |
 | `sign_esignatures_com_hr` | OCNP | 19.0.1.0.0 | AGPL-3 | — | — | Installé le 29/12/2026 |

@@ -125,8 +125,11 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Refaire ces parcours avec un vrai prestataire de paiement, en mode test : demande un compte
       chez le prestataire, au nom de l'association
 - [ ] Trésorerie : valider l'écriture de don en ligne (754100) avec la personne qui suit les comptes
-- [ ] Cotisation payée en ligne : décider si la facture doit se créer toute seule (réglage d'Odoo,
-      désactivé d'origine)
+- [ ] Trésorerie : choisir le compte des billets et de la boutique, aujourd'hui 707000 « Ventes de
+      marchandises » par défaut
+- [x] Facture créée au paiement en ligne (cotisation, billet, boutique) :
+      [`sale_automatic_invoice_default`](distribution/modules/sale_automatic_invoice_default/README.md)
+      active le réglage d'Odoo à l'installation (29/12/2026)
 - [ ] Valider [distribution/applications.txt](distribution/applications.txt) : 21 applications Odoo
       Community et 3 fonctions, installées avec les modules OCA sans erreur ; connecteurs et paiement écartés
 - [ ] Inventorier le paramétrage fait en base (absent de git) : c'est le cœur d'OCNP

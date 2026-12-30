@@ -27,9 +27,9 @@ de courriels est configuré** sur votre installation.
 ## Billets payants
 
 Quand l'événement a un tarif, la personne s'inscrit et paie sur le site, puis télécharge son billet.
-La facture est créée et marquée payée sans saisie de votre part. Sa recette va au compte 707000
-« Ventes de marchandises » tant que vous n'avez pas choisi un compte de produit pour la catégorie de
-l'article du billet : voyez avec la personne qui suit vos comptes.
+La facture est créée et marquée payée sans saisie de votre part. Sa recette va au compte 706000
+« Prestations de services » : c'est le choix d'OCNP, à confirmer par la personne qui suit vos
+comptes.
 Ce parcours a été essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire
 réel** ; le tarif avait été préparé par un script.
 

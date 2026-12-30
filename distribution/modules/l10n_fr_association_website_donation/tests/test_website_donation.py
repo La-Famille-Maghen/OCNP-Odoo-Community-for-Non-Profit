@@ -50,6 +50,32 @@ class TestWebsiteDonation(AccountPaymentCommon):
             lambda line: line.account_id == payment.destination_account_id
         )
 
+    def _set_distribution(self, account_prefix):
+        """Analytic rule that puts the lines of these accounts on a project."""
+        plan = self.env["account.analytic.plan"].sudo().create({"name": "Projects"})
+        project = (
+            self.env["account.analytic.account"]
+            .sudo()
+            .create({"name": "Garden", "plan_id": plan.id})
+        )
+        distribution = {str(project.id): 100.0}
+        self.env["account.analytic.distribution.model"].sudo().create(
+            {
+                "account_prefix": account_prefix,
+                "analytic_distribution": distribution,
+                "company_id": self.company.id,
+            }
+        )
+        return distribution
+
+    def _income_line(self, transaction):
+        return self.env["account.move.line"].search(
+            [
+                ("name", "like", transaction.reference),
+                ("account_id", "=", self.donation_account.id),
+            ]
+        )
+
     def test_visitor_donation_is_booked_in_the_donor_name(self):
         self.assertEqual(self.donation_account.code, "754100")
         transaction = self._give("DON-1")
@@ -125,3 +151,25 @@ class TestWebsiteDonation(AccountPaymentCommon):
         transaction = self._give("DON-1")
         self.assertEqual(transaction.payment_id.partner_id, self.visitor)
         self.assertFalse(self._receivable(transaction).reconciled)
+
+    def test_analytic_distribution_of_the_payment_follows_the_donation(self):
+        receivable = self.partner.with_company(
+            self.company
+        ).property_account_receivable_id
+        distribution = self._set_distribution(receivable.code)
+        transaction = self._give("DON-1", partner=self.partner)
+        income = self._income_line(transaction)
+        self.assertEqual(income.analytic_distribution, distribution)
+        # The receivable lines cancel out: the project receives the donation once.
+        lines = transaction.payment_id.move_id.line_ids | income.move_id.line_ids
+        analytic_lines = self.env["account.analytic.line"].search(
+            [("move_line_id", "in", lines.ids)]
+        )
+        self.assertEqual(sum(analytic_lines.mapped("amount")), transaction.amount)
+
+    def test_analytic_rule_of_the_donation_account_still_applies(self):
+        distribution = self._set_distribution(self.donation_account.code)
+        transaction = self._give("DON-1", partner=self.partner)
+        self.assertEqual(
+            self._income_line(transaction).analytic_distribution, distribution
+        )

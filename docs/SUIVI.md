@@ -46,6 +46,8 @@
 | La présentation publique annonçait « à vérifier » des fonctions déjà essayées (B5) | Tableau du § 5.1 jamais réaligné | Tableau aligné sur les essais, avec le lien vers la page « Où en est chaque fonction » (29/12/2026) |
 | Filtres et tri de la liste des signatures du portail en anglais (B20, en partie) | Libellés écrits dans le code de `sign_oca`, sans traduction | `sign_oca_fixes` les réécrit avec ses propres traductions (29/12/2026) |
 | Un don fait sur le site arrivait au nom du visiteur public, sur le compte des clients : ni recette, ni donateur dans les contacts (B21) | Odoo traite le don comme le règlement d’une facture qui n’existe pas | Module `l10n_fr_association_website_donation` : compte des dons et contact du donateur (29/12/2026) |
+| Avec la facture automatique, une personne de l’équipe payant en ligne tombait sur une erreur si le compte bancaire de l’association n’était pas marqué fiable (B22) | Odoo n’écarte ce compte d’office que pour un visiteur ou un compte portail | `sale_automatic_invoice_default` écrit la facture sans ce compte ; test qui reproduit l’erreur (30/12/2026) |
+| L’affectation analytique d’un don en ligne (projet, fonds) restait sur le compte des clients : absente de la recette (B23) | L’écriture qui passe le don au 754100 ne la reprenait pas | `l10n_fr_association_website_donation` la reprend quand le paiement en porte une ; deux tests (30/12/2026) |
 
 ## Leçons apprises
 
@@ -190,3 +192,9 @@
 - Des tests de l’OCA peuvent échouer seulement quand tous les modules sont installés ensemble (ici, un
   test d’`auditlog`) : les relancer seuls avant de conclure à un défaut.
 - Tester les modules de l’OCA demande un plan comptable : sans lui, des échecs viennent de la base.
+- L’étiquette `odoo:19.0` présente sur le poste peut être plus récente que l’image figée de la
+  distribution, et son code différer : lire le code dans `odoo:19.0-20260908`.
+- Une commande créée en gestion demande une signature et ne se confirme pas au paiement ; une commande
+  de la boutique n’en demande pas. Un test de paiement doit imiter la bonne.
+- Une valeur vide passée à la création remplace celle qu’Odoo aurait calculée : une écriture créée avec
+  une affectation analytique vide ignore les règles de répartition. Ne transmettre la clé que remplie.

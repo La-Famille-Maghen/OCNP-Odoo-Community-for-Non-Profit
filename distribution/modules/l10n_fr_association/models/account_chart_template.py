@@ -52,20 +52,25 @@ class AccountChartTemplate(models.AbstractModel):
         }
 
     @api.model
+    def _set_category_income_account(self, company, xmlid, code):
+        """Give the category the account, unless another one was chosen."""
+        category = self.env.ref(xmlid, raise_if_not_found=False)
+        account = self._association_account(company, code)
+        if not (category and account):
+            return
+        category = category.sudo().with_company(company)
+        current = category.property_account_income_categ_id
+        # Never empty: Odoo serves the company default. Keep any other account.
+        field = category._fields["property_account_income_categ_id"]
+        if not current or current == field.get_company_dependent_fallback(category):
+            category.property_account_income_categ_id = account
+
+    @api.model
     def _set_association_categories(self, company):
         for xmlid, code in CATEGORY_ACCOUNTS.items():
-            category = self.env.ref(
-                f"l10n_fr_association.{xmlid}", raise_if_not_found=False
+            self._set_category_income_account(
+                company, f"l10n_fr_association.{xmlid}", code
             )
-            account = self._association_account(company, code)
-            if not (category and account):
-                continue
-            category = category.sudo().with_company(company)
-            current = category.property_account_income_categ_id
-            # Never empty: Odoo serves the company default. Keep any other account.
-            field = category._fields["property_account_income_categ_id"]
-            if not current or current == field.get_company_dependent_fallback(category):
-                category.property_account_income_categ_id = account
 
     @api.model
     def _add_association_accounts(self):

@@ -85,6 +85,20 @@ est obtenu et renouvelé tout seul. Votre identifiant est l'adresse de courriel 
    28/12/2026 : en mode développeur, **Paramètres > Technique > Modèles d'e-mail > Scheduler Error**,
    champs de l'expéditeur et du destinataire.
 
+### Avant d'encaisser en ligne
+
+- **Le prestataire de paiement** : chaque association choisit le sien et le règle dans Odoo. OCNP
+  n'a été essayé avec aucun prestataire réel.
+- **Le compte bancaire de l'association** : sur sa fiche (ouverte depuis le journal « Banque »),
+  vérifiez le numéro puis activez **Envoyer de l'argent**, qui le marque comme fiable. Sinon, il
+  n'apparaît pas sur les factures des paiements en ligne, et Odoo refuse à votre équipe de valider
+  une facture qui le porte.
+- **Le compte de produit des articles mis en vente** : sans compte choisi, la recette va au 707000
+  « Ventes de marchandises ». Les dons, les cotisations et les billets d'événement ont déjà le leur,
+  à faire confirmer par la personne qui suit vos comptes.
+- **Au passage des clés d'essai aux clés réelles** (non essayé) : les cartes enregistrées pendant les
+  essais ne valent plus ; archivez-les.
+
 ## 4. Sauvegarder
 
 ```sh

@@ -125,8 +125,14 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Refaire ces parcours avec un vrai prestataire de paiement, en mode test : demande un compte
       chez le prestataire, au nom de l'association
 - [ ] Trésorerie : valider l'écriture de don en ligne (754100) avec la personne qui suit les comptes
-- [ ] Trésorerie : choisir le compte des billets et de la boutique, aujourd'hui 707000 « Ventes de
-      marchandises » par défaut
+- [x] Recette des billets d'événement au compte 706000
+      ([`l10n_fr_association_event`](distribution/modules/l10n_fr_association_event/README.md),
+      30/12/2026)
+- [ ] Trésorerie : confirmer le 706000 pour les billets ; chaque autre article mis en vente doit avoir
+      son compte de produit (707000 par défaut)
+- [ ] Réglages à arbitrer pour la distribution : envoi des courriels en attente toutes les 5 minutes
+      (une heure d'origine), durée de conservation du choix des cookies, polices du site hébergées
+      localement
 - [x] Facture créée au paiement en ligne (cotisation, billet, boutique) :
       [`sale_automatic_invoice_default`](distribution/modules/sale_automatic_invoice_default/README.md)
       active le réglage d'Odoo à l'installation (29/12/2026)

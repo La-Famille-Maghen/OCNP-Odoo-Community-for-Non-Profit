@@ -1,0 +1,1 @@
+- The choice of account 706000 has **not been validated by a chartered accountant**.

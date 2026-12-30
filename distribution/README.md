@@ -17,6 +17,8 @@ Pour installer, à partir du code seul, les modules OCA retenus par OCNP sur une
   compte des dons et au nom du donateur ;
 - la [facture créée au paiement en ligne](modules/sale_automatic_invoice_default/README.md), réglage
   d'Odoo activé à l'installation ;
+- la [recette des billets d'événement](modules/l10n_fr_association_event/README.md) au compte des
+  prestations de services (**non validé par un expert-comptable**) ;
 - le [plan comptable des associations](modules/l10n_fr_association/README.md), ajouté au plan
   français (**non validé par un expert-comptable**) ;
 - le [type de congé payé par défaut](modules/l10n_fr_hr_holidays_default_leave_type/README.md), sans

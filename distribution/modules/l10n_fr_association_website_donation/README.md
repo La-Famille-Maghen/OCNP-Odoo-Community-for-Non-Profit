@@ -9,7 +9,8 @@ Avec ce module, le don :
 - passe sur le compte de produit de la catégorie d'articles « Dons » (754100 « Dons
   manuels »), par une écriture d'opérations diverses qui solde le compte des clients ;
 - est enregistré au nom du donateur. Un visiteur non connecté est rattaché au seul
-  contact portant la même adresse électronique ; à défaut, un contact est créé.
+  contact portant la même adresse électronique ; à défaut, un contact est créé ;
+- garde l'affectation analytique que porte le paiement (projet, fonds).
 
 Le remboursement d'un don passe en sens inverse.
 

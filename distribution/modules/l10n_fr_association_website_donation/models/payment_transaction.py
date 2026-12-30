@@ -92,6 +92,9 @@ class PaymentTransaction(models.Model):
             "partner_id": line.partner_id.id,
             "currency_id": line.currency_id.id,
         }
+        # Passed empty, it would replace what the analytic rules put on the income.
+        if line.analytic_distribution:
+            values["analytic_distribution"] = line.analytic_distribution
         move = (
             self.env["account.move"]
             .sudo()

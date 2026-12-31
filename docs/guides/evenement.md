@@ -30,8 +30,8 @@ Quand l'événement a un tarif, la personne s'inscrit et paie sur le site, puis 
 La facture est créée et marquée payée sans saisie de votre part. Sa recette va au compte 706000
 « Prestations de services » : c'est le choix d'OCNP, à confirmer par la personne qui suit vos
 comptes.
-Ce parcours a été essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire
-réel** ; le tarif avait été préparé par un script.
+Ce parcours a été essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, puis le 30 avec Stripe
+en mode test, **sans argent réel** ; le tarif avait été préparé par un script.
 
 ## Ce que ce guide ne couvre pas
 

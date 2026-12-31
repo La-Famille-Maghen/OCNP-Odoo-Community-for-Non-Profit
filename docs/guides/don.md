@@ -26,7 +26,12 @@ son nom, son adresse électronique, son pays et le montant, puis paie.
 Vous n'avez rien à saisir : le paiement est enregistré au nom de la personne, ajoutée à vos contacts
 si elle n'y était pas, et le don passe au compte 754100.
 
-Essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**.
+Essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, puis le 30 avec Stripe en mode test
+(don et remboursement), **sans argent réel**.
+
+Avec Stripe, créez le webhook avec le bouton **Générer votre webhook** de la fiche, qui demande un
+site à une adresse publique. Créé à la main dans Stripe, il peut envoyer un format plus récent que
+celui qu'Odoo 19 lit : la notification d'un remboursement échoue alors (erreur 500).
 
 ### Laisser le donateur choisir ce qu'il soutient (facultatif)
 
@@ -40,8 +45,8 @@ La page de don demande alors « À quoi destinez-vous votre don ? », avec « To
 par défaut. La liste des affectations montre ensuite le solde de chacune : les dons reçus, moins
 les dépenses que vous y imputez. Tant qu'aucune affectation n'existe, la page ne change pas.
 
-Essayé le 30 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**. Les dons
-réguliers ne sont pas concernés.
+Essayé le 30 décembre 2026 avec le paiement fictif d'Odoo, **sans argent réel**. Les dons réguliers
+ne sont pas concernés.
 
 ### Reçu fiscal annuel : à l'essai (facultatif)
 
@@ -59,13 +64,14 @@ Seuls les dons faits sur le site et pour lesquels un reçu a été demandé sont
 [autres limites](../../distribution/modules/l10n_fr_association_donation_tax_receipt/README.md#limites)
 sont décrites avec le module.
 
-Essayé le 30 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel** ; l'envoi des
-reçus par courriel n'a pas été essayé.
+Essayé le 30 décembre 2026 avec le paiement fictif d'Odoo et avec Stripe en mode test, **sans argent
+réel** ; l'envoi des reçus par courriel n'a pas été essayé.
 
 ## Ce que ce guide ne couvre pas
 
 - **Un reçu fiscal valable** : la facture et la confirmation du don n'en sont pas un, et le
   spécimen ci-dessus non plus.
 - Le choix et le réglage d'un prestataire de paiement, et l'ajout d'un bouton de don sur vos pages.
+- Les frais que le prestataire retient : ils sont à saisir au rapprochement bancaire.
 
 [Retour aux guides](README.md)

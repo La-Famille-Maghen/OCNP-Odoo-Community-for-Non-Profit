@@ -206,3 +206,6 @@
   que le nombre de tests joués est celui attendu.
 - En héritant un gabarit, `hasclass()` ne voit pas une classe écrite par `t-attf-class` : s’accrocher à
   une classe fixe.
+- La CLI Stripe relaie les notifications dans la version d’API du compte, pas dans celle qu’Odoo
+  demande pour le webhook qu’il crée (`2019-05-16`). Le 500 sur `charge.refunded` venait de là : lire
+  l’objet dans les deux versions a tranché, sans toucher à Odoo.

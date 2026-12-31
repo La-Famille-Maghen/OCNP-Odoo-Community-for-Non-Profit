@@ -43,7 +43,8 @@ prestataire de paiement est réglé. Elle devient membre dès le paiement, et vo
 saisir : la facture est créée, marquée payée et envoyée par courriel, si l'envoi de courriels est
 configuré.
 
-Essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, **sans prestataire réel**.
+Essayé le 29 décembre 2026 avec le paiement fictif d'Odoo, puis le 30 avec Stripe en mode test,
+**sans argent réel**.
 
 ## Ce que ce guide ne couvre pas
 

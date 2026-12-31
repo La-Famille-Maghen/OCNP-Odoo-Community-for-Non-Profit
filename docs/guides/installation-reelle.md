@@ -88,7 +88,8 @@ est obtenu et renouvelé tout seul. Votre identifiant est l'adresse de courriel 
 ### Avant d'encaisser en ligne
 
 - **Le prestataire de paiement** : chaque association choisit le sien et le règle dans Odoo. OCNP
-  n'a été essayé avec aucun prestataire réel.
+  a été essayé avec Stripe en mode test seulement, jamais avec de l'argent réel. Avec Stripe, créez
+  le webhook avec le bouton **Générer votre webhook** d'Odoo, pas à la main dans Stripe.
 - **Le compte bancaire de l'association** : sur sa fiche (ouverte depuis le journal « Banque »),
   vérifiez le numéro puis activez **Envoyer de l'argent**, qui le marque comme fiable. Sinon, il
   n'apparaît pas sur les factures des paiements en ligne, et Odoo refuse à votre équipe de valider

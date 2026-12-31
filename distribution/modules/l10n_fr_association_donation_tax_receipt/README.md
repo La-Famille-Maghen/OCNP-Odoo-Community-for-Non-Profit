@@ -32,6 +32,7 @@ installe avec lui `donation_base`, de l'OCA, pris d'une
   dons réguliers.
 - Pour un donateur qui demande son reçu après coup, cochez « Reçu fiscal demandé » sur
   la transaction de paiement et complétez son adresse.
+- Un remboursement fait après l'émission ne modifie pas le reçu déjà établi.
 - Il manque au reçu des mentions exigées en France, à établir avec un professionnel.
 - Le formulaire accepte toute adresse électronique : un don peut être enregistré au nom
   du contact qui possède l'adresse saisie.

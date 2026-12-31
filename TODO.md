@@ -134,8 +134,10 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Reçu fiscal : faire établir avec un professionnel les mentions exigées et les conditions
       d'émission, avant tout usage réel ; suivre OCA/donation n° 160 (`donation_base` en 19.0), puis
       mettre à jour le verrou
-- [ ] Refaire ces parcours avec Stripe en mode test (prestataire choisi le 30/12/2026) : bac à sable
-      dédié à OCNP, clés de test à saisir à l'écran
+- [x] Don, remboursement, cotisation et billet joués avec Stripe en mode test, écritures aux bons
+      comptes (30/12/2026)
+- [ ] Paiement en ligne avant l'usage réel : webhook créé depuis Odoo sur une adresse publique,
+      journal dédié et frais de Stripe au rapprochement, carte demandant une authentification
 - [x] Comptes des dons (754100), des cotisations (756100) et des billets (706000) retenus par la
       trésorerie de La Famille Maghen (30/12/2026), sans validation d'un expert-comptable : la
       documentation le dit

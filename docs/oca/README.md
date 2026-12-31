@@ -5,6 +5,11 @@ L'OCA a confirmé le 31 décembre la réception de l'accord de contribution de L
 L'auteur des commits signera en plus l'accord individuel, à l'invitation de l'OCA sur la première
 demande.
 
+La [politique de l'OCA sur l'IA](https://github.com/OCA/.github/blob/master/AI_POLICY.md) s'applique,
+ces correctifs ayant été préparés avec l'aide d'une IA : une demande à la fois, en attendant une
+réponse avant la suivante, et une ligne `Assisted-by:` dans le commit comme dans la description,
+jamais de `Co-authored-by:` au nom d'une IA.
+
 Chaque fichier s'applique à la branche `19.0` du dépôt indiqué avec `git apply`, et passe les
 contrôles de style de ce dépôt. Pour les six correctifs de code : le défaut existe encore au commit
 indiqué, et les tests des modules touchés ont les mêmes résultats qu'avant, plus les nouveaux (sept
@@ -25,6 +30,7 @@ libellés ont été chargés en français et relus.
 
 Les trois traductions peuvent aussi être déposées sur la
 [plateforme de traduction de l'OCA](https://translation.odoo-community.org), qui est la voie habituelle.
+C'est la voie à prendre pour `sign_french.patch`, qui dépasse 500 lignes.
 
 Demandes déjà ouvertes par d'autres, à suivre plutôt qu'à refaire :
 

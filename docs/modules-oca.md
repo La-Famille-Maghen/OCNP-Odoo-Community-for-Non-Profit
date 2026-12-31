@@ -20,7 +20,12 @@ Relevées dans le [guide de contribution OCA](https://github.com/OCA/odoo-commun
   [robot de l'OCA](https://www.odoo-community.org/blog/news-updates-1/oca-updates-cla-bot-252) compare
   l'adresse de l'auteur de chaque commit aux accords signés, et propose la signature sur la demande de
   fusion. Le CLA d'entité ne le remplace pas ; l'OCA a confirmé le 31/12/2026 la réception de celui de
-  La Famille Maghen.
+  La Famille Maghen ;
+- [politique de l'OCA sur l'IA](https://github.com/OCA/.github/blob/master/AI_POLICY.md) (juillet
+  2026) : toute aide d'une IA se déclare par une ligne `Assisted-by:` dans le commit et se montre dans
+  la description, jamais par `Co-authored-by:` ; la personne qui propose doit pouvoir expliquer chaque
+  ligne ; les demandes s'envoient à un rythme qu'un relecteur peut suivre ; au-delà de 500 lignes, un
+  accord préalable évite un examen de rigueur.
 
 **Licence :** ces pages ne listent pas les licences acceptées. L'AGPL-3 est l'usage courant à l'OCA.
 Passer vos modules de LGPL-3 à AGPL-3 réglerait aussi l'incohérence avec leurs dépendances AGPL.

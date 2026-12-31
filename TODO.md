@@ -56,7 +56,8 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Essayer l'import avec le relevé d'une vraie banque
 - [x] Import des relevés XLSX : module OCA ajouté, et lecture corrigée par
       `account_statement_import_xlsx_cells` (montants multipliés par 10 avec la virgule) (25/12/2026)
-- [ ] Envoyer à l'OCA les [correctifs prêts](docs/oca/README.md), un par un et avec votre accord
+- [ ] Envoyer à l'OCA les [correctifs prêts](docs/oca/README.md), un par un et avec votre accord ;
+      premier envoyé le 31/12/2026 : [OCA/contract#1664](https://github.com/OCA/contract/pull/1664)
 - [x] Connecteurs de signature électronique eSignatures.com de LFM copiés : cinq modules (25/12/2026)
 - [x] Signature : le jeton se saisit dans l'installation réelle (`production.services.conf`), avec la
       marche à suivre dans le guide ; essayé avec un jeton factice (27/12/2026)

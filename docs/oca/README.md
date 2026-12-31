@@ -1,6 +1,8 @@
 # Correctifs à proposer à l'OCA
 
-Préparés le 29 décembre 2026. **Aucun n'est encore envoyé** ; les demandes s'ouvriront une à une.
+Préparés le 29 décembre 2026. **Un seul est envoyé** : `subscription_partner_button.patch`, le
+31 décembre ([OCA/contract#1664](https://github.com/OCA/contract/pull/1664)). Les autres partiront un
+à un.
 L'OCA a confirmé le 31 décembre la réception de l'accord de contribution de La Famille Maghen.
 L'auteur des commits signera en plus l'accord individuel, à l'invitation de l'OCA sur la première
 demande.

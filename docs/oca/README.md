@@ -1,7 +1,9 @@
 # Correctifs à proposer à l'OCA
 
-Préparés le 29 décembre 2026. **Aucun n'est encore envoyé** : il faut d'abord signer l'accord de
-contribution de l'OCA (CLA), puis ouvrir les demandes une à une.
+Préparés le 29 décembre 2026. **Aucun n'est encore envoyé** ; les demandes s'ouvriront une à une.
+L'OCA a confirmé le 31 décembre la réception de l'accord de contribution de La Famille Maghen.
+L'auteur des commits signera en plus l'accord individuel, à l'invitation de l'OCA sur la première
+demande.
 
 Chaque fichier s'applique à la branche `19.0` du dépôt indiqué avec `git apply`, et passe les
 contrôles de style de ce dépôt. Pour les six correctifs de code : le défaut existe encore au commit

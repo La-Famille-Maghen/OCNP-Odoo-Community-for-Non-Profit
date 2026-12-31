@@ -21,7 +21,8 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [x] Surtitres en prune (contraste) : fait dans le lot A.
 - [ ] Corriger le téléphone sur maghen.org et dans les données structurées de maghen.fr
       (le bon numéro est celui du site OCNP).
-- [ ] Modules OCA : signer le CLA, voir [docs/modules-oca.md](docs/modules-oca.md).
+- [ ] OCA : signer l’accord de contribution individuel (ICLA), proposé par le robot de l’OCA sur la
+      première demande de fusion, voir [docs/modules-oca.md](docs/modules-oca.md).
 - [x] Site déplacé dans son propre dépôt, monté en sous-module dans `web_seo/`.
 - [ ] Dépublier l’ancienne copie du site, encore en ligne sur `lovable.app`, depuis le compte Lovable.
 - [x] `docs/compat.md` décrit les 35 modules distribués (24/12/2026).
@@ -55,8 +56,7 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
 - [ ] Essayer l'import avec le relevé d'une vraie banque
 - [x] Import des relevés XLSX : module OCA ajouté, et lecture corrigée par
       `account_statement_import_xlsx_cells` (montants multipliés par 10 avec la virgule) (25/12/2026)
-- [ ] Envoyer à l'OCA les [correctifs prêts](docs/oca/README.md), après la signature de son accord
-      (un par un, avec votre accord)
+- [ ] Envoyer à l'OCA les [correctifs prêts](docs/oca/README.md), un par un et avec votre accord
 - [x] Connecteurs de signature électronique eSignatures.com de LFM copiés : cinq modules (25/12/2026)
 - [x] Signature : le jeton se saisit dans l'installation réelle (`production.services.conf`), avec la
       marche à suivre dans le guide ; essayé avec un jeton factice (27/12/2026)
@@ -110,12 +110,11 @@ Dernière mise à jour : 29/12/2026. Suivi des bugs et leçons : [docs/SUIVI.md]
       (24/12/2026)
 - [x] `l10n_fr_association` aux conventions OCA : code et libellés en anglais avec leur français,
       fragments `readme/`, statut « Alpha » (24/12/2026)
-- [ ] OCA : signer et envoyer à `cla@odoo-community.org` l'accord d'entité de l'association
-      (formulaire préparé le 30/12/2026)
+- [x] OCA : accord d'entité de l'association envoyé, réception confirmée par l'OCA (31/12/2026)
 - [ ] Au moment de le proposer à `OCA/l10n-france`, en disant que les comptes ne sont pas validés par
       un expert-comptable : mettre `website`
       sur ce dépôt, retirer `README.md` (généré par l'OCA depuis `readme/`), passer les contrôles de
-      style de l'OCA et signer le CLA
+      style de l'OCA et signer le CLA individuel
 - [ ] Don régulier : suivre la correction OCA/contract n° 1511, puis mettre à jour le verrou et retirer
       `subscription_oca_fixes`
 - [ ] Prélèvement des dons réguliers : suivre OCA/contract n° 1586 (`subscription_oca_payment`, ouverte),

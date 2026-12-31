@@ -16,8 +16,11 @@ Relevées dans le [guide de contribution OCA](https://github.com/OCA/odoo-commun
 - version `19.0.x.y.z`, fragments `readme/` ;
 - code, commentaires et chaînes en anglais, traduction française par le système de traduction ;
 - tests des fonctions du module ; relecture dont au moins un membre ayant les droits d'écriture ;
-- CLA individuel signé par chaque développeur. Le cas d'une association (CLA d'entité) est à
-  demander à cla@odoo-community.org.
+- CLA individuel signé par chaque développeur : le
+  [robot de l'OCA](https://www.odoo-community.org/blog/news-updates-1/oca-updates-cla-bot-252) compare
+  l'adresse de l'auteur de chaque commit aux accords signés, et propose la signature sur la demande de
+  fusion. Le CLA d'entité ne le remplace pas ; l'OCA a confirmé le 31/12/2026 la réception de celui de
+  La Famille Maghen.
 
 **Licence :** ces pages ne listent pas les licences acceptées. L'AGPL-3 est l'usage courant à l'OCA.
 Passer vos modules de LGPL-3 à AGPL-3 réglerait aussi l'incohérence avec leurs dépendances AGPL.
@@ -67,7 +70,7 @@ configure les siens.
 
 ## Ordre proposé
 
-1. Signer le CLA.
+1. Signer le CLA individuel, sur la première demande de fusion.
 2. `maghen_donation_recurring` en premier : besoin très partagé par les associations et périmètre réduit.
 3. Ouvrir une discussion avec le dépôt visé avant de développer les généralisations.
 4. Les modules de recrutement, `mail_gateway_no_echo` d'abord : les autres en dépendent ou s'en
